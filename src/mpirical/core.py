@@ -206,8 +206,8 @@ def relation(mk):
     """The mean relations at absolute magnitude(s) mk (no star-to-star scatter), for plotting:
     returns dict of median mass and radius and their 68% intervals over the posterior draws."""
     mk = np.atleast_1d(np.asarray(mk, float))
-    if np.any((mk < MK_MIN) | (mk > MK_MAX)):
-        raise OutOfRangeError(f"M_K must lie in {MK_MIN}-{MK_MAX}")
+    if mk.size == 0 or np.any(~((mk >= MK_MIN) & (mk <= MK_MAX))):      # also refuses NaN
+        raise OutOfRangeError(f"M_K must be finite and lie in {MK_MIN}-{MK_MAX}")
     D = _load_draws()
     M = 10 ** np.stack([_poly(mk, a) for a in D["a"][::8]])
     R = 10 ** np.stack([_poly(mk, r) for r in D["r"][::8]])

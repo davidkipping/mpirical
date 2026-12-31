@@ -60,6 +60,9 @@ def test_relation():
     assert np.all(np.diff(r["mass"]) < 0) and np.all(np.diff(r["radius"]) < 0)
     with pytest.raises(OutOfRangeError):
         mpirical.relation([11.0])
+    for bad in ([np.nan], [5.0, np.nan], [np.inf], []):
+        with pytest.raises(OutOfRangeError):
+            mpirical.relation(bad)
 
 
 def test_table_bad_rows_are_refused_not_fatal(tmp_path):
