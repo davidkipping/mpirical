@@ -1,0 +1,35 @@
+{
+ "name": "Gl 263",
+ "group": "L",
+ "file": "Gl_263",
+ "n_ground": 22,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 3.6205,
+  "a": 143.8,
+  "e": 0.7158,
+  "Mtot": 0.93,
+  "e_Mtot": 0.17,
+  "plx": 62.4,
+  "e_plx": 3.6,
+  "a3p2": 0.0002268,
+  "e_a3p2": 9.9e-06,
+  "elements": {
+   "Name": "Gl 263",
+   "P": 3.6205,
+   "a": 143.8,
+   "e": 0.7158,
+   "i": 103.28,
+   "omega": 287.52,
+   "Omega": 81.04,
+   "T0": 58416.0,
+   "a3p2": 0.0002268
+  }
+ },
+ "plx_new": 62.6378564353006,
+ "e_plx_new": 0.114930764,
+ "plx_source": "dr4_nss",
+ "Mtot_mann_at_new_plx": 0.9228527038789048,
+ "e_Mtot_mann_at_new_plx": 0.04060228566143953,
+ "mann_oc_median_mann_rows": 4.878160614342324
+}

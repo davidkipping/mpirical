@@ -1,0 +1,29 @@
+# environments
+.venv*/
+plans/orbit_refits/jlenv/
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/
+
+# large third-party or re-downloadable inputs
+data/raw/
+iso/grids/
+
+# large posterior draw files (regenerate with the run scripts)
+*_draws.npz
+*_samples.npz
+iso/results/refits/
+plans/orbit_refits/posteriors/
+
+# LaTeX build products
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+
+# per-fit sample files from the cross-validation and isochrone runs
+hbm/results/loo/fits/**/*.npz
+iso/results/isofits/**/*.npz

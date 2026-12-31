@@ -1,0 +1,7 @@
+real poly6 full exit 0
+real poly3 full exit 0
+real poly4 full exit 0
+real poly5 full exit 0
+real poly7 full exit 0
+sim_quintic poly5 full exit 0
+sim_quintic poly7 full exit 0

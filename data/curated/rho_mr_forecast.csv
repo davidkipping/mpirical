@@ -1,0 +1,27 @@
+scenario,N,e_M,e_R,e_MK,rho_true,sd_rho,width95_rho,scatter
+"GJ 65 A+B only: interferometric R (~3.7%), mass ~1%",2,0.01,0.037,0.02,0.0,0.527,1.828,known
+"GJ 65 A+B only: interferometric R (~3.7%), mass ~1%",2,0.01,0.037,0.02,0.5,0.528,1.827,known
+"GJ 65 A+B only: interferometric R (~3.7%), mass ~1%",2,0.01,0.037,0.02,0.9,0.534,1.833,known
+"8 stars, interferometric R 2.5%, mass 2%",8,0.02,0.025,0.02,0.0,0.406,1.499,known
+"8 stars, interferometric R 2.5%, mass 2%",8,0.02,0.025,0.02,0.5,0.392,1.451,known
+"8 stars, interferometric R 2.5%, mass 2%",8,0.02,0.025,0.02,0.9,0.361,1.323,known
+"56 components, per-component SED R 4%, mass 2%",56,0.02,0.04,0.03,0.0,0.257,0.996,known
+"56 components, per-component SED R 4%, mass 2%",56,0.02,0.04,0.03,0.5,0.237,0.915,known
+"56 components, per-component SED R 4%, mass 2%",56,0.02,0.04,0.03,0.9,0.164,0.609,known
+"56 components, per-component SED R 6%, mass 2%",56,0.02,0.06,0.03,0.0,0.331,1.272,known
+"56 components, per-component SED R 6%, mass 2%",56,0.02,0.06,0.03,0.5,0.302,1.147,known
+"56 components, per-component SED R 6%, mass 2%",56,0.02,0.06,0.03,0.9,0.231,0.851,known
+"56 components, R 2.5% (best case), mass 1.5%",56,0.015,0.025,0.02,0.0,0.184,0.714,known
+"56 components, R 2.5% (best case), mass 1.5%",56,0.015,0.025,0.02,0.5,0.162,0.63,known
+"56 components, R 2.5% (best case), mass 1.5%",56,0.015,0.025,0.02,0.9,0.102,0.382,known
+"200 stars, R 2.5%, mass 1.5% (aspirational)",200,0.015,0.025,0.02,0.0,0.104,0.407,known
+"200 stars, R 2.5%, mass 1.5% (aspirational)",200,0.015,0.025,0.02,0.5,0.089,0.346,known
+"200 stars, R 2.5%, mass 1.5% (aspirational)",200,0.015,0.025,0.02,0.9,0.056,0.215,known
+"56 components, per-component SED R 4%, mass 2%",56,0.02,0.04,0.03,0.5,0.251,0.975,"free (sM, sR marginalised)"
+"56 components, R 2.5% (best case), mass 1.5%",56,0.015,0.025,0.02,0.5,0.169,0.655,"free (sM, sR marginalised)"
+"actual: empirical radii only (interferometry or Mann+15-type SED) [Gl 65 A, Gl 65 B, 40 Eri C, GJ 15 A, GJ 15 B, 61 Cyg B, Gl 896 A, Gl 896 B]",8,0.03,0.039,0.02,0.0,0.474,1.709,known
+"actual: empirical radii only (interferometry or Mann+15-type SED) [Gl 65 A, Gl 65 B, 40 Eri C, GJ 15 A, GJ 15 B, 61 Cyg B, Gl 896 A, Gl 896 B]",8,0.03,0.039,0.02,0.5,0.467,1.685,known
+"actual: empirical radii only (interferometry or Mann+15-type SED) [Gl 65 A, Gl 65 B, 40 Eri C, GJ 15 A, GJ 15 B, 61 Cyg B, Gl 896 A, Gl 896 B]",8,0.03,0.039,0.02,0.9,0.439,1.597,known
+"actual: empirical + model-dependent HST-spectrum radii [Gl 65 A, Gl 65 B, LHS 221 A, LHS 221 B, Gl 469 A, Gl 469 B, GJ 2005 B, GJ 2005 C, Gl 22 A, Gl 22 C, GJ 1081 A, GJ 1081 B, GJ 1245 A, GJ 1245 C, 40 Eri C, GJ 15 A, GJ 15 B, 61 Cyg B, Gl 896 A, Gl 896 B]",20,0.019,0.043,0.02,0.0,0.396,1.478,known
+"actual: empirical + model-dependent HST-spectrum radii [Gl 65 A, Gl 65 B, LHS 221 A, LHS 221 B, Gl 469 A, Gl 469 B, GJ 2005 B, GJ 2005 C, Gl 22 A, Gl 22 C, GJ 1081 A, GJ 1081 B, GJ 1245 A, GJ 1245 C, 40 Eri C, GJ 15 A, GJ 15 B, 61 Cyg B, Gl 896 A, Gl 896 B]",20,0.019,0.043,0.02,0.5,0.373,1.399,known
+"actual: empirical + model-dependent HST-spectrum radii [Gl 65 A, Gl 65 B, LHS 221 A, LHS 221 B, Gl 469 A, Gl 469 B, GJ 2005 B, GJ 2005 C, Gl 22 A, Gl 22 C, GJ 1081 A, GJ 1081 B, GJ 1245 A, GJ 1245 C, 40 Eri C, GJ 15 A, GJ 15 B, 61 Cyg B, Gl 896 A, Gl 896 B]",20,0.019,0.043,0.02,0.9,0.333,1.238,known

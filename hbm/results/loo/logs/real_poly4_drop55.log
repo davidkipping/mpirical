@@ -1,0 +1,1 @@
+real poly4 drop55 fit 3.5 min, rhat 1.002, div 0, loglik 0.1 min, MC se max 0.727

@@ -1,0 +1,27 @@
+{
+ "dataset": "real",
+ "model": "bern7",
+ "split": "fold5",
+ "n_train": 63,
+ "test": [
+  17,
+  22,
+  25,
+  49,
+  52,
+  60,
+  67
+ ],
+ "minutes": 4.119380799929301,
+ "rhat_max": 1.007921814918518,
+ "neff_min": 530.9931507087051,
+ "divergences": 0,
+ "warmup": 1000,
+ "samples": 1000,
+ "chains": 4,
+ "nmc": 32768,
+ "loglik_minutes": 0.21277480125427245,
+ "mc_se_max": 0.024798359721899033,
+ "mc_se_q99": 0.017162240426987403,
+ "frac_monotone_4_11.1": 1.0
+}

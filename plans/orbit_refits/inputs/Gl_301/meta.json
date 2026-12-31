@@ -1,0 +1,35 @@
+{
+ "name": "Gl 301",
+ "group": "L",
+ "file": "Gl_301",
+ "n_ground": 13,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 62.2,
+  "a": 875.0,
+  "e": 0.6778,
+  "Mtot": 1.17,
+  "e_Mtot": 0.15,
+  "plx": 53.0,
+  "e_plx": 2.2,
+  "a3p2": 0.0001737,
+  "e_a3p2": 4.9e-06,
+  "elements": {
+   "Name": "Gl 301",
+   "P": 62.2,
+   "a": 875.0,
+   "e": 0.6778,
+   "i": 52.31,
+   "omega": 167.4,
+   "Omega": 142.0,
+   "T0": 51189.0,
+   "a3p2": 0.0001737
+  }
+ },
+ "plx_new": 47.05700571747248,
+ "e_plx_new": 0.047953818,
+ "plx_source": "dr4_nss",
+ "Mtot_mann_at_new_plx": 1.6669668026504072,
+ "e_Mtot_mann_at_new_plx": 0.047299735877038236,
+ "mann_oc_median_mann_rows": 7.945286425941716
+}

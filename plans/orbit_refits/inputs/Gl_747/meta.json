@@ -1,0 +1,35 @@
+{
+ "name": "Gl 747",
+ "group": "C",
+ "file": "Gl_747",
+ "n_ground": 38,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 5.74693,
+  "a": 292.78,
+  "e": 0.25509,
+  "Mtot": 0.415,
+  "e_Mtot": 0.026,
+  "plx": 122.3,
+  "e_plx": 2.5,
+  "a3p2": 0.0007599,
+  "e_a3p2": 2.6e-06,
+  "elements": {
+   "Name": "Gl 747",
+   "P": 5.74693,
+   "a": 292.78,
+   "e": 0.25509,
+   "i": 77.377,
+   "omega": 330.47,
+   "Omega": 84.702,
+   "T0": 58827.9,
+   "a3p2": 0.0007599
+  }
+ },
+ "plx_new": 122.3,
+ "e_plx_new": 2.5,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.41541012097816926,
+ "e_Mtot_mann_at_new_plx": 0.02551448378290018,
+ "mann_oc_median_mann_rows": 6.227092731801586
+}

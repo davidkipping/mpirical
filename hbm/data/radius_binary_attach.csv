@@ -1,0 +1,16 @@
+# Radius measurements of binary-sample stars (comp A = brighter in K, as in the binary input); kind theta = limb-darkened diameter (mas), kind R = radius (Rsun, model-atmosphere fit). Built by hbm/build_radius_input.py.
+system,comp,kind,value,error,R_class,R_ref,R_lit,e_R_lit,M_lit
+Gl 65 AB,A,theta,0.573,0.021,empirical,Kervella et al. 2016 2016,0.165,0.006,0.12423276600875215
+Gl 65 AB,B,theta,0.554,0.022,empirical,Kervella et al. 2016 2016,0.159,0.006,0.11900157217807357
+LHS 221 AB,A,R,0.355,0.017,model,Dieterich+2021 AJ (arXiv:2012.00915; DOI 10.3847/1538-3881/abd2c2) Table 2,0.355,0.017,0.36375443245936206
+LHS 221 AB,B,R,0.231,0.011,model,Dieterich+2021 AJ (arXiv:2012.00915; DOI 10.3847/1538-3881/abd2c2) Table 2,0.231,0.011,0.2119331510950351
+Gl 469 AB,A,R,0.329,0.016,model,Dieterich+2021 AJ (arXiv:2012.00915; DOI 10.3847/1538-3881/abd2c2) Table 2,0.329,0.016,0.3668629238941148
+Gl 469 AB,B,R,0.266,0.011,model,Dieterich+2021 AJ (arXiv:2012.00915; DOI 10.3847/1538-3881/abd2c2) Table 2,0.266,0.011,0.21468326191717643
+GJ 2005 BC,A,R,0.102,0.004,model,"Rajpurohit+2012 A&A 545,A85 Tab2 (BT-Settl row; DRIFT gives 0.106/0.102)",0.102,0.004,0.077
+GJ 2005 BC,B,R,0.098,0.002,model,"Rajpurohit+2012 A&A 545,A85 Tab2 (BT-Settl row; DRIFT gives 0.106/0.102)",0.098,0.002,0.071
+Gl 22 AC,A,R,0.376,0.018,model,Dieterich+2021 AJ (arXiv:2012.00915; DOI 10.3847/1538-3881/abd2c2) Table 2,0.376,0.018,0.405
+Gl 22 AC,B,R,0.179,0.009,model,Dieterich+2021 AJ (arXiv:2012.00915; DOI 10.3847/1538-3881/abd2c2) Table 2,0.179,0.009,0.157
+GJ 1081 AB,A,R,0.343,0.015,model,Dieterich+2021 AJ (arXiv:2012.00915; DOI 10.3847/1538-3881/abd2c2) Table 2,0.343,0.015,0.325
+GJ 1081 AB,B,R,0.237,0.011,model,Dieterich+2021 AJ (arXiv:2012.00915; DOI 10.3847/1538-3881/abd2c2) Table 2,0.237,0.011,0.205
+GJ 1245 AC,A,R,0.146,0.007,model,Dieterich+2021 AJ (arXiv:2012.00915; DOI 10.3847/1538-3881/abd2c2) Table 2,0.146,0.007,0.12
+GJ 1245 AC,B,R,0.087,0.004,model,Dieterich+2021 AJ (arXiv:2012.00915; DOI 10.3847/1538-3881/abd2c2) Table 2,0.087,0.004,0.081

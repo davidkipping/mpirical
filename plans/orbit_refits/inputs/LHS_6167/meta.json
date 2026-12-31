@@ -1,0 +1,35 @@
+{
+ "name": "LHS 6167",
+ "group": "L",
+ "file": "LHS_6167",
+ "n_ground": 30,
+ "n_dup_dropped": 9,
+ "mann": {
+  "P": 5.0382,
+  "a": 198.7,
+  "e": 0.4807,
+  "Mtot": 0.2801,
+  "e_Mtot": 0.0087,
+  "plx": 103.3,
+  "e_plx": 1.0,
+  "a3p2": 0.0003091,
+  "e_a3p2": 3.4e-06,
+  "elements": {
+   "Name": "LHS 6167",
+   "P": 5.0382,
+   "a": 198.7,
+   "e": 0.4807,
+   "i": 115.78,
+   "omega": 92.67,
+   "Omega": 112.86,
+   "T0": 58567.8,
+   "a3p2": 0.0003091
+  }
+ },
+ "plx_new": 103.3,
+ "e_plx_new": 1.0,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.28041293334592643,
+ "e_Mtot_mann_at_new_plx": 0.008708205213997294,
+ "mann_oc_median_mann_rows": 1.8361398091965624
+}

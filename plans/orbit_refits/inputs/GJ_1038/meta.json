@@ -1,0 +1,35 @@
+{
+ "name": "GJ 1038",
+ "group": "L",
+ "file": "GJ_1038",
+ "n_ground": 17,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 5.98,
+  "a": 139.7,
+  "e": 0.54,
+  "Mtot": 1.23,
+  "e_Mtot": 0.16,
+  "plx": 39.8,
+  "e_plx": 1.6,
+  "a3p2": 7.67e-05,
+  "e_a3p2": 5.2e-06,
+  "elements": {
+   "Name": "GJ 1038",
+   "P": 5.98,
+   "a": 139.7,
+   "e": 0.54,
+   "i": 72.9,
+   "omega": 174.0,
+   "Omega": 105.9,
+   "T0": 58313.0,
+   "a3p2": 7.67e-05
+  }
+ },
+ "plx_new": 39.8,
+ "e_plx_new": 1.6,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 1.216595337486402,
+ "e_Mtot_mann_at_new_plx": 0.1683192409484304,
+ "mann_oc_median_mann_rows": 1.0713449550715608
+}

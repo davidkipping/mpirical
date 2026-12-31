@@ -1,0 +1,161 @@
+[16:59:26] Gl_695: model built, D = 27, group R
+[17:00:21] Gl_695: initialized after 84.0 s
+
+[37817] signal 15: Terminated: 15
+in expression starting at ./plans/orbit_refits/fit_system.jl:63
+__psynch_cvwait at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+__psynch_cvwait at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+__psynch_cvwait at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+_mul_partial at ~/.julia/packages/ForwardDiff/YO6lc/src/partials.jl:115 [inlined]
+macro expansion at ~/.julia/packages/ForwardDiff/YO6lc/src/partials.jl:170 [inlined]
+mul_tuples at ~/.julia/packages/ForwardDiff/YO6lc/src/partials.jl:233 [inlined]
+_mul_partials at ~/.julia/packages/ForwardDiff/YO6lc/src/partials.jl:96 [inlined]
+dual_definition_retval at ~/.julia/packages/ForwardDiff/YO6lc/src/dual.jl:217 [inlined]
+* at ~/.julia/packages/ForwardDiff/YO6lc/src/dual.jl:285 [inlined]
+_states_from_E at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:661 [inlined]
+_store_row_dual! at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:342 [inlined]
+#solve_row_dual_simd!##4 at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:380
+_unroll at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:356 [inlined]
+_unroll at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:355 [inlined]
+_unroll at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:355 [inlined]
+_unroll at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:355 [inlined]
+_unroll at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:355 [inlined]
+_unroll at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:355 [inlined]
+_unroll at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:355 [inlined]
+_unroll at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:355 [inlined]
+solve_row_dual_simd! at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:380
+solve_row_dual_simd! at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:360 [inlined]
+_solve_one_row! at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:337 [inlined]
+solve_rows! at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:325
+propagate! at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:178 [inlined]
+_solve_serial! at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:151
+#orbitsolve!#73 at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:143
+orbitsolve! at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:106 [inlined]
+macro expansion at ~/.julia/packages/Octofitter/OCFmW/src/model/codegen.jl:698 [inlined]
+macro expansion at ~/.julia/packages/Bumper/JESFN/src/internals.jl:76 [inlined]
+macro expansion at ~/.julia/packages/Octofitter/OCFmW/src/model/codegen.jl:683 [inlined]
+macro expansion at ~/.julia/packages/RuntimeGeneratedFunctions/Q6oQ4/src/RuntimeGeneratedFunctions.jl:243 [inlined]
+macro expansion at ./none:0 [inlined]
+generated_callfunc at ./none:0
+RuntimeGeneratedFunction at ~/.julia/packages/RuntimeGeneratedFunctions/Q6oQ4/src/RuntimeGeneratedFunctions.jl:230 [inlined]
+GeneratedLnLike at ~/.julia/packages/Octofitter/OCFmW/src/model/codegen.jl:775 [inlined]
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:328
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:304 [inlined]
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:304 [inlined]
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:304 [inlined]
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:304 [inlined]
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:304 [inlined]
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:304 [inlined]
+logdensity at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:462 [inlined]
+#_#58 at ./operators.jl:1205 [inlined]
+Fix at ./operators.jl:1205 [inlined]
+chunk_mode_gradient! at ~/.julia/packages/ForwardDiff/YO6lc/src/gradient.jl:151
+gradient! at ~/.julia/packages/ForwardDiff/YO6lc/src/gradient.jl:41 [inlined]
+gradient! at ~/.julia/packages/ForwardDiff/YO6lc/src/gradient.jl:36 [inlined]
+logdensity_and_gradient at ~/.julia/packages/Pigeons/y3Kae/ext/PigeonsForwardDiffExt/PigeonsForwardDiffExt.jl:48 [inlined]
+logdensity_and_gradient at ~/.julia/packages/Pigeons/y3Kae/src/explorers/BufferedAD.jl:107
+conditioned_target_gradient at ~/.julia/packages/Pigeons/y3Kae/src/explorers/hamiltonian_dynamics.jl:32 [inlined]
+hamiltonian_dynamics! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/hamiltonian_dynamics.jl:54
+leap_frog! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/hamiltonian_dynamics.jl:78 [inlined]
+result at ~/.julia/packages/Pigeons/y3Kae/src/explorers/AutoMALA.jl:266
+shrink_step_size at ~/.julia/packages/Pigeons/y3Kae/src/explorers/AutoMALA.jl:232
+unknown function (ip: 0x3421e42c7) at (unknown file)
+auto_step_size at ~/.julia/packages/Pigeons/y3Kae/src/explorers/AutoMALA.jl:0
+auto_mala! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/AutoMALA.jl:137
+unknown function (ip: 0x342194eaf) at (unknown file)
+_extract_commons_and_run! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/AutoMALA.jl:89
+unknown function (ip: 0x342144347) at (unknown file)
+step! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/GradientBasedSampler.jl:15
+step! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/GradientBasedSampler.jl:9 [inlined]
+step! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/Compose.jl:18 [inlined]
+explore! at ~/.julia/packages/Pigeons/y3Kae/src/pt/pigeons.jl:107
+macro expansion at ~/.julia/packages/Pigeons/y3Kae/src/pt/pigeons.jl:84 [inlined]
+#explore!##2 at ./threadingconstructs.jl:291
+#explore!##0 at ./threadingconstructs.jl:258
+unknown function (ip: 0x3420a41cb) at (unknown file)
+_threads_call at ./threadingconstructs.jl:180
+#threading_run##0 at ./threadingconstructs.jl:190
+jfptr_YY.threading_runYY.YY.0_13495.1 at ~/.julia/juliaup/julia-1.13.5+0.aarch64.apple.darwin14/Julia-1.13.app/Contents/Resources/julia/lib/julia/sys.dylib (unknown line)
+jl_apply at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/macos-jonagold-J6C6RWQQV7.1/019ebd63-635e-4155-b60a-9d2815900786/protected/build/macos-jonagold-J6C6RWQQV7-1/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/macos-jonagold-J6C6RWQQV7.1/019ebd63-635e-4155-b60a-9d2815900786/protected/build/macos-jonagold-J6C6RWQQV7-1/julialang/julia-ci/src/task.c:1287
+unknown function (ip: 0x0) at (unknown file)
+* at ./float.jl:494 [inlined]
+_mul_partial at ~/.julia/packages/ForwardDiff/YO6lc/src/partials.jl:114 [inlined]
+macro expansion at ~/.julia/packages/ForwardDiff/YO6lc/src/partials.jl:170 [inlined]
+mul_tuples at ~/.julia/packages/ForwardDiff/YO6lc/src/partials.jl:233 [inlined]
+_mul_partials at ~/.julia/packages/ForwardDiff/YO6lc/src/partials.jl:96 [inlined]
+dual_definition_retval at ~/.julia/packages/ForwardDiff/YO6lc/src/dual.jl:217 [inlined]
+* at ~/.julia/packages/ForwardDiff/YO6lc/src/dual.jl:285 [inlined]
+* at ./operators.jl:653 [inlined]
+_states_from_E at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:662 [inlined]
+_store_row_dual! at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:342 [inlined]
+#solve_row_dual_simd!##4 at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:380
+_unroll at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:356 [inlined]
+solve_row_dual_simd! at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:380
+solve_row_dual_simd! at ~/.julia/packages/PlanetOrbits/QNfhR/src/kepsolve-simd.jl:360 [inlined]
+_solve_one_row! at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:337 [inlined]
+solve_rows! at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:325
+propagate! at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:178 [inlined]
+_solve_serial! at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:151
+#orbitsolve!#73 at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:143
+orbitsolve! at ~/.julia/packages/PlanetOrbits/QNfhR/src/keplerian-approx.jl:106 [inlined]
+macro expansion at ~/.julia/packages/Octofitter/OCFmW/src/model/codegen.jl:698 [inlined]
+macro expansion at ~/.julia/packages/Bumper/JESFN/src/internals.jl:76 [inlined]
+macro expansion at ~/.julia/packages/Octofitter/OCFmW/src/model/codegen.jl:683 [inlined]
+macro expansion at ~/.julia/packages/RuntimeGeneratedFunctions/Q6oQ4/src/RuntimeGeneratedFunctions.jl:243 [inlined]
+macro expansion at ./none:0 [inlined]
+generated_callfunc at ./none:0
+RuntimeGeneratedFunction at ~/.julia/packages/RuntimeGeneratedFunctions/Q6oQ4/src/RuntimeGeneratedFunctions.jl:230 [inlined]
+GeneratedLnLike at ~/.julia/packages/Octofitter/OCFmW/src/model/codegen.jl:775 [inlined]
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:328
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:304 [inlined]
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:304 [inlined]
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:304 [inlined]
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:304 [inlined]
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:304 [inlined]
+ℓπcallback at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:304 [inlined]
+logdensity at ~/.julia/packages/Octofitter/OCFmW/src/logdensitymodel.jl:462 [inlined]
+#_#58 at ./operators.jl:1205 [inlined]
+Fix at ./operators.jl:1205 [inlined]
+chunk_mode_gradient! at ~/.julia/packages/ForwardDiff/YO6lc/src/gradient.jl:135
+gradient! at ~/.julia/packages/ForwardDiff/YO6lc/src/gradient.jl:41 [inlined]
+gradient! at ~/.julia/packages/ForwardDiff/YO6lc/src/gradient.jl:36 [inlined]
+logdensity_and_gradient at ~/.julia/packages/Pigeons/y3Kae/ext/PigeonsForwardDiffExt/PigeonsForwardDiffExt.jl:48 [inlined]
+logdensity_and_gradient at ~/.julia/packages/Pigeons/y3Kae/src/explorers/BufferedAD.jl:107
+conditioned_target_gradient at ~/.julia/packages/Pigeons/y3Kae/src/explorers/hamiltonian_dynamics.jl:32
+hamiltonian_dynamics! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/hamiltonian_dynamics.jl:54
+leap_frog! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/hamiltonian_dynamics.jl:78 [inlined]
+result at ~/.julia/packages/Pigeons/y3Kae/src/explorers/AutoMALA.jl:266
+shrink_step_size at ~/.julia/packages/Pigeons/y3Kae/src/explorers/AutoMALA.jl:232 [inlined]
+auto_step_size at ~/.julia/packages/Pigeons/y3Kae/src/explorers/AutoMALA.jl:204
+auto_mala! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/AutoMALA.jl:156
+unknown function (ip: 0x341f16e57) at (unknown file)
+_extract_commons_and_run! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/AutoMALA.jl:89
+unknown function (ip: 0x3420e4347) at (unknown file)
+step! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/GradientBasedSampler.jl:15
+step! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/GradientBasedSampler.jl:9 [inlined]
+step! at ~/.julia/packages/Pigeons/y3Kae/src/explorers/Compose.jl:18 [inlined]
+explore! at ~/.julia/packages/Pigeons/y3Kae/src/pt/pigeons.jl:107
+macro expansion at ~/.julia/packages/Pigeons/y3Kae/src/pt/pigeons.jl:84 [inlined]
+#explore!##2 at ./threadingconstructs.jl:291
+#explore!##0 at ./threadingconstructs.jl:258
+unknown function (ip: 0x3420a41cb) at (unknown file)
+_threads_call at ./threadingconstructs.jl:180
+#threading_run##0 at ./threadingconstructs.jl:190
+jfptr_YY.threading_runYY.YY.0_13495.1 at ~/.julia/juliaup/julia-1.13.5+0.aarch64.apple.darwin14/Julia-1.13.app/Contents/Resources/julia/lib/julia/sys.dylib (unknown line)
+jl_apply at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/macos-jonagold-J6C6RWQQV7.1/019ebd63-635e-4155-b60a-9d2815900786/protected/build/macos-jonagold-J6C6RWQQV7-1/julialang/julia-ci/src/julia.h:2319 [inlined]
+start_task at /Users/julia/.julia/scratchspaces/a66863c6-20e8-4ff4-8a62-49f30b1f605e/agent-cache/macos-jonagold-J6C6RWQQV7.1/019ebd63-635e-4155-b60a-9d2815900786/protected/build/macos-jonagold-J6C6RWQQV7-1/julialang/julia-ci/src/task.c:1287
+unknown function (ip: 0x0) at (unknown file)
+__psynch_cvwait at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+__psynch_cvwait at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+kevent at /usr/lib/system/libsystem_kernel.dylib (unknown line)
+unknown function (ip: 0x0) at (unknown file)
+Allocations: 789173715 (Pool: 789169134; Big: 4581); GC: 23954
+
+[37817] signal 11 (2): Segmentation fault: 11
+in expression starting at ./plans/orbit_refits/fit_system.jl:63

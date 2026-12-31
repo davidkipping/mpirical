@@ -1,0 +1,48 @@
+R Gl 65       ground= 58 (dup dropped 0) inst={'lit_old': np.int64(28), 'SOAR': np.int64(10), 'FGS': np.int64(9), 'KIR': np.int64(4), 'other': np.int64(4), 'NACO': np.int64(3)} MannOC(own)=52.3 | DR4 swapA/B=False nA=55 nB=55 chi2wA=2.25 chi2wB=2.71 plxA=372.0 plxB=368.3 dr4plx=370.8
+R Gl 98       ground= 47 (dup dropped 0) inst={'lit_old': np.int64(22), 'KIR': np.int64(15), 'NIRC2': np.int64(7), 'SOAR': np.int64(3)} MannOC(own)=7.3 | DR4 swapA/B=False nA=64 nB=64 chi2wA=2.34 chi2wB=2.59 plxA=58.3 plxB=59.9 dr4plx=59.1
+R Gl 125      ground= 15 (dup dropped 0) inst={'lit_old': np.int64(10), 'NIRC2': np.int64(5)} MannOC(own)=1.9 | DR4 swapA/B=False nA=82 nB=53 chi2wA=35.00 chi2wB=51.30 plxA=62.4 plxB=74.4 dr4plx=61.1
+R Gl 234      ground= 66 (dup dropped 0) inst={'KIR': np.int64(19), 'FGS': np.int64(11), 'lit_old': np.int64(9), 'NIRC2': np.int64(9), 'SOAR': np.int64(9), 'NACO': np.int64(8), 'other': np.int64(1)} MannOC(own)=10.6 | DR4 swapA/B=False nA=101 nB=78 chi2wA=2.33 chi2wB=75.78 plxA=243.7 plxB=213.0 dr4plx=241.8
+R LHS 221     ground= 29 (dup dropped 0) inst={'FGS': np.int64(14), 'KIR': np.int64(6), 'lit_old': np.int64(3), 'NIRI': np.int64(3), 'other': np.int64(3)} MannOC(own)=3.1 | DR4 swapA/B=False nA=74 nB=74 chi2wA=2.81 chi2wB=3.63 plxA=92.0 plxB=94.5 dr4plx=93.1
+R 2M0736+07   ground= 21 (dup dropped 0) inst={'NIRC2': np.int64(7), 'SOAR': np.int64(7), 'KIR': np.int64(4), 'lit_old': np.int64(3)} MannOC(own)=3.2 | DR4 swapA/B=False nA=65 nB=63 chi2wA=41.98 chi2wB=41.72 plxA=114.6 plxB=106.2 dr4plx=112.2
+R Gl 340      ground= 29 (dup dropped 0) inst={'lit_old': np.int64(28), 'other': np.int64(1)} MannOC(own)=6.6 | DR4 swapA/B=True nA=73 nB=74 chi2wA=4.94 chi2wB=3.12 plxA=57.6 plxB=55.3 dr4plx=56.1
+R Gl 352      ground= 22 (dup dropped 0) inst={'SOAR': np.int64(9), 'lit_old': np.int64(6), 'other': np.int64(4), 'KIR': np.int64(3)} MannOC(own)=8.7 | DR4 swapA/B=False nA=121 nB=120 chi2wA=16.06 chi2wB=98.02 plxA=92.5 plxB=98.7 dr4plx=97.6
+R Gl 469      ground= 33 (dup dropped 0) inst={'FGS': np.int64(11), 'other': np.int64(8), 'SOAR': np.int64(8), 'NIRI': np.int64(6)} MannOC(own)=3.6 | DR4 swapA/B=True nA=29 nB=24 chi2wA=39.35 chi2wB=22.62 plxA=81.3 plxB=62.6 dr4plx=73.2
+R Gl 473      ground= 41 (dup dropped 0) inst={'FGS': np.int64(11), 'lit_old': np.int64(10), 'SOAR': np.int64(8), 'POKEMON': np.int64(5), 'KIR': np.int64(4), 'other': np.int64(3)} MannOC(own)=8.7 | DR4 swapA/B=True nA=54 nB=45 chi2wA=38.29 chi2wB=17.80 plxA=222.5 plxB=236.7 dr4plx=229.1
+R Gl 660      ground= 17 (dup dropped 0) inst={'SOAR': np.int64(7), 'lit_old': np.int64(6), 'other': np.int64(4)} MannOC(own)=6.1 | DR4 swapA/B=False nA=113 nB=115 chi2wA=16.39 chi2wB=20.06 plxA=88.7 plxB=84.7 dr4plx=86.3
+R HIP 86707   ground= 16 (dup dropped 0) inst={'SOAR': np.int64(7), 'NIRC2': np.int64(5), 'lit_old': np.int64(4)} MannOC(own)=0.3 | DR4 swapA/B=False nA=79 nB=78 chi2wA=5.88 chi2wB=7.04 plxA=50.7 plxB=49.2 dr4plx=50.3
+R Gl 695      ground= 15 (dup dropped 0) inst={'lit_old': np.int64(10), 'KIR': np.int64(4), 'other': np.int64(1)} MannOC(own)=12.3 | DR4 swapA/B=False nA=138 nB=132 chi2wA=18.44 chi2wB=7.11 plxA=119.6 plxB=120.4 dr4plx=120.0
+R Gl 844      ground= 11 (dup dropped 0) inst={'SOAR': np.int64(6), 'NIRC2': np.int64(3), 'other': np.int64(2)} MannOC(own)=0.5 | DR4 swapA/B=False nA=73 nB=69 chi2wA=9.25 chi2wB=9.31 plxA=58.0 plxB=60.7 dr4plx=59.3
+R HD 239960   ground= 25 (dup dropped 0) inst={'lit_old': np.int64(15), 'NIRC2': np.int64(5), 'KIR': np.int64(3), 'other': np.int64(2)} MannOC(own)=42.5 | DR4 swapA/B=False nA=100 nB=87 chi2wA=828.43 chi2wB=5.74 plxA=253.7 plxB=235.4 dr4plx=247.1
+R HIP 111685  ground= 20 (dup dropped 0) inst={'lit_old': np.int64(13), 'NIRC2': np.int64(7)} MannOC(own)=2.6 | DR4 swapA/B=False nA=163 nB=162 chi2wA=2.53 chi2wB=3.12 plxA=44.5 plxB=52.2 dr4plx=47.8
+R LHS 4009    ground= 25 (dup dropped 0) inst={'SOAR': np.int64(13), 'other': np.int64(8), 'NACO': np.int64(4)} MannOC(own)=5.2 | DR4 swapA/B=False nA=46 nB=36 chi2wA=19.47 chi2wB=2.96 plxA=85.7 plxB=82.6 dr4plx=82.9
+R LHS1901     ground= 15 (dup dropped 0) inst={'NIRC2': np.int64(12), 'lit_old': np.int64(3)} | DR4 swapA/B=False nA=61 nB=61 chi2wA=2.14 chi2wB=2.12 plxA=74.3 plxB=74.8 dr4plx=74.4
+R LSJ1735+26  ground= 14 (dup dropped 0) inst={'NIRC2': np.int64(14)} | DR4 swapA/B=True nA=75 nB=74 chi2wA=7.05 chi2wB=6.85 plxA=65.8 plxB=65.7 dr4plx=65.6
+L GJ 1005     ground= 50 (dup dropped 0) inst={'FGS': np.int64(17), 'KIR': np.int64(12), 'SOAR': np.int64(9), 'NIRC2': np.int64(4), 'NACO': np.int64(3), 'POKEMON': np.int64(3), 'other': np.int64(2)} MannOC(own)=7.0
+L GJ 2005     ground= 60 (dup dropped 0) inst={'lit_old': np.int64(33), 'SOAR': np.int64(14), 'KIR': np.int64(7), 'NACO': np.int64(3), 'NIRC2': np.int64(3)} MannOC(own)=4.5
+L Gl 54       ground= 30 (dup dropped 0) inst={'SOAR': np.int64(10), 'FGS': np.int64(8), 'NACO': np.int64(7), 'lit_old': np.int64(5)} MannOC(own)=1.9
+L GJ 1038     ground= 17 (dup dropped 0) inst={'SOAR': np.int64(9), 'NIRC2': np.int64(5), 'lit_old': np.int64(3)} MannOC(own)=1.1
+L Gl 84       ground= 17 (dup dropped 0) inst={'NIRC2': np.int64(6), 'SOAR': np.int64(5), 'KIR': np.int64(4), 'other': np.int64(2)} MannOC(own)=0.9
+L Gl 190      ground= 26 (dup dropped 0) inst={'lit_old': np.int64(11), 'SOAR': np.int64(7), 'NACO': np.int64(5), 'NIRC2': np.int64(3)} MannOC(own)=1.4
+L Gl 263      ground= 22 (dup dropped 0) inst={'SOAR': np.int64(10), 'KIR': np.int64(7), 'NIRC2': np.int64(4), 'other': np.int64(1)} MannOC(own)=4.9
+L Gl 330      ground= 18 (dup dropped 0) inst={'lit_old': np.int64(7), 'NIRC2': np.int64(5), 'BTA': np.int64(4), 'other': np.int64(2)} MannOC(own)=3.1
+L LHS 6167    ground= 30 (dup dropped 9) inst={'SOAR': np.int64(13), 'NIRI': np.int64(7), 'lit_old': np.int64(5), 'NACO': np.int64(3), 'other': np.int64(2)} MannOC(own)=1.8
+L Gl 381      ground= 29 (dup dropped 0) inst={'KIR': np.int64(10), 'SOAR': np.int64(9), 'lit_old': np.int64(5), 'NIRC2': np.int64(3), 'other': np.int64(2)} MannOC(own)=4.8
+L Gl 416      ground= 23 (dup dropped 0) inst={'KIR': np.int64(9), 'SOAR': np.int64(8), 'NACO': np.int64(4), 'other': np.int64(2)} MannOC(own)=6.6
+L Gl 570      ground= 34 (dup dropped 0) inst={'lit_old': np.int64(14), 'SOAR': np.int64(10), 'KIR': np.int64(5), 'NACO': np.int64(3), 'other': np.int64(2)} MannOC(own)=2.9
+L Gl 600      ground= 26 (dup dropped 0) inst={'lit_old': np.int64(15), 'SOAR': np.int64(7), 'other': np.int64(4)} MannOC(own)=1.7
+L GJ 1210     ground= 22 (dup dropped 3) inst={'SOAR': np.int64(9), 'NIRC2': np.int64(8), 'lit_old': np.int64(4), 'other': np.int64(1)} MannOC(own)=0.4
+L Gl 748      ground= 44 (dup dropped 0) inst={'FGS': np.int64(18), 'KIR': np.int64(6), 'SOAR': np.int64(6), 'lit_old': np.int64(4), 'NIRI': np.int64(4), 'NIRC2': np.int64(4), 'other': np.int64(2)} MannOC(own)=3.4
+L Gl 791.2    ground= 32 (dup dropped 0) inst={'SOAR': np.int64(9), 'NIRC2': np.int64(6), 'FGS': np.int64(5), 'KIR': np.int64(5), 'NIRI': np.int64(5), 'other': np.int64(2)} MannOC(own)=220.0
+L Gl 831      ground= 53 (dup dropped 0) inst={'FGS': np.int64(18), 'KIR': np.int64(10), 'SOAR': np.int64(8), 'NACO': np.int64(7), 'NIRC2': np.int64(5), 'POKEMON': np.int64(3), 'other': np.int64(2)} MannOC(own)=3.7
+L Gl 900      ground= 22 (dup dropped 0) inst={'SOAR': np.int64(11), 'NACO': np.int64(7), 'other': np.int64(4)} MannOC(own)=2.2
+L Gl 301      ground= 13 (dup dropped 0) inst={'lit_old': np.int64(5), 'KIR': np.int64(3), 'SOAR': np.int64(3), 'other': np.int64(2)} MannOC(own)=7.9
+L Gl 667      ground= 31 (dup dropped 0) inst={'SOAR': np.int64(20), 'lit_old': np.int64(9), 'other': np.int64(2)} MannOC(own)=4.9
+L Gl 762.1    ground= 30 (dup dropped 0) inst={'lit_old': np.int64(26), 'BTA': np.int64(3), 'other': np.int64(1)} MannOC(own)=2.9
+L Gl 893.4    ground= 19 (dup dropped 0) inst={'lit_old': np.int64(12), 'NIRC2': np.int64(4), 'SOAR': np.int64(3)} MannOC(own)=1.5
+C Gl 22       ground= 37 (dup dropped 0) inst={'lit_old': np.int64(12), 'KIR': np.int64(10), 'FGS': np.int64(9), 'NIRC2': np.int64(3), 'POKEMON': np.int64(3)} MannOC(own)=8.9
+C 2M0213+36   ground= 10 (dup dropped 0) inst={'NIRC2': np.int64(5), 'lit_old': np.int64(4), 'other': np.int64(1)} MannOC(own)=3.3
+C LHS 224     ground= 18 (dup dropped 0) inst={'FGS': np.int64(8), 'KIR': np.int64(6), 'other': np.int64(4)} MannOC(own)=2.2
+C Gl 623      ground= 24 (dup dropped 0) inst={'lit_old': np.int64(8), 'NIRC2': np.int64(7), 'KIR': np.int64(6), 'other': np.int64(3)} MannOC(own)=3.1
+C Gl 747      ground= 38 (dup dropped 0) inst={'KIR': np.int64(20), 'NIRC2': np.int64(7), 'lit_old': np.int64(6), 'other': np.int64(5)} MannOC(own)=6.2
+C GJ 1245     ground= 38 (dup dropped 0) inst={'KIR': np.int64(15), 'FGS': np.int64(10), 'NIRI': np.int64(6), 'lit_old': np.int64(3), 'NIRC2': np.int64(3), 'other': np.int64(1)} MannOC(own)=11.7
+C Gl 804      ground= 23 (dup dropped 0) inst={'KIR': np.int64(8), 'lit_old': np.int64(6), 'NIRC2': np.int64(6), 'other': np.int64(3)} MannOC(own)=4.8

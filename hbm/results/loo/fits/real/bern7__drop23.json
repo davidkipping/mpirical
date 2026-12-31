@@ -1,0 +1,21 @@
+{
+ "dataset": "real",
+ "model": "bern7",
+ "split": "drop23",
+ "n_train": 69,
+ "test": [
+  23
+ ],
+ "minutes": 6.437439433733622,
+ "rhat_max": 1.0027722120285034,
+ "neff_min": 848.8535207051123,
+ "divergences": 0,
+ "warmup": 2000,
+ "samples": 2000,
+ "chains": 4,
+ "nmc": 32768,
+ "loglik_minutes": 0.16398929754892985,
+ "mc_se_max": 0.02767910435795784,
+ "mc_se_q99": 0.010931608024984604,
+ "frac_monotone_4_11.1": 1.0
+}

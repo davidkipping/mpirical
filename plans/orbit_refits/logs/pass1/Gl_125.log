@@ -1,0 +1,33 @@
+[16:04:34] Gl_125: model built, D = 26, group R
+[16:05:23] Gl_125: initialized after 76.0 s
+[16:18:52] Gl_125: run 1: Λ=11.66, Λ_var=5.25, round trips (last round)=88, total=171, 809 s
+[16:31:41] Gl_125: run 2: Λ=11.61, Λ_var=5.18, round trips (last round)=86, total=159, 769 s
+[16:31:44] Gl_125: posterior written (4096 samples)
+[16:31:47] Gl_125: diagnostics written
+[16:32:03] Gl_125: residual plot written
+[16:32:03] Gl_125: done in 28.0 min
+[ Info: [Gl_125] observing_geometry = true (auto): no observation can report comparable predictions (RobustRelAstrom, GaiaScaledDR4); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: [Gl_125] barycentric_lighttime = true (auto): no observation can report comparable predictions (RobustRelAstrom, GaiaScaledDR4); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: Initializing with 16 fixed parameters
+┌ Info: Starting values not provided for all parameters! Guessing starting point using global optimization:
+│   num_params = 10
+└   num_fixed = 16
+┌ Info: Found sample of initial positions
+│   logpost_range = (-396.26747900368787, -389.0323142484311)
+└   mean_logpost = -396.142465446578
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [Gl_125] observing_geometry = true (user)
+[ Info: [Gl_125] barycentric_lighttime = true (user)
+[ Info: [Gl_125] observing_geometry = true (user)
+[ Info: [Gl_125] barycentric_lighttime = true (user)
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [Gl_125] observing_geometry = true (user)
+[ Info: [Gl_125] barycentric_lighttime = true (user)
+[ Info: [Gl_125] observing_geometry = true (user)
+[ Info: [Gl_125] barycentric_lighttime = true (user)

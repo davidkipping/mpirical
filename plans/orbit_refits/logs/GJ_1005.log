@@ -1,0 +1,33 @@
+[09:15:32] GJ_1005: model built, D = 19, group L
+[09:17:14] GJ_1005: initialized after 170.0 s
+[09:34:12] GJ_1005: run 1: Λ=7.97, round trips (last round)=145, 1018 s
+[09:46:30] GJ_1005: run 2: Λ=7.98, round trips (last round)=153, 738 s
+[09:46:37] GJ_1005: posterior written (8192 samples)
+[09:46:40] GJ_1005: diagnostics written
+[09:47:01] GJ_1005: residual plot written
+[09:47:01] GJ_1005: done in 32.6 min
+[ Info: [GJ_1005] observing_geometry = true (auto): no observation can report comparable predictions (RobustRelAstrom); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: [GJ_1005] barycentric_lighttime = true (auto): no observation can report comparable predictions (RobustRelAstrom); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: Initializing with 5 fixed parameters
+┌ Info: Starting values not provided for all parameters! Guessing starting point using global optimization:
+│   num_params = 14
+└   num_fixed = 5
+┌ Info: Found sample of initial positions
+│   logpost_range = (-316.8687062538036, -303.38085194987457)
+└   mean_logpost = -307.5096454159261
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [GJ_1005] observing_geometry = true (user)
+[ Info: [GJ_1005] barycentric_lighttime = true (user)
+[ Info: [GJ_1005] observing_geometry = true (user)
+[ Info: [GJ_1005] barycentric_lighttime = true (user)
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [GJ_1005] observing_geometry = true (user)
+[ Info: [GJ_1005] barycentric_lighttime = true (user)
+[ Info: [GJ_1005] observing_geometry = true (user)
+[ Info: [GJ_1005] barycentric_lighttime = true (user)

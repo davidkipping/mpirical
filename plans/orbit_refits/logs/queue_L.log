@@ -1,0 +1,11 @@
+skip Gl_54 (done)
+09:47 finished GJ_1005 (exit 0)
+09:58 finished GJ_2005 (exit 0)
+10:05 finished GJ_1038 (exit 0)
+10:13 finished Gl_84 (exit 0)
+10:21 finished Gl_190 (exit 0)
+10:29 finished Gl_263 (exit 0)
+10:37 finished Gl_330 (exit 0)
+./run_queue.sh: line 17: 18548 Done                    printf "%s\n" "$@"
+     18549 Terminated: 15          | xargs -P "$JOBS" -I{} bash -c 'run_one {}'
+./run_queue.sh: line 18: rt: command not found

@@ -1,0 +1,35 @@
+{
+ "name": "Gl 893.4",
+ "group": "L",
+ "file": "Gl_893.4",
+ "n_ground": 19,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 19.173,
+  "a": 220.44,
+  "e": 0.4395,
+  "Mtot": 0.85,
+  "e_Mtot": 0.12,
+  "plx": 32.5,
+  "e_plx": 1.5,
+  "a3p2": 2.914e-05,
+  "e_a3p2": 1.3e-07,
+  "elements": {
+   "Name": "Gl 893.4",
+   "P": 19.173,
+   "a": 220.44,
+   "e": 0.4395,
+   "i": 116.66,
+   "omega": 322.48,
+   "Omega": 29.02,
+   "T0": 58454.0,
+   "a3p2": 2.914e-05
+  }
+ },
+ "plx_new": 32.5,
+ "e_plx_new": 1.5,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.8488666363222576,
+ "e_Mtot_mann_at_new_plx": 0.11759637274839431,
+ "mann_oc_median_mann_rows": 1.5160529997652101
+}

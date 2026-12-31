@@ -1,0 +1,35 @@
+{
+ "name": "Gl 900",
+ "group": "L",
+ "file": "Gl_900",
+ "n_ground": 22,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 36.0,
+  "a": 444.0,
+  "e": 0.136,
+  "Mtot": 0.606,
+  "e_Mtot": 0.018,
+  "plx": 48.17,
+  "e_plx": 0.31,
+  "a3p2": 6.77e-05,
+  "e_a3p2": 1.5e-06,
+  "elements": {
+   "Name": "Gl 900",
+   "P": 36.0,
+   "a": 444.0,
+   "e": 0.136,
+   "i": 82.21,
+   "omega": 109.8,
+   "Omega": 8.01,
+   "T0": 54494.0,
+   "a3p2": 6.77e-05
+  }
+ },
+ "plx_new": 48.17,
+ "e_plx_new": 0.31,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.6057016123568986,
+ "e_Mtot_mann_at_new_plx": 0.017800409025811252,
+ "mann_oc_median_mann_rows": 2.249392364030807
+}

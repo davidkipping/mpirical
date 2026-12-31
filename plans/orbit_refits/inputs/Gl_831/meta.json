@@ -1,0 +1,35 @@
+{
+ "name": "Gl 831",
+ "group": "L",
+ "file": "Gl_831",
+ "n_ground": 53,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 1.93198,
+  "a": 145.44,
+  "e": 0.38957,
+  "Mtot": 0.4189,
+  "e_Mtot": 0.0033,
+  "plx": 125.3,
+  "e_plx": 0.3,
+  "a3p2": 0.0008242,
+  "e_a3p2": 2.9e-06,
+  "elements": {
+   "Name": "Gl 831",
+   "P": 1.93198,
+   "a": 145.44,
+   "e": 0.38957,
+   "i": 49.61,
+   "omega": 190.21,
+   "Omega": 144.21,
+   "T0": 58217.57,
+   "a3p2": 0.0008242
+  }
+ },
+ "plx_new": 125.3,
+ "e_plx_new": 0.3,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.41896659498157723,
+ "e_Mtot_mann_at_new_plx": 0.0033510086478488925,
+ "mann_oc_median_mann_rows": 3.6637286161438882
+}

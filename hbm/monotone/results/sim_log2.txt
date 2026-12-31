@@ -1,0 +1,34 @@
+32 fits
+isp3sp seed 100: div 0 rhat 1.005 35s t=39
+bern7sp seed 100: div 1 rhat 1.009 37s t=42
+polytrunc_hard seed 100: div 975 rhat 1.013 23s t=65
+polytrunc_soft0.005 seed 100: div 0 rhat 1.005 33s t=77
+bern7sp seed 101: div 5 rhat 1.002 32s t=99
+isp3sp seed 101: div 0 rhat 1.003 33s t=112
+polytrunc_hard seed 101: div 1303 rhat 1.009 27s t=129
+polytrunc_soft0.005 seed 101: div 0 rhat 1.002 34s t=149
+bern7sp seed 102: div 1 rhat 1.002 32s t=164
+isp3sp seed 102: div 0 rhat 1.003 26s t=178
+polytrunc_hard seed 102: div 390 rhat 1.003 25s t=192
+polytrunc_soft0.005 seed 102: div 0 rhat 1.001 32s t=212
+bern7sp seed 103: div 4 rhat 1.003 23s t=217
+polytrunc_hard seed 103: div 1507 rhat 1.081 19s t=238
+isp3sp seed 103: div 0 rhat 1.003 26s t=241
+polytrunc_soft0.005 seed 103: div 0 rhat 1.009 29s t=269
+bern7sp seed 104: div 3 rhat 1.001 27s t=270
+polytrunc_hard seed 104: div 1875 rhat 1.270 19s t=292
+isp3sp seed 104: div 0 rhat 1.003 24s t=296
+polytrunc_soft0.005 seed 104: div 0 rhat 1.003 30s t=325
+bern7sp seed 105: div 1 rhat 1.001 28s t=326
+isp3sp seed 105: div 0 rhat 1.001 27s t=354
+polytrunc_hard seed 105: div 186 rhat 1.002 26s t=355
+polytrunc_soft0.005 seed 105: div 0 rhat 1.003 31s t=387
+bern7sp seed 106: div 1 rhat 1.006 32s t=390
+polytrunc_hard seed 106: div 1832 rhat 1.029 18s t=411
+isp3sp seed 106: div 0 rhat 1.005 29s t=419
+polytrunc_soft0.005 seed 106: div 0 rhat 1.002 26s t=440
+bern7sp seed 107: div 7 rhat 1.001 32s t=453
+isp3sp seed 107: div 0 rhat 1.003 30s t=472
+polytrunc_hard seed 107: div 66 rhat 1.005 18s t=474
+polytrunc_soft0.005 seed 107: div 0 rhat 1.001 29s t=504
+DONE

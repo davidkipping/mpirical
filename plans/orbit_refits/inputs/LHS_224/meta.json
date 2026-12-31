@@ -1,0 +1,35 @@
+{
+ "name": "LHS 224",
+ "group": "C",
+ "file": "LHS_224",
+ "n_ground": 18,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 3.286,
+  "a": 156.38,
+  "e": 0.2231,
+  "Mtot": 0.248,
+  "e_Mtot": 0.0094,
+  "plx": 112.6,
+  "e_plx": 1.4,
+  "a3p2": 0.0003541,
+  "e_a3p2": 2e-06,
+  "elements": {
+   "Name": "LHS 224",
+   "P": 3.286,
+   "a": 156.38,
+   "e": 0.2231,
+   "i": 131.76,
+   "omega": 73.73,
+   "Omega": 173.93,
+   "T0": 58535.0,
+   "a3p2": 0.0003541
+  }
+ },
+ "plx_new": 112.6,
+ "e_plx_new": 1.4,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.24803373619690514,
+ "e_Mtot_mann_at_new_plx": 0.009357167728149603,
+ "mann_oc_median_mann_rows": 2.2001504141852526
+}

@@ -1,0 +1,51 @@
+[17:35:12] Gl_695: model built, D = 27, group R
+[17:36:07] Gl_695: initialized after 85.0 s
+[18:00:21] Gl_695: run 1: Λ=12.21, Λ_var=7.37, round trips (last round)=12, total=23, 1454 s
+[18:23:47] Gl_695: run 2: Λ=12.27, Λ_var=6.78, round trips (last round)=54, total=103, 1406 s
+[18:48:06] Gl_695: run 3: Λ=12.17, Λ_var=6.96, round trips (last round)=58, total=95, 1459 s
+[19:13:11] Gl_695: run 4: Λ=12.23, Λ_var=6.75, round trips (last round)=55, total=97, 1506 s
+[19:13:15] Gl_695: posterior written (8192 samples)
+[19:13:18] Gl_695: diagnostics written
+[19:13:36] Gl_695: residual plot written
+[19:13:36] Gl_695: done in 98.9 min
+[ Info: [Gl_695] observing_geometry = true (auto): no observation can report comparable predictions (RobustRelAstrom, GaiaScaledDR4); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: [Gl_695] barycentric_lighttime = true (auto): no observation can report comparable predictions (RobustRelAstrom, GaiaScaledDR4); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: Initializing with 16 fixed parameters
+┌ Info: Starting values not provided for all parameters! Guessing starting point using global optimization:
+│   num_params = 11
+└   num_fixed = 16
+┌ Info: Found sample of initial positions
+│   logpost_range = (-218.79058311627733, -207.36794835016326)
+└   mean_logpost = -212.03785464509588
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [Gl_695] observing_geometry = true (user)
+[ Info: [Gl_695] barycentric_lighttime = true (user)
+[ Info: [Gl_695] observing_geometry = true (user)
+[ Info: [Gl_695] barycentric_lighttime = true (user)
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [Gl_695] observing_geometry = true (user)
+[ Info: [Gl_695] barycentric_lighttime = true (user)
+[ Info: [Gl_695] observing_geometry = true (user)
+[ Info: [Gl_695] barycentric_lighttime = true (user)
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [Gl_695] observing_geometry = true (user)
+[ Info: [Gl_695] barycentric_lighttime = true (user)
+[ Info: [Gl_695] observing_geometry = true (user)
+[ Info: [Gl_695] barycentric_lighttime = true (user)
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [Gl_695] observing_geometry = true (user)
+[ Info: [Gl_695] barycentric_lighttime = true (user)
+[ Info: [Gl_695] observing_geometry = true (user)
+[ Info: [Gl_695] barycentric_lighttime = true (user)

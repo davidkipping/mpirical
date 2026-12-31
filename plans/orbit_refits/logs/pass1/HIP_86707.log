@@ -1,0 +1,33 @@
+[15:58:24] HIP_86707: model built, D = 27, group R
+[15:59:09] HIP_86707: initialized after 75.0 s
+[16:14:41] HIP_86707: run 1: Λ=11.67, Λ_var=6.35, round trips (last round)=57, total=106, 932 s
+[16:29:47] HIP_86707: run 2: Λ=11.53, Λ_var=6.27, round trips (last round)=60, total=102, 907 s
+[16:29:50] HIP_86707: posterior written (4096 samples)
+[16:29:53] HIP_86707: diagnostics written
+[16:30:11] HIP_86707: residual plot written
+[16:30:11] HIP_86707: done in 32.3 min
+[ Info: [HIP_86707] observing_geometry = true (auto): no observation can report comparable predictions (RobustRelAstrom, GaiaScaledDR4); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: [HIP_86707] barycentric_lighttime = true (auto): no observation can report comparable predictions (RobustRelAstrom, GaiaScaledDR4); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: Initializing with 16 fixed parameters
+┌ Info: Starting values not provided for all parameters! Guessing starting point using global optimization:
+│   num_params = 11
+└   num_fixed = 16
+┌ Info: Found sample of initial positions
+│   logpost_range = (-151.44905172605064, -140.26239292636905)
+└   mean_logpost = -140.9995498354263
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [HIP_86707] observing_geometry = true (user)
+[ Info: [HIP_86707] barycentric_lighttime = true (user)
+[ Info: [HIP_86707] observing_geometry = true (user)
+[ Info: [HIP_86707] barycentric_lighttime = true (user)
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [HIP_86707] observing_geometry = true (user)
+[ Info: [HIP_86707] barycentric_lighttime = true (user)
+[ Info: [HIP_86707] observing_geometry = true (user)
+[ Info: [HIP_86707] barycentric_lighttime = true (user)

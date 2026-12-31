@@ -1,0 +1,35 @@
+{
+ "name": "GJ 1210",
+ "group": "L",
+ "file": "GJ_1210",
+ "n_ground": 22,
+ "n_dup_dropped": 3,
+ "mann": {
+  "P": 14.298,
+  "a": 307.75,
+  "e": 0.48392,
+  "Mtot": 0.259,
+  "e_Mtot": 0.022,
+  "plx": 82.0,
+  "e_plx": 2.3,
+  "a3p2": 0.00014259,
+  "e_a3p2": 3.4e-07,
+  "elements": {
+   "Name": "GJ 1210",
+   "P": 14.298,
+   "a": 307.75,
+   "e": 0.48392,
+   "i": 112.355,
+   "omega": 23.03,
+   "Omega": 60.61,
+   "T0": 59161.4,
+   "a3p2": 0.00014259
+  }
+ },
+ "plx_new": 82.0,
+ "e_plx_new": 2.3,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.25861130859970105,
+ "e_Mtot_mann_at_new_plx": 0.021769930719230255,
+ "mann_oc_median_mann_rows": 0.39229919463526
+}

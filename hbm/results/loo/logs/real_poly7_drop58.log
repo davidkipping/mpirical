@@ -1,0 +1,1 @@
+real poly7 drop58 fit 3.4 min, rhat 1.003, div 0, loglik 0.1 min, MC se max 0.853

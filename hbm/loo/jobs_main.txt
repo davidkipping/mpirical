@@ -1,0 +1,128 @@
+# full fits on the real data
+real poly3 full
+real poly4 full
+real poly5 full
+real poly6 full
+real poly7 full
+real bern5 full
+real bern6 full
+real bern7 full
+real bern8 full
+real bern9 full
+# simulation check
+sim_quintic poly5 full
+sim_quintic poly7 full
+sim_quintic bern5 full
+sim_quintic bern7 full
+sim_quintic bern9 full
+sim_steep poly5 full
+sim_steep poly7 full
+sim_steep bern5 full
+sim_steep bern7 full
+sim_steep bern9 full
+sim_flat poly5 full
+sim_flat poly7 full
+sim_flat bern5 full
+sim_flat bern7 full
+sim_flat bern9 full
+# 10-fold cross-validation (4 chains x 1000 draws after 1000 warm-up)
+real poly3 fold0 --warmup 1000 --samples 1000
+real poly4 fold0 --warmup 1000 --samples 1000
+real poly5 fold0 --warmup 1000 --samples 1000
+real poly6 fold0 --warmup 1000 --samples 1000
+real poly7 fold0 --warmup 1000 --samples 1000
+real bern5 fold0 --warmup 1000 --samples 1000
+real bern6 fold0 --warmup 1000 --samples 1000
+real bern7 fold0 --warmup 1000 --samples 1000
+real bern8 fold0 --warmup 1000 --samples 1000
+real bern9 fold0 --warmup 1000 --samples 1000
+real poly3 fold1 --warmup 1000 --samples 1000
+real poly4 fold1 --warmup 1000 --samples 1000
+real poly5 fold1 --warmup 1000 --samples 1000
+real poly6 fold1 --warmup 1000 --samples 1000
+real poly7 fold1 --warmup 1000 --samples 1000
+real bern5 fold1 --warmup 1000 --samples 1000
+real bern6 fold1 --warmup 1000 --samples 1000
+real bern7 fold1 --warmup 1000 --samples 1000
+real bern8 fold1 --warmup 1000 --samples 1000
+real bern9 fold1 --warmup 1000 --samples 1000
+real poly3 fold2 --warmup 1000 --samples 1000
+real poly4 fold2 --warmup 1000 --samples 1000
+real poly5 fold2 --warmup 1000 --samples 1000
+real poly6 fold2 --warmup 1000 --samples 1000
+real poly7 fold2 --warmup 1000 --samples 1000
+real bern5 fold2 --warmup 1000 --samples 1000
+real bern6 fold2 --warmup 1000 --samples 1000
+real bern7 fold2 --warmup 1000 --samples 1000
+real bern8 fold2 --warmup 1000 --samples 1000
+real bern9 fold2 --warmup 1000 --samples 1000
+real poly3 fold3 --warmup 1000 --samples 1000
+real poly4 fold3 --warmup 1000 --samples 1000
+real poly5 fold3 --warmup 1000 --samples 1000
+real poly6 fold3 --warmup 1000 --samples 1000
+real poly7 fold3 --warmup 1000 --samples 1000
+real bern5 fold3 --warmup 1000 --samples 1000
+real bern6 fold3 --warmup 1000 --samples 1000
+real bern7 fold3 --warmup 1000 --samples 1000
+real bern8 fold3 --warmup 1000 --samples 1000
+real bern9 fold3 --warmup 1000 --samples 1000
+real poly3 fold4 --warmup 1000 --samples 1000
+real poly4 fold4 --warmup 1000 --samples 1000
+real poly5 fold4 --warmup 1000 --samples 1000
+real poly6 fold4 --warmup 1000 --samples 1000
+real poly7 fold4 --warmup 1000 --samples 1000
+real bern5 fold4 --warmup 1000 --samples 1000
+real bern6 fold4 --warmup 1000 --samples 1000
+real bern7 fold4 --warmup 1000 --samples 1000
+real bern8 fold4 --warmup 1000 --samples 1000
+real bern9 fold4 --warmup 1000 --samples 1000
+real poly3 fold5 --warmup 1000 --samples 1000
+real poly4 fold5 --warmup 1000 --samples 1000
+real poly5 fold5 --warmup 1000 --samples 1000
+real poly6 fold5 --warmup 1000 --samples 1000
+real poly7 fold5 --warmup 1000 --samples 1000
+real bern5 fold5 --warmup 1000 --samples 1000
+real bern6 fold5 --warmup 1000 --samples 1000
+real bern7 fold5 --warmup 1000 --samples 1000
+real bern8 fold5 --warmup 1000 --samples 1000
+real bern9 fold5 --warmup 1000 --samples 1000
+real poly3 fold6 --warmup 1000 --samples 1000
+real poly4 fold6 --warmup 1000 --samples 1000
+real poly5 fold6 --warmup 1000 --samples 1000
+real poly6 fold6 --warmup 1000 --samples 1000
+real poly7 fold6 --warmup 1000 --samples 1000
+real bern5 fold6 --warmup 1000 --samples 1000
+real bern6 fold6 --warmup 1000 --samples 1000
+real bern7 fold6 --warmup 1000 --samples 1000
+real bern8 fold6 --warmup 1000 --samples 1000
+real bern9 fold6 --warmup 1000 --samples 1000
+real poly3 fold7 --warmup 1000 --samples 1000
+real poly4 fold7 --warmup 1000 --samples 1000
+real poly5 fold7 --warmup 1000 --samples 1000
+real poly6 fold7 --warmup 1000 --samples 1000
+real poly7 fold7 --warmup 1000 --samples 1000
+real bern5 fold7 --warmup 1000 --samples 1000
+real bern6 fold7 --warmup 1000 --samples 1000
+real bern7 fold7 --warmup 1000 --samples 1000
+real bern8 fold7 --warmup 1000 --samples 1000
+real bern9 fold7 --warmup 1000 --samples 1000
+real poly3 fold8 --warmup 1000 --samples 1000
+real poly4 fold8 --warmup 1000 --samples 1000
+real poly5 fold8 --warmup 1000 --samples 1000
+real poly6 fold8 --warmup 1000 --samples 1000
+real poly7 fold8 --warmup 1000 --samples 1000
+real bern5 fold8 --warmup 1000 --samples 1000
+real bern6 fold8 --warmup 1000 --samples 1000
+real bern7 fold8 --warmup 1000 --samples 1000
+real bern8 fold8 --warmup 1000 --samples 1000
+real bern9 fold8 --warmup 1000 --samples 1000
+real poly3 fold9 --warmup 1000 --samples 1000
+real poly4 fold9 --warmup 1000 --samples 1000
+real poly5 fold9 --warmup 1000 --samples 1000
+real poly6 fold9 --warmup 1000 --samples 1000
+real poly7 fold9 --warmup 1000 --samples 1000
+real bern5 fold9 --warmup 1000 --samples 1000
+real bern6 fold9 --warmup 1000 --samples 1000
+real bern7 fold9 --warmup 1000 --samples 1000
+real bern8 fold9 --warmup 1000 --samples 1000
+real bern9 fold9 --warmup 1000 --samples 1000

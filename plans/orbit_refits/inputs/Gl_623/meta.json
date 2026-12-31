@@ -1,0 +1,35 @@
+{
+ "name": "Gl 623",
+ "group": "C",
+ "file": "Gl_623",
+ "n_ground": 24,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 3.739,
+  "a": 238.13,
+  "e": 0.6273,
+  "Mtot": 0.4944,
+  "e_Mtot": 0.0044,
+  "plx": 125.0,
+  "e_plx": 0.3,
+  "a3p2": 0.0009659,
+  "e_a3p2": 5e-06,
+  "elements": {
+   "Name": "Gl 623",
+   "P": 3.739,
+   "a": 238.13,
+   "e": 0.6273,
+   "i": 153.15,
+   "omega": 247.83,
+   "Omega": 98.54,
+   "T0": 58141.3,
+   "a3p2": 0.0009659
+  }
+ },
+ "plx_new": 125.0,
+ "e_plx_new": 0.3,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.4945408,
+ "e_Mtot_mann_at_new_plx": 0.004385446391475209,
+ "mann_oc_median_mann_rows": 3.097786420174155
+}

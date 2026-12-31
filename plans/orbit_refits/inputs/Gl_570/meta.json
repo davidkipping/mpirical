@@ -1,0 +1,35 @@
+{
+ "name": "Gl 570",
+ "group": "L",
+ "file": "Gl_570",
+ "n_ground": 34,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 0.84564,
+  "a": 144.2,
+  "e": 0.76,
+  "Mtot": 0.854,
+  "e_Mtot": 0.039,
+  "plx": 170.011,
+  "e_plx": 0.085,
+  "a3p2": 0.00419,
+  "e_a3p2": 0.00019,
+  "elements": {
+   "Name": "Gl 570",
+   "P": 0.84564,
+   "a": 144.2,
+   "e": 0.76,
+   "i": 107.62,
+   "omega": 310.4,
+   "Omega": 16.03,
+   "T0": 58305.1,
+   "a3p2": 0.00419
+  }
+ },
+ "plx_new": 169.919175836679,
+ "e_plx_new": 0.023363367,
+ "plx_source": "dr4_single",
+ "Mtot_mann_at_new_plx": 0.8540569755476622,
+ "e_Mtot_mann_at_new_plx": 0.03872972288388068,
+ "mann_oc_median_mann_rows": 2.8633370999764955
+}

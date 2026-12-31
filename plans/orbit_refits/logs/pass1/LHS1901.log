@@ -1,0 +1,33 @@
+[13:20:25] LHS1901: model built, D = 26, group R
+[13:21:04] LHS1901: initialized after 67.0 s
+[13:34:12] LHS1901: run 1: Λ=11.33, Λ_var=6.55, round trips (last round)=43, total=119, 787 s
+[13:47:37] LHS1901: run 2: Λ=11.43, Λ_var=5.66, round trips (last round)=67, total=126, 806 s
+[13:47:40] LHS1901: posterior written (4096 samples)
+[13:47:43] LHS1901: diagnostics written
+[13:48:00] LHS1901: residual plot written
+[13:48:00] LHS1901: done in 28.1 min
+[ Info: [LHS1901] observing_geometry = true (auto): no observation can report comparable predictions (RobustRelAstrom, GaiaScaledDR4); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: [LHS1901] barycentric_lighttime = true (auto): no observation can report comparable predictions (RobustRelAstrom, GaiaScaledDR4); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: Initializing with 16 fixed parameters
+┌ Info: Starting values not provided for all parameters! Guessing starting point using global optimization:
+│   num_params = 10
+└   num_fixed = 16
+┌ Info: Found sample of initial positions
+│   logpost_range = (-58.217352718519095, -47.41774700732499)
+└   mean_logpost = -55.14605377699597
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [LHS1901] observing_geometry = true (user)
+[ Info: [LHS1901] barycentric_lighttime = true (user)
+[ Info: [LHS1901] observing_geometry = true (user)
+[ Info: [LHS1901] barycentric_lighttime = true (user)
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [LHS1901] observing_geometry = true (user)
+[ Info: [LHS1901] barycentric_lighttime = true (user)
+[ Info: [LHS1901] observing_geometry = true (user)
+[ Info: [LHS1901] barycentric_lighttime = true (user)

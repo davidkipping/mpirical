@@ -1,0 +1,38 @@
+
+info: downloading installer
+Welcome to Julia!
+
+This will download and install the official Julia Language distribution
+and its version manager Juliaup.
+
+Juliaup will be installed into the Juliaup home directory, located at:
+
+  ~/.juliaup
+
+The julia, juliaup and other commands will be added to
+Juliaup's bin directory, located at:
+
+  ~/.juliaup/bin
+
+This path will then be added to your PATH environment variable by
+modifying the profile files located at:
+
+  ~/.zshrc
+
+Julia will look for a new version of Juliaup itself every 1440 minutes when you start julia.
+
+You can uninstall at any time with juliaup self uninstall and these
+changes will be reverted.
+
+Now installing Juliaup
+    Checking for new Julia versions
+  Installing Julia 1.13.5+0.aarch64.apple.darwin14
+[2K  Installing Mounting installer...[2K  Installing Copying application...[2K  Installing Unmounting installer...[2K         Add Installed Julia channel 'release'
+   Configure Default Julia version set to 'release'.
+Julia was successfully installed on your system.
+
+Depending on which shell you are using, run one of the following
+commands to reload the PATH environment variable:
+
+  . ~/.zshrc
+

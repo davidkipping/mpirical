@@ -1,0 +1,33 @@
+[09:47:33] GJ_2005: model built, D = 17, group L
+[09:48:02] GJ_2005: initialized after 47.0 s
+[09:53:26] GJ_2005: run 1: Λ=8.03, Λ_var=5.59, round trips (last round)=202, total=366, 324 s
+[09:58:31] GJ_2005: run 2: Λ=8.07, Λ_var=5.67, round trips (last round)=179, total=359, 305 s
+[09:58:34] GJ_2005: posterior written (8192 samples)
+[09:58:36] GJ_2005: diagnostics written
+[09:58:51] GJ_2005: residual plot written
+[09:58:51] GJ_2005: done in 11.6 min
+[ Info: [GJ_2005] observing_geometry = true (auto): no observation can report comparable predictions (RobustRelAstrom); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: [GJ_2005] barycentric_lighttime = true (auto): no observation can report comparable predictions (RobustRelAstrom); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: Initializing with 5 fixed parameters
+┌ Info: Starting values not provided for all parameters! Guessing starting point using global optimization:
+│   num_params = 12
+└   num_fixed = 5
+┌ Info: Found sample of initial positions
+│   logpost_range = (-426.20922785901735, -411.8340320488095)
+└   mean_logpost = -415.0229503004638
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [GJ_2005] observing_geometry = true (user)
+[ Info: [GJ_2005] barycentric_lighttime = true (user)
+[ Info: [GJ_2005] observing_geometry = true (user)
+[ Info: [GJ_2005] barycentric_lighttime = true (user)
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [GJ_2005] observing_geometry = true (user)
+[ Info: [GJ_2005] barycentric_lighttime = true (user)
+[ Info: [GJ_2005] observing_geometry = true (user)
+[ Info: [GJ_2005] barycentric_lighttime = true (user)

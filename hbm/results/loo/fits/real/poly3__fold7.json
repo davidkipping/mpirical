@@ -1,0 +1,27 @@
+{
+ "dataset": "real",
+ "model": "poly3",
+ "split": "fold7",
+ "n_train": 63,
+ "test": [
+  3,
+  18,
+  20,
+  23,
+  26,
+  32,
+  59
+ ],
+ "minutes": 2.56095468600591,
+ "rhat_max": 1.002490758895874,
+ "neff_min": 1261.9986633991741,
+ "divergences": 0,
+ "warmup": 1000,
+ "samples": 1000,
+ "chains": 4,
+ "nmc": 32768,
+ "loglik_minutes": 0.24429171880086262,
+ "mc_se_max": 0.026568595319986343,
+ "mc_se_q99": 0.022947955317795275,
+ "frac_monotone_4_11.1": 0.026
+}

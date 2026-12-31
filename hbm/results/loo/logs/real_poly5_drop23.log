@@ -1,0 +1,1 @@
+real poly5 drop23 fit 2.8 min, rhat 1.003, div 0, loglik 0.0 min, MC se max 0.034

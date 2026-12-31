@@ -1,0 +1,35 @@
+{
+ "name": "Gl 804",
+ "group": "C",
+ "file": "Gl_804",
+ "n_ground": 23,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 14.731,
+  "a": 282.0,
+  "e": 0.5928,
+  "Mtot": 0.97,
+  "e_Mtot": 0.13,
+  "plx": 47.4,
+  "e_plx": 2.1,
+  "a3p2": 0.0001033,
+  "e_a3p2": 1.7e-06,
+  "elements": {
+   "Name": "Gl 804",
+   "P": 14.731,
+   "a": 282.0,
+   "e": 0.5928,
+   "i": 130.13,
+   "omega": 246.41,
+   "Omega": 79.56,
+   "T0": 58543.5,
+   "a3p2": 0.0001033
+  }
+ },
+ "plx_new": 47.4,
+ "e_plx_new": 2.1,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.9699856213012376,
+ "e_Mtot_mann_at_new_plx": 0.12990663843009764,
+ "mann_oc_median_mann_rows": 4.842000276086715
+}

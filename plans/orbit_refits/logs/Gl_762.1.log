@@ -1,0 +1,33 @@
+[12:35:50] Gl_762.1: model built, D = 15, group L
+[12:36:10] Gl_762.1: initialized after 36.0 s
+[12:40:02] Gl_762.1: run 1: Λ=6.39, Λ_var=4.83, round trips (last round)=218, total=421, 231 s
+[12:43:31] Gl_762.1: run 2: Λ=6.30, Λ_var=4.81, round trips (last round)=199, total=411, 209 s
+[12:43:33] Gl_762.1: posterior written (8192 samples)
+[12:43:36] Gl_762.1: diagnostics written
+[12:43:51] Gl_762.1: residual plot written
+[12:43:51] Gl_762.1: done in 8.3 min
+[ Info: [Gl_762.1] observing_geometry = true (auto): no observation can report comparable predictions (RobustRelAstrom); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: [Gl_762.1] barycentric_lighttime = true (auto): no observation can report comparable predictions (RobustRelAstrom); nothing to measure, so keeping the correction on — no draws needed (seed 0xc70f177e5000001)
+[ Info: Initializing with 5 fixed parameters
+┌ Info: Starting values not provided for all parameters! Guessing starting point using global optimization:
+│   num_params = 10
+└   num_fixed = 5
+┌ Info: Found sample of initial positions
+│   logpost_range = (-155.69779477757248, -144.78627964521905)
+└   mean_logpost = -148.3931005105106
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [Gl_762.1] observing_geometry = true (user)
+[ Info: [Gl_762.1] barycentric_lighttime = true (user)
+[ Info: [Gl_762.1] observing_geometry = true (user)
+[ Info: [Gl_762.1] barycentric_lighttime = true (user)
+┌ Warning: This model has priors that cannot be sampled IID.
+└ @ OctofitterPigeonsExt ~/.julia/packages/Octofitter/OCFmW/ext/OctofitterPigeonsExt.jl:192
+[ Info: Sampler running with multiple threads     : true
+[ Info: Likelihood evaluated with multiple threads: false
+[ Info: [Gl_762.1] observing_geometry = true (user)
+[ Info: [Gl_762.1] barycentric_lighttime = true (user)
+[ Info: [Gl_762.1] observing_geometry = true (user)
+[ Info: [Gl_762.1] barycentric_lighttime = true (user)

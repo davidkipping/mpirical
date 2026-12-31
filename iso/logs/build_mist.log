@@ -1,0 +1,18 @@
+Holoviews not imported. Some visualizations will not be available.
+PyMultiNest not imported.  MultiNest fits will not work.
+./.venv-iso/lib/python3.11/site-packages/tables/attributeset.py:462: NaturalNameWarning: object name is not a valid Python identifier: 'axis1_name[Fe/H]'; it does not match the pattern ``^[a-zA-Z_][a-zA-Z0-9_]*$``; you will not be able to use natural naming to access this object; using ``getattr()`` will still work, though
+  check_attribute_name(name)
+./.venv-iso/lib/python3.11/site-packages/pandas/core/arraylike.py:402: RuntimeWarning: divide by zero encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+./.venv-iso/lib/python3.11/site-packages/pandas/core/arraylike.py:402: RuntimeWarning: divide by zero encountered in log10
+  result = getattr(ufunc, method)(*inputs, **kwargs)
+./.venv-iso/lib/python3.11/site-packages/isochrones/models.py:148: SettingWithCopyWarning: 
+A value is trying to be set on a copy of a slice from a DataFrame.
+Try using .loc[row_indexer,col_indexer] = value instead
+
+See the caveats in the documentation: https://pandas.pydata.org/pandas-docs/stable/user_guide/indexing.html#returning-a-view-versus-a-copy
+  subdf.loc[:, "dm_deep"] = deriv
+['K'] ['K']
+(1494453, 16) 0.1 300 5 10.13 -4 0.5
+(3841.0089512554855, 4.763402127122544, 0.022849559019008536, array([5.49163984]))
+t 100.97223901748657

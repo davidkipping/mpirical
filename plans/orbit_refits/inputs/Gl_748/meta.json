@@ -1,0 +1,35 @@
+{
+ "name": "Gl 748",
+ "group": "L",
+ "file": "Gl_748",
+ "n_ground": 44,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 2.47609,
+  "a": 146.38,
+  "e": 0.4565,
+  "Mtot": 0.5369,
+  "e_Mtot": 0.0071,
+  "plx": 98.4,
+  "e_plx": 0.3,
+  "a3p2": 0.0005116,
+  "e_a3p2": 4.8e-06,
+  "elements": {
+   "Name": "Gl 748",
+   "P": 2.47609,
+   "a": 146.38,
+   "e": 0.4565,
+   "i": 131.82,
+   "omega": 24.26,
+   "Omega": 177.15,
+   "T0": 58171.0,
+   "a3p2": 0.0005116
+  }
+ },
+ "plx_new": 98.4,
+ "e_plx_new": 0.3,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.5369640871701201,
+ "e_Mtot_mann_at_new_plx": 0.0070357393837178015,
+ "mann_oc_median_mann_rows": 3.385489140162875
+}

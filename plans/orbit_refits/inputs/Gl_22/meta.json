@@ -1,0 +1,35 @@
+{
+ "name": "Gl 22",
+ "group": "C",
+ "file": "Gl_22",
+ "n_ground": 37,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 15.4275,
+  "a": 510.26,
+  "e": 0.1576,
+  "Mtot": 0.572,
+  "e_Mtot": 0.011,
+  "plx": 99.2,
+  "e_plx": 0.6,
+  "a3p2": 0.0005582,
+  "e_a3p2": 2.6e-06,
+  "elements": {
+   "Name": "Gl 22",
+   "P": 15.4275,
+   "a": 510.26,
+   "e": 0.1576,
+   "i": 44.29,
+   "omega": 104.9,
+   "Omega": 176.75,
+   "T0": 57447.0,
+   "a3p2": 0.0005582
+  }
+ },
+ "plx_new": 99.2,
+ "e_plx_new": 0.6,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.5718140414680609,
+ "e_Mtot_mann_at_new_plx": 0.01071205124890761,
+ "mann_oc_median_mann_rows": 8.935896085019918
+}

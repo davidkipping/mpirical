@@ -1,0 +1,16 @@
+E1230 11:27:52.266675 100901533 slow_operation_alarm.cc:73] Constant folding an instruction is taking > 1s:
+
+  %gather.19 = f32[2293760,1,1]{2,1,0} gather(%constant.91, %constant.255), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0,1}, index_vector_dim=1, slice_sizes={1,1}, metadata={op_name="jit(one)/vmap(jit(take_along_axis))/gather" stack_frame_id=93}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+E1230 11:27:52.332714 100901451 slow_operation_alarm.cc:140] The operation took 1.070633s
+Constant folding an instruction is taking > 1s:
+
+  %gather.19 = f32[2293760,1,1]{2,1,0} gather(%constant.91, %constant.255), offset_dims={1,2}, collapsed_slice_dims={}, start_index_map={0,1}, index_vector_dim=1, slice_sizes={1,1}, metadata={op_name="jit(one)/vmap(jit(take_along_axis))/gather" stack_frame_id=93}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+sim_quintic bern7 full fit 9.7 min, rhat 1.002, div 0, loglik 26.3 min, MC se max 0.117

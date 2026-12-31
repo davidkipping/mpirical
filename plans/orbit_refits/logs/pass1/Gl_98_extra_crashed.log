@@ -1,0 +1,12 @@
+[19:14:18] Gl_98: model built, D = 28, group R
+[19:15:05] Gl_98: initialized after 79.0 s
+[19:32:44] Gl_98: run 1: Λ=11.74, Λ_var=5.90, round trips (last round)=59, total=93, 1059 s
+[19:50:02] Gl_98: run 2: Λ=11.72, Λ_var=6.67, round trips (last round)=31, total=83, 1038 s
+[20:07:18] Gl_98: run 3: Λ=11.79, Λ_var=6.15, round trips (last round)=36, total=85, 1036 s
+
+[44388] signal 11 (2): Segmentation fault: 11
+in expression starting at ./plans/orbit_refits/fit_system.jl:64
+
+[44388] signal 4 (1): Illegal instruction: 4
+in expression starting at ./plans/orbit_refits/fit_system.jl:64
+Allocations: 9748436227 (Pool: 9747486744; Big: 949483); GC: 47575

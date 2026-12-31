@@ -1,0 +1,35 @@
+{
+ "name": "GJ 2005",
+ "group": "L",
+ "file": "GJ_2005",
+ "n_ground": 60,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 17.296,
+  "a": 463.36,
+  "e": 0.029,
+  "Mtot": 0.1567,
+  "e_Mtot": 0.0055,
+  "plx": 128.5,
+  "e_plx": 1.5,
+  "a3p2": 0.0003326,
+  "e_a3p2": 1.5e-06,
+  "elements": {
+   "Name": "GJ 2005",
+   "P": 17.296,
+   "a": 463.36,
+   "e": 0.029,
+   "i": 62.816,
+   "omega": 143.3,
+   "Omega": 11.798,
+   "T0": 59158.0,
+   "a3p2": 0.0003326
+  }
+ },
+ "plx_new": 128.5,
+ "e_plx_new": 1.5,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.1567519174097429,
+ "e_Mtot_mann_at_new_plx": 0.0055347005337691504,
+ "mann_oc_median_mann_rows": 4.477644198044425
+}

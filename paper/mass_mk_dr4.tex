@@ -1,0 +1,741 @@
+%% Draft: mass--M_Ks recalibration with Gaia DR4. Written 2026-12-29.
+%% Items marked TODO need checking or a decision before submission.
+\documentclass[twocolumn]{aastex631}
+\usepackage{amsmath}
+
+\newcommand{\mks}{M_{K_S}}
+\newcommand{\dK}{\Delta K_S}
+\newcommand{\msun}{M_\odot}
+\newcommand{\atp}{\alpha^3/P^2}
+
+\shorttitle{M dwarf mass--$\mks$ relation with Gaia DR4}
+\shortauthors{TODO}
+
+\begin{document}
+
+\title{A Revised Mass--$\mks$ Relation for M Dwarfs from Gaia DR4 Parallaxes, Orbits and Mass Ratios}
+
+\author{TODO}
+\affiliation{TODO}
+
+\begin{abstract}
+We recalibrate the empirical relation between the absolute 2MASS $K_S$ magnitude and the mass of M dwarfs
+\citep{Mann2019} using Gaia DR4. The sample has 70 binaries: 61 of the 62 systems of \citet{Mann2019} and 9 new pairs that Gaia resolves.
+The recalibration uses five new ingredients:
+DR4 parallaxes;
+refitted orbits for 41 of the original systems, combining Gaia DR4 per-transit astrometry with new ground-based positions;
+individual dynamical masses, through Gaia and literature mass ratios, for 39 systems;
+$K$-band contrasts with a sign error in the published table corrected;
+and a calibrated prediction of $\dK$ from Gaia $G$ for pairs never imaged with adaptive optics.
+All of these are fitted in one hierarchical Bayesian model. It treats each star's true $\mks$, each system's
+parallax and each star's deviation from the relation as unknowns, so errors in both coordinates and their
+correlation through the shared parallax are propagated exactly. The relation is a degree-7 polynomial constrained to decrease
+monotonically, and we recommend it for $3.75\le\mks\le10.5$. It is now determined to 0.7--0.8\% over $5<\mks<9$, 1.25--1.6 times better than
+with the original data under the same model. Relative to the original data it is higher in mass by up to 3.7\% at $\mks\approx7$,
+about 5 times the uncertainty of the new relation.
+The intrinsic scatter is $3.3\pm0.3\%$ per star. It is not smaller than before, but it is now measured on
+individual stars. Mann's 2.0\% applies to the total mass of a binary, so expressed per star it is about 2.8\%, consistent with ours. With the new data the
+scatter is measured twice as precisely, and we argue it is astrophysical. The relation therefore cannot give single-star
+masses better than about 3\%, however precise the photometry.
+We extend the model to radius in the same fit, using 120 stars with bolometric-flux radii and 29 with
+interferometric diameters. The radius relation has an intrinsic scatter of only $1.4\pm0.3\%$. The correlation between a star's mass and
+radius deviations is unconstrained by present data, and marginalizing over it gives a mean-density scatter of
+5.6--6.7\% for $5\le\mks\le9$. That is 2--2.8 times larger than chains that compute radius from mass imply for mid- and late-M dwarfs.
+We release \texttt{mkmass} and \texttt{mkstar}, which return mass, radius, density and surface gravity from a parallax and $K_S$.
+\end{abstract}
+
+\keywords{Binary stars (154) --- M dwarf stars (982) --- Stellar masses (1614) --- Astrometric binary stars (79) --- Bayesian statistics (1900)}
+
+%% ------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+
+Masses of M dwarfs are usually estimated from their near-infrared luminosity. The relation of \citet{Mann2019} maps
+absolute $K_S$ magnitude to mass. It was calibrated on 62 visual binaries with adaptive-optics (AO) orbits and gives masses
+with a quoted precision of 2--3\%. It underpins the masses, and hence the radii and densities, of most M-dwarf
+planet hosts, including the mass--radius relation of \citet{Kipping2025}.
+
+Three limitations of that calibration can now be addressed.
+\begin{enumerate}
+\item Most total masses were limited by pre-Gaia parallaxes, because the total mass scales as $\varpi^{-3}$.
+\item Relative AO astrometry measures only the total mass. The fit therefore constrains the sum of two stars'
+deviations from the relation, not each star's deviation.
+\item The intrinsic scatter was modeled as an error on the total mass. That is not the quantity a user needs when
+estimating the mass of one star.
+\end{enumerate}
+Gaia DR4 \citep{GaiaDR4} provides parallaxes at the 0.1\% level for many of these systems. It also provides
+per-transit astrometry of each star in resolved pairs, which measures the mass ratio directly, and a new sample of resolved
+low-mass binaries with orbits. We combine these in a single model and report what changes.
+
+%% ------------------------------------------------------------------
+\section{Data}\label{sec:data}
+
+\subsection{The Mann et al.\ sample and parallaxes}
+We start from the 62 systems, 124 stars, of \citet{Mann2019}: combined 2MASS $K_S$ \citep{Skrutskie2006},
+$\dK$, [Fe/H] and orbital $\atp$.
+
+DR4 parallaxes replace the originals for 25 of the 61 systems retained: 19 from resolved-pair orbit solutions, 4 from other non-single-star
+solutions and 2 from single-star solutions. Over the 70 systems the median fractional parallax error is 0.23\%,
+against 1.7\% for the original 62. Gl~301 is excluded as a triple (\S\ref{sec:overrides}).
+
+\subsection{The $K$-band contrasts}\label{sec:dK}
+Many of the published $\dK$ rest on AO images taken in filters other than $K_S$, converted to $K_S$ with empirical
+color corrections (\citealt{Mann2019}, appendix):
+\begin{itemize}
+\item NIRC2 $K_{\rm cont}$: $\Delta K_S-\Delta K_{\rm cont}=0.005+0.031\,\Delta K_{\rm cont}$;
+\item KIR $K'$: $\approx-0.021\,\Delta K'$;
+\item NaCo $K_S$: $\approx-0.011\,\Delta K_S$.
+\end{itemize}
+The $\dK$ in Table~1 of \citet{Mann2019} equal the inverse-variance weighted mean of the individual contrasts in their Table~2
+only if these corrections are applied with the opposite sign. With that sign they are reproduced for all 55 systems with Table~2
+contrasts, with a robust standard deviation of 0.006~mag. Three further checks independently favor the sign as plotted:
+\begin{itemize}
+\item synthetic photometry of IRTF spectra;
+\item our re-reduction of archival NIRC2 frames of Gl~125, HIP~111685 and HIP~86707, three systems whose published $\dK$
+disagreed with a Gaia-based prediction. With the plotted sign, the disagreement disappears;
+\item the prediction of $\dK$ from Gaia $G$ (\S\ref{sec:newpairs}), whose rms against the measured values falls from 0.084 to
+0.067~mag when the sign is corrected.
+\end{itemize}
+
+A.~Mann (priv.\ comm., 2026) confirms the following:
+\begin{itemize}
+\item the sign of every filter correction is flipped in Table~1;
+\item the appendix figures are correct;
+\item the original mass--$\mks$ fit used the correctly signed magnitudes, so the published relation is unaffected and the error
+is confined to the table;
+\item the following were entered by hand and are correct as published: Gl~570~BC, Gl~22~AC, Gl~831, and the seven systems taken
+from \citet{Dupuy2017}.
+\end{itemize}
+%% TODO: replace with Mann's corrected table when he sends it. His re-derivation suggests a Kcont slope nearer 0.036.
+
+We adopt the corrected contrasts for all systems. This shifts 47 systems, 24 of them by more than 0.02~mag and
+17 by more than 0.05~mag. The largest shift is 0.21~mag (Gl~84). We include the uncertainty of the $K_{\rm cont}$ slope as an
+error of 0.005~mag per magnitude of contrast. Because \citet{Mann2019} fitted the corrected values, our reproduction of their
+relation (\S\ref{sec:results}) uses them too. We also report a fit to the Table~1 values, to show the error made by anyone who
+refits from the published table.
+
+\subsection{Orbit refits}\label{sec:orbits}
+We refitted 41 of the 62 orbits with \texttt{Octofitter} \citep{Thompson2023}, sampling with parallel tempering
+\citep{Surjanovic2023}:
+\begin{itemize}
+\item \textbf{19 systems resolved by Gaia} (group R). We fit the DR4 per-transit along-scan positions of both stars in
+the absolute frame jointly with all ground-based relative astrometry. This yields both masses with no mass--luminosity assumption.
+The mass ratio $q=M_B/M_A$ is measured to 0.1--5\%.
+\item \textbf{22 systems with new ground-based positions} published since \citet{Mann2019} (group L). For these we obtain only the total.
+\end{itemize}
+The ground astrometry is modeled with Student-$t$ errors, one extra noise term per instrument, and a mixture
+term for 180$^\circ$ ambiguities in speckle position angles. Each star's Gaia per-transit data have their own error scale,
+jitter and color term.
+
+We checked the pipeline in two ways:
+\begin{itemize}
+\item On Gl~54, \texttt{orbitize!} \citep{Blunt2020} and our pipeline agree on every parameter to within $0.2\sigma$.
+\item For Gl~234~A we obtain $0.2225\,\msun$, against $0.223\,\msun$ from HST astrometry \citep{Benedict2016}.
+\end{itemize}
+
+Six of our group-R systems also have orbits fitted to Gaia data alone by \citet{GaiaKervella2026}. Their mass
+ratios agree with ours for Gl~65, Gl~234 and Gl~695~BC, and within $0.7$--$1.9\sigma$ of their (4--15 times larger) errors
+for Gl~473 (Wolf~424; their components A and B are our B and A), HD~239960 and 2M0736+07. Their orbits for Gl~473 and 2M0736+07
+have periods of 19.5 and 19.8~yr, against our 15.80 and 23.75~yr. Those orbits match the 2017--2020 positions,
+but they miss the older ground-based positions by up to $1''$ and the 2021--2025 SOAR positions by up to $0\farcs4$.
+Ours fit both with median residuals of 4--9~mas. The DR4 catalogue's own mass ratios agree with ours for all three systems
+($<0.8\sigma$). We therefore keep our values.
+
+Seven systems move by more than $2\sigma$ from the \citet{Mann2019} total mass at the new parallax.
+The largest change is LHS~4009, $+6.7\%$, whose period drops from 24.7 to 21.0~yr. The remaining 21 systems keep the
+\citet{Mann2019} orbits. Seven of them were tested against newer astrometry and agree within $2.2\sigma$.
+
+Sampling of about ten long-period orbits is slow. Formal $\hat R$ is as large as 1.24 for HD~239960, but independent runs agree on the
+total mass to better than the quoted $1\sigma$.
+
+The refits used log-uniform priors on each mass. Before using the samples we reweight them to priors that are flat
+in $\atp$ and $q$ (\S\ref{sec:orbitlike}). This shifts no median by more than $0.15\sigma$.
+
+\subsection{Literature mass ratios}\label{sec:litq}
+Eleven further systems have an orbital total mass but no Gaia mass ratio. For them we adopt published ratios, which turn each
+total into two individual masses. For ten systems (GJ~1005, Gl~22~AC, Gl~54, GJ~1081, LHS~224, Gl~623, Gl~748, GJ~1245~AC, Gl~791.2 and Gl~831)
+\citet{Benedict2016} measure the mass fraction $f=M_B/(M_A+M_B)$ from HST Fine Guidance Sensor astrometry, comparing the photocenter's orbit with
+the relative orbit. This needs only their measured $V$-band contrast, not a mass--luminosity relation. We use $q=f/(1-f)$.
+LHS~224 is their G~193-027. In every case their primary is the brighter star in $K$, as in \citet{Mann2019}.
+For GJ~2005~BC we take $M_C/M_B=0.92\pm0.01$ from the motion of the B+C center of mass about A \citep{Kohler2012}. Their fit has reduced $\chi^2=2.6$, so we inflate the error by $\sqrt{2.6}$.
+We use only the ratios. The published individual masses rest on older parallaxes and orbits, which ours supersede. The ratio and the total come from
+different analyses, so we treat them as independent. Where \citet{Benedict2016} and our Gaia fits overlap (Gl~234 and Gl~469),
+the ratios agree to $0.7\sigma$ and $1.5\sigma$. With these, 39 systems have individual masses.
+
+\subsection{New Gaia pairs and $\dK$ from Gaia photometry}\label{sec:newpairs}
+Among DR4 resolved-pair orbits with both components below $0.7\,\msun$, 9 cover enough of the orbit to break
+the degeneracy between period and eccentricity:
+\begin{itemize}
+\item at least 120$^\circ$ of true anomaly within the DR4 time span;
+\item a fractional period error below 10\%.
+\end{itemize}
+They have no AO contrasts, so we predict $\dK$ from each star's Gaia $G$. For this we fit a model of $G-K_S$ as a function
+of $M_G$, with a cubic spline, a metallicity term, a scatter that varies with $M_G$ and an outlier component. It is fitted
+to 4148 literature-vetted single stars and 940 wide binaries. The wide pairs calibrate how the color residuals of two
+stars in one system are correlated ($\rho=0.96$ falling to 0.73 between $\Delta G=0$ and 4). The predicted $\dK$ errors
+are 0.03--0.05~mag at $\Delta G\lesssim1$. On 18 Mann systems the prediction matches the measured $\dK$ with an rms of 0.067~mag after the
+$K_{\rm cont}$ correction (0.049~mag using our re-reduced values), against 0.084~mag with the published contrasts.
+
+For pairs closer than $0.2''$ we inflate the errors further and correct a small bias in $G$. Both are calibrated on
+381 dwarf pairs with speckle contrasts.
+
+\subsection{Data-quality overrides}\label{sec:overrides}
+A first fit showed two systems more than $5\sigma$ from the relation, far outside the rest.
+\begin{itemize}
+\item \textbf{Gl~301 ($+29\%$, $8\sigma$) is a triple, and we exclude it.} DR4 resolves the 62-yr pair (separation $1.16''$).
+Its brighter star has a 195-day orbit from both RVS velocities ($P=194.0\pm0.8$~d, $K=5.8\pm0.4$~km\,s$^{-1}$) and
+astrometry ($P=195.2\pm0.1$~d, photocenter semi-major axis 7.5~mas, $i=27^\circ\pm3^\circ$). Together these imply an unseen
+companion of roughly $0.3\,\msun$. The DR4 parallax of the primary ($47.06\pm0.05$~mas), fitted with that orbit, agrees with the
+independent parallax of the secondary ($47.10\pm0.12$~mas). The resulting total of $1.6\,\msun$ is therefore real but includes
+the hidden star, whose light also contaminates the combined $K_S$. The pre-Gaia parallax ($53.0\pm2.2$~mas) had hidden the excess.
+The photometry agrees. From the two stars' $G$, our $G$-to-$K$ model predicts $\dK=0.36\pm0.03$, against the measured 0.51--0.54.
+Star A is 0.11~mag redder in $G-K_S$ than single stars of the same $M_G$. Masses of $0.61$, $\approx0.35$ and $0.57\,\msun$ for
+Aa, Ab and B reproduce the combined $K_S$, $\dK$, both $G$ magnitudes, the photocenter orbit, the mass function and the total mass
+($\chi^2\approx5$ for seven observables). We find no published companion to Gl~301~A.
+%% TODO: recheck SIMBAD references (CDS was offline 2026-12-30).
+\item \textbf{DR4~2949436372400766336 ($-18\%$, $6\sigma$).} This new pair has half an orbit covered and no periastron
+passage, yet DR4 quotes a 0.6\% error on the total mass. We keep its mass ratio and drop its total. Six of the Mann
+systems show the same failure: DR4 flags them as determining only the mass ratio, and our refits find their DR4
+periods and totals wrong by up to a factor of 3.4 in mass.
+\end{itemize}
+
+%% ------------------------------------------------------------------
+\section{Model}\label{sec:model}
+
+\subsection{The relation}
+We write the relation as a polynomial in the form of \citet{Mann2019}, but of degree 7:
+\begin{equation}\label{eq:rel}
+\log_{10}\left(M/\msun\right)=f(\mks)=\sum_{i=0}^{7}a_i\,(\mks-7.5)^i=\sum_{i=0}^{7}b_i\,x^i,
+\end{equation}
+with $x=(\mks-7.5)/3$.
+Mass must fall as $\mks$ rises. \citet{Mann2019} enforced this by discarding coefficient draws whose derivative changed sign over their
+sample. We instead build it into the parameterization. On $3.75\le\mks\le11.25$ we write $f$ in the Bernstein basis, where a
+polynomial decreases monotonically if its Bernstein coefficients do. We parameterize $f$ by its value at $\mks=7.5$ and seven
+positive decrements, $\delta_k=\mathrm{softplus}(u_k)$ with $u_k\sim\mathcal{N}(1.5,3)$. Every posterior draw is then monotone on
+the whole range, and each converts exactly to the $a_i$ and $b_i$ of Equation~(\ref{eq:rel}).
+
+A degree-5 polynomial is too restrictive in this basis: the published quintic of \citet{Mann2019} has Bernstein coefficients
+that are not ordered on $3.75$--$11.25$, although it decreases there. Degree 7 removes this restriction. In simulations
+(\S\ref{sec:valid}), the monotone degree-7 form recovers the relation with 15--30\% smaller errors than an unconstrained quintic,
+and with about 40\% smaller errors at both ends of the range.
+
+\subsection{Errors in both coordinates}\label{sec:2d}
+Both coordinates of the relation are measured, and their errors are correlated, because the parallax enters both $\mks$ and the
+dynamical mass. \citet[\S7--8]{Hogg2010} recommend writing a generative model for the measurements in terms of the
+true coordinates and marginalizing over them. For a nonlinear relation, and with a parallax shared between the axes,
+the simplest exact way to do this is to sample the true coordinates as latent parameters.
+
+For binary $j$ with components A (brighter in $K$) and B, the latent parameters are:
+\begin{itemize}
+\item the parallax $\varpi_j$;
+\item $\mks$ of star A;
+\item the true contrast $\Delta K_{S,j}$, which gives $\mks$ of star B;
+\item one standard-normal deviate per star, $z_{jA}$ and $z_{jB}$ (\S\ref{sec:scatter}).
+\end{itemize}
+The measurements are then predicted as:
+\begin{align}
+K_{S,j}^{\rm obs} &\sim \mathcal{N}\!\left(K_{S,j}(M_{K_S,jA},\Delta K_{S,j},\varpi_j),\ \sigma_{K,j}\right),\\
+\varpi_j^{\rm obs} &\sim \mathcal{N}\!\left(\varpi_j,\ \sigma_{\varpi,j}\right),\\
+\Delta K_{S,j}^{\rm obs} &\sim \mathcal{N}\!\left(\Delta K_{S,j},\ \sqrt{\sigma_{\Delta K,j}^2+\tau^2\,[\text{Gaia}]}\right),
+\end{align}
+where $K_{S,j}$ is the combined apparent magnitude of the two stars. The term $\tau$ is a free extra error, applied only to
+$\dK$ predicted from Gaia $G$.
+
+This differs from \citet{Mann2019} in two ways. They also sampled the parallaxes, so the shared parallax was
+handled exactly in both analyses. But they propagated the errors of $K_S$ and $\dK$ into the predicted total mass
+by linearization, whereas we sample them. We also keep the anticorrelation between the two stars' $\mks$ that an error in
+$\dK$ induces.
+
+The priors on the latent magnitudes are flat. \citet{Hogg2010} and \citet{Kelly2007} point out that the prior on the true
+abscissae matters when their errors are comparable to their spread. Here the errors are 0.02--0.07~mag against a spread of
+6~mag, so the effect is negligible.
+
+\subsection{Intrinsic scatter}\label{sec:scatter}
+Each star's mass scatters about the relation independently:
+\begin{equation}\label{eq:scatter}
+\ln M_{jk} = \ln 10\, f(M_{K_S,jk}) + \sigma\, z_{jk},\qquad z_{jk}\sim\mathcal{N}(0,1),
+\end{equation}
+with $\sigma\sim$ half-normal with scale 0.05. This is an intrinsic dispersion of mass at fixed luminosity, in the same sense as the
+dispersion of radius at fixed mass in \texttt{Forecaster} \citep{Chen2017}. Unlike there, it is
+constant across the range by default, and we test a version that varies with $\mks$. We place the scatter in mass at fixed
+$\mks$, not perpendicular to the relation \citep[cf.][\S8]{Hogg2010}, because that is the conditional distribution
+needed to predict a mass from a measured magnitude.
+
+\citet{Mann2019} instead added a fractional error $\sigma_e$ to each total mass. If two stars of similar mass scatter
+independently by $\sigma$, their sum scatters by about $\sigma/\sqrt2$. A total-mass $\sigma_e$ therefore corresponds to a
+per-star $\sigma\approx\sqrt2\,\sigma_e$. Mass ratios are what separate the two: a total sees the sum of the two
+stars' deviations, a mass ratio sees their difference. We fit both forms.
+
+\subsection{Orbit likelihood}\label{sec:orbitlike}
+The orbits enter through $\ln\atp$ and $q$. They are predicted from the latent quantities by
+$\ln\atp=\ln(M_A+M_B)+3\ln\varpi$ and $q=M_B/M_A$, with $\varpi$ in arcsec, the same latent parallax as in the
+magnitudes. Each system's orbital information is a Gaussian mixture of one to four components in $(\ln\atp,q)$, fitted to its
+orbit posterior samples, with the number of components chosen by the Bayesian information criterion. The
+orbit samples must come from priors flat in these quantities, or the orbit prior is counted twice. For systems without
+refits, we use the published $\atp$ and its error.
+
+The refits used independent log-uniform priors on the two masses. These induce a prior $\propto1/(\atp\,q)$ on the
+pair $(\atp,q)$. For a total alone, the marginal prior on $M=M_A+M_B$ is
+$\propto M^{-1}\ln[(M-0.05)/0.05]$, pushed through $\atp=M\varpi^3$. We divide these out by
+importance reweighting.
+
+\subsection{Sampling and validation}\label{sec:valid}
+We sample with the No-U-Turn Sampler \citep{Hoffman2014} in \texttt{NumPyro} \citep{Phan2019}: four chains of 2000
+draws after 2000 warmup steps, with a dense mass matrix over the global parameters and a target acceptance of 0.95. All fits
+reported here have $\hat R\le1.01$ and at least 1100 effective draws in every global parameter. Fits to the new data have no divergent
+transitions; fits to the original data have at most 10 in 8000 draws.
+The baseline fit was repeated with four chains of 4000 draws ($\hat R=1.001$, at least 2470 effective draws, no divergences); the
+relation changed by less than 0.02\%, and Table~\ref{tab:coeff} gives its coefficients.
+
+We validated the model on simulated data sets that copy the real sample's magnitudes, error bars and data types, with a true
+per-star scatter of 2\%:
+\begin{itemize}
+\item \textbf{Model components.} 545 data sets with the quintic form. The relation is recovered with a mean error of 0.63\% over
+$5<\mks<10$, and the 68\% and 95\% intervals contain the truth in 70\% and 96\% of cases. The scatter is recovered as $1.95\pm0.27\%$.
+Fitting the scatter as an error on the total mass instead recovers about 1.4\%, as expected from the $\sqrt2$ argument above.
+\item \textbf{Monotone form, true relation = published quintic.} 50 data sets. The largest mean bias is 0.38\% ($0.28\sigma$) over
+$5<\mks<10$ and 0.58\% ($0.41\sigma$) over $10.5$--$11.25$. At the faint end the 68\% and 95\% intervals cover the truth in 74\% and 95\% of cases.
+\item \textbf{Different faint ends.} 25 data sets each with a faint end steeper or flatter than the quintic. Beyond $\mks\approx10.5$ the
+monotone fit is biased by 2--3\% (about $1\sigma$). Mann's rejection method is biased by up to 5\%.
+\end{itemize}
+In every case the scatter is recovered to within 0.04\%.
+
+%% ------------------------------------------------------------------
+\section{Results}\label{sec:results}
+
+Table~\ref{tab:coeff} gives the coefficients of the baseline fit, and Table~\ref{tab:runs} summarizes all variants.
+Figure~\ref{fig:rel} compares the relation with \citet{Mann2019}.
+
+\begin{deluxetable}{lccc}
+\tablecaption{Coefficients of Equation~(\ref{eq:rel}), baseline fit\label{tab:coeff}}
+\tablehead{\colhead{$i$} & \colhead{$a_i$} & \colhead{$b_i$} & \colhead{\citet{Mann2019} $a_i$}}
+\startdata
+0 & $-0.629734\pm0.003457$ & $-0.6297\pm0.0035$ & $-0.642$ \\
+1 & $-0.219085\pm0.003144$ & $-0.6573\pm0.0094$ & $-0.208$ \\
+2 & $(-5.2396\pm2.2444)\times10^{-3}$ & $-0.047\pm0.020$ & $-8.43\times10^{-4}$ \\
+3 & $(9.9501\pm1.1623)\times10^{-3}$ & $0.269\pm0.031$ & $7.87\times10^{-3}$ \\
+4 & $(5.7823\pm3.1534)\times10^{-4}$ & $0.047\pm0.026$ & $1.42\times10^{-4}$ \\
+5 & $(-3.8162\pm1.1951)\times10^{-4}$ & $-0.093\pm0.029$ & $-2.13\times10^{-4}$ \\
+6 & $(-0.6818\pm1.2961)\times10^{-5}$ & $-0.0050\pm0.0094$ & \nodata \\
+7 & $(4.7582\pm3.2577)\times10^{-6}$ & $0.0104\pm0.0071$ & \nodata \\
+\hline
+$\sigma$ (per star) & \multicolumn{2}{c}{$0.0330\pm0.0034$} & \nodata \\
+$\sigma_e$ (on total) & \multicolumn{2}{c}{$0.028\pm0.004$\tablenotemark{a}} & 0.020 \\
+\enddata
+\tablenotetext{a}{From the separate fit with the scatter on the total mass (\texttt{new\_total} in Table~\ref{tab:runs}).}
+\tablecomments{Posterior means and standard deviations. Use only for $3.75\le\mks\le10.5$ (\S\ref{sec:mono}); the polynomial is constrained to decrease on $3.75$--$11.25$. The coefficients are strongly correlated
+(adjacent $b_i$ up to $|r|=0.95$), so uncertainties in mass must be computed from the posterior draws, which we release. The curve from
+the mean coefficients equals the posterior-mean curve. Rounding the $a_i$ as tabulated changes $M$ by less than 0.1\%. From four chains of 4000 draws.}
+\end{deluxetable}
+
+\begin{deluxetable*}{lccccc}
+\tablecaption{Fit variants (degree-7 monotone relation)\label{tab:runs}}
+\tablehead{\colhead{Run} & \colhead{Data} & \colhead{Scatter} & \colhead{$\sigma$ (\%)} &
+\colhead{Relation $1\sigma$ at $\mks=6,8,10$ (\%)} & \colhead{Other}}
+\startdata
+baseline & 70 systems, corrected $\dK$ & per star & $3.30\pm0.34$ & 0.69, 0.80, 1.26 & $\tau=0.032\pm0.024$~mag \\
+Table~1 $\dK$ & 70 systems, published $\dK$ & per star & $3.27\pm0.33$ & 0.69, 0.79, 1.27 & shift $\le0.5\%$ \\
+outliers & as baseline & per star & $3.21\pm0.37$ & 0.68, 0.83, 1.26 & outlier fraction $1.7\pm1.6\%$\tablenotemark{a} \\
+metallicity & as baseline, $+f\,[{\rm Fe/H}]$ & per star & $3.32\pm0.34$ & 0.71, 0.84, 1.29 & $0.0\pm1.9\%$ per dex \\
+no Gl~748 $q$ & as baseline, Gl~748 $q$ omitted & per star & $2.97\pm0.32$ & 0.65, 0.75, 1.18 & shift $\le0.4\%$ \\
+no Gl~748, GJ~1005 $q$ & as baseline, both $q$ omitted & per star & $2.83\pm0.32$ & 0.63, 0.73, 1.14 & shift $\le0.6\%$ \\
+new\_total & as baseline, no $q$ & on total & $2.79\pm0.41$ & 0.84, 1.01, 1.55 & \nodata \\
+mann\_total & \citet{Mann2019} data & on total & $1.93\pm0.51$ & 1.05, 1.00, 1.64 & \nodata \\
+mann\_perstar & \citet{Mann2019} data & per star & $2.61\pm0.69$ & 1.03, 0.99, 1.60 & \nodata \\
+mann\_total, Table~1 $\dK$ & \citet{Mann2019} data & on total & $1.83\pm0.52$ & 1.02, 0.96, 1.59 & \nodata \\
+\enddata
+\tablenotetext{a}{Poorly mixed ($\hat R=1.07$); indicative only.}
+\tablecomments{Medians and standard deviations. The relation's $1\sigma$ is the posterior width of $M(\mks)$; it excludes
+the intrinsic scatter. ``\citet{Mann2019} data'' means their 62 systems, parallaxes and orbits with the corrected $\dK$ they fitted.}
+\end{deluxetable*}
+
+\begin{figure}
+\plotone{fig_relation_vs_mann.pdf}
+\caption{Top: fractional mass difference from the published \citet{Mann2019} relation for our baseline fit (blue) and for
+the \citet{Mann2019} data fitted with our code and the scatter on the total mass (orange). Bands are 68\% intervals.
+Bottom: $1\sigma$ width of each relation.\label{fig:rel}}
+\end{figure}
+
+\begin{figure}
+\plotone{fig_scatter.pdf}
+\caption{Posteriors of the intrinsic scatter. Solid: scatter per star. Dashed: scatter on the total mass, as in
+\citet{Mann2019}.\label{fig:scatter}}
+\end{figure}
+
+\paragraph{Reproducing \citet{Mann2019}.} Fitted with our code and the scatter on the total mass, the original data give
+$\sigma_e=1.9\pm0.5\%$ (published: 2.0\%). The resulting relation is within 1.7\% of the published one for $4.5<\mks<9$ and 2.0\%
+below it at $\mks=10$, all within $1.6\sigma$. Part of the difference is that \citet{Mann2019} tabulate the highest-likelihood
+coefficients, whereas we quote posterior means. Fitting their published Table~1 $\dK$ instead changes the relation by at most 0.4\% and
+$\sigma_e$ by 0.1\%. This is the error made by anyone who refits from that table. Mann's own method, the quintic with non-monotone draws
+rejected, agrees with our monotone degree-7 fit on the same data to within 1\%.
+
+\paragraph{Precision of the relation.} The posterior width of $M(\mks)$ is 0.69--0.82\% for $5<\mks<9$ and 1.3\% at
+$\mks=10$. With the original data under the same model it is 0.95--1.24\% and 1.6\%. The improvement, a factor of 1.25--1.6, comes from
+three sources: the parallaxes, the refitted orbits and the mass ratios. Leaving out the mass ratios and placing the scatter on the
+total (run \texttt{new\_total}) widens the relation by about 25\%.
+
+\paragraph{The relation moves.} Our relation is higher than \citet{Mann2019}'s data under the same model by $2.9\%$ at $\mks=6$, $3.7\%$
+at $\mks=7$ and $1.9\%$ at $\mks=8$. These are 2.4--5 times the uncertainty of our relation. Elsewhere the change is under 0.5\%. Against
+the published coefficients, the differences are $+3.6$, $+3.9$ and $+1.4\%$ at $\mks=6$, 7 and 8, and $-1.4$ and $-2.0\%$ at $\mks=9$
+and 10. Changing one ingredient at a time (Appendix~\ref{app:attr}) shows that the shift at $\mks=6$--7 comes from the DR4 parallaxes
+(about $+2.5\%$), the refitted orbits (about $+0.6\%$) and the new pairs (about $+0.9\%$ at $\mks=7$).
+
+\paragraph{The intrinsic scatter.} Per star, $\sigma=3.30\pm0.34\%$. As a scatter on the total it is $2.79\pm0.41\%$, compared with
+$1.9\pm0.5\%$ on the original data. On the original data the per-star value is $2.6\pm0.7\%$, so the
+two data sets agree per star within $0.9\sigma$. The new data constrain $\sigma$ twice as tightly. Allowing outliers (fitted fraction $1.7\pm1.6\%$)
+or a metallicity term changes $\sigma$ by less than 0.1\%.
+
+The literature mass ratios (\S\ref{sec:litq}) raise $\sigma$ from 2.8\% to 3.3\%. The Gaia mass ratios scatter about the relation by 2.9\% rms in $\ln q$,
+the literature ones by 6.5\%. Most of the difference comes from two systems. Gl~748's ratio is 15\% below the relation's prediction from its $\dK$ ($3.2\sigma$),
+and GJ~1005's is 9\% above it ($1.8\sigma$). Omitting the Gl~748 ratio gives $\sigma=2.97\pm0.32\%$; omitting both gives $2.83\pm0.32\%$ (Table~\ref{tab:runs}).
+The relation moves by at most 0.6\%. The Gl~748 ratio rests on radial velocities of both stars as well as astrometry \citep{Benedict2016}, and we
+have no independent reason to reject it. An unresolved companion to Gl~748~B, which would make it too bright for its mass, is one possible cause. We keep both ratios,
+so that the quoted scatter is not reduced by removing points only because they disagree.
+
+\paragraph{Metallicity.} The fitted dependence is $0.0\pm1.9\%$ in mass per dex of [Fe/H]. That is consistent with zero, as found by
+\citet{Mann2019} ($0.0\pm2.2\%$), and only modestly tighter, because the sample spans a narrow range of [Fe/H].
+
+\paragraph{Gaia-predicted contrasts.} The extra error on Gaia-predicted $\dK$ is $\tau=0.032\pm0.024$~mag, consistent with
+zero. This supports the error model of \S\ref{sec:newpairs}.
+
+\subsection{Estimating a star's mass}\label{sec:tool}
+We provide a short Python program, \texttt{mkmass}, that returns the mass posterior of a single M dwarf from its parallax and 2MASS
+$K_S$ magnitude, with their errors. For each of $10^5$ Monte Carlo samples it combines three things:
+\begin{enumerate}
+\item the parallax and $K_S$, drawn from Gaussians with the given errors, which give $\mks$;
+\item one of 16{,}000 posterior draws of the coefficients of Equation~(\ref{eq:rel}), which carries the relation's own uncertainty
+and the correlations between its coefficients;
+\item one draw of the intrinsic scatter, $\ln M \rightarrow \ln M + \sigma z$, with $\sigma$ taken from the same posterior draw and
+$z\sim\mathcal{N}(0,1)$.
+\end{enumerate}
+It reports the mean, standard deviation, median, 68\% and 95\% intervals and skewness, and optionally the samples. Omitting the
+third component gives the uncertainty of the relation's mean mass at that $\mks$ instead of the mass of an individual star.
+
+Because the scatter acts on $\ln M$, the posterior is close to log-normal, not Gaussian. For a star at $\mks=6.5$ the fractional
+error is 3.5\% (skewness 0.10) with a 0.1\% parallax and 4.0\% (skewness 0.11) with a 2\% parallax; the intrinsic scatter dominates.
+In this regime the mean and standard deviation are a fair summary. With a 5\% or 10\% parallax the skewness rises to 0.19 and 0.37, and
+the percentiles should be used instead.
+
+The program:
+\begin{itemize}
+\item warns outside the recommended range $3.75\le\mks\le10.5$;
+\item refuses to return a mass if more than 2.5\% of the $\mks$ samples fall outside the range on which the polynomial is
+constrained to decrease ($3.75$--$11.25$), because truncating them would bias the result;
+\item warns when the parallax signal-to-noise is below 10, since it applies no distance prior.
+\end{itemize}
+The $K_S$ must be that of a single star: the combined light of an unresolved binary gives too high a mass.
+%% TODO: add the repository URL / Zenodo DOI for mkmass and the posterior draws.
+
+%% ------------------------------------------------------------------
+\section{Radius and mean density}\label{sec:radius}
+
+Transit and asteroseismic work often needs a star's mean density $\rho_\star\propto M/R^3$ more than its mass. The usual
+route, used for example by \citet{Kipping2025}, is a chain. It takes the mass from $\mks$, then the radius from the
+mass with a separate relation, then the density from the two. That chain mixes mass scales. Its mass--radius
+calibrators carry masses from an older $\mks$ relation. It also drops the correlations between steps. We instead
+extend the model of \S\ref{sec:model} so that one fit gives both relations and the joint scatter of mass and radius
+about them.
+
+\subsection{Model}\label{sec:radmodel}
+For every star, with true magnitude $\mks$,
+\begin{equation}
+\ln M = \ln10\,f(\mks)+\epsilon_M,\qquad \ln R=\ln10\,g(\mks)+\epsilon_R,\qquad
+(\epsilon_M,\epsilon_R)\sim\mathcal{N}_2\!\left(0;\ \sigma_M,\sigma_R,\rho_{MR}\right),
+\label{eq:joint}
+\end{equation}
+where $f$ is the mass relation of \S\ref{sec:model}, unchanged ($\sigma_M\equiv\sigma$), and $g$ is a second monotone
+(decreasing) Bernstein polynomial on the same interval. The correlation $\rho_{MR}$ describes whether a star that is
+heavier than typical at its $\mks$ is also larger. It controls the scatter of the density,
+$\sigma_\rho^2=\sigma_M^2+9\sigma_R^2-6\rho_{MR}\sigma_M\sigma_R$. A chain that computes the radius from the mass
+assumes, in effect, $\rho_{MR}=+1$. We give $\rho_{MR}$ a flat prior on $[-1,1]$ and marginalize over it. Stellar
+models enter nowhere.
+
+The radius deviations $\epsilon_R$ are integrated out analytically. For a star whose mass is measured, $\epsilon_R$
+given $\epsilon_M$ is Gaussian with mean $\rho_{MR}\sigma_R\epsilon_M/\sigma_M$ and variance
+$\sigma_R^2(1-\rho_{MR}^2)$. For a star with no mass data it has variance $\sigma_R^2$. A binary star without radius data
+therefore gets no radius term, and the mass fit is unchanged. We verified that with the radius data switched off the
+joint log-likelihood equals that of \S\ref{sec:model} to machine precision.
+
+Each single star has a latent parallax and $\mks$, as the binaries do, so the parallax enters its $\mks$ and its
+radius consistently. There are two kinds of radius measurement:
+\begin{itemize}
+\item \textbf{Bolometric flux, temperature and parallax.} These are the \citet{Mann2015} stars, with DR4 parallaxes.
+The likelihood is that of $\ln F_{\rm bol}$ about $\ln(\sigma_{\rm SB}R^2T^4/d^2)$, with
+$T=T_{\rm eff}^{\rm obs}+\Delta T$. The per-star temperature is integrated out. The quoted 60~K error, about 3.6\% in
+radius, is the dominant measurement error. $\Delta T$ is a temperature offset shared by all these stars (prior:
+normal, standard deviation 100~K).
+\item \textbf{Interferometric angular diameters.} Here $R=\theta_{\rm LD}d/2$. The 14 stars that have both kinds of
+measurement anchor $\Delta T$.
+\end{itemize}
+The degree of $g$ (5) was chosen by Pareto-smoothed leave-one-out cross-validation over the single stars. Degrees 6
+and 7 score the same; degrees 3 and 4 score about $1.5\sigma$ worse.
+
+\subsection{Radius data}\label{sec:raddata}
+\begin{itemize}
+\item \textbf{120 stars with bolometric-flux radii.} These are the 116 \citet{Mann2015} stars that pass our single-star
+checks (RUWE, non-single-star flags, close neighbors), plus the components listed below. With DR4 parallaxes their
+radii change by a median of $+0.5\%$.
+\item \textbf{29 stars with interferometric diameters} and $\mks\ge4$ \citep[compiled from][and others]{Boyajian2012}.
+Where 2MASS is saturated we use the synthetic $K_S$ of \citet{Mann2015}.
+
+We exclude every diameter from \citet{Berger2006}. They run 10--28\% above later measurements of the same stars and
+above the bolometric-flux radii. This removes GJ~514 and GJ~752~A, whose only diameters are Berger's.
+
+We also exclude the diameter of GJ~725~B \citep{Boyajian2012}, for five reasons:
+\begin{itemize}
+\item It is 16\% ($4\sigma$) above the same star's bolometric-flux radius. That amounts to a 240~K disagreement in
+temperature on the same bolometric flux.
+\item It is 17\% above the diameter predicted from $V-K$ by a surface-brightness relation calibrated on the other
+K7--M stars of \citet{Boyajian2012}.
+\item Its companion GJ~725~A, observed the same night with the same baseline and calibrators, agrees with its own
+bolometric-flux radius to 2.6\%.
+\item The radius it implies would make B only 9\% smaller than A, although B is 0.55~mag fainter in $K$.
+\item It rests on one night and one baseline.
+\end{itemize}
+This one measurement would raise $\sigma_R$ from 1.4\% to 2.0\%.
+\item \textbf{Stars with both a mass and a radius.} Only these constrain $\rho_{MR}$ directly. We use GJ~65~A and B (our
+orbit, interferometric radii), GJ~15~A and B, 61~Cyg~B, and 40~Eri~C. For 40~Eri~C we take the Gaia DR4 mass
+\citep{GaiaKervella2026}, because the earlier value is $3.4\sigma$ different and lies 17\% below the mass relation.
+
+We exclude EQ~Peg~A and B. Their DR4 masses come from a 228-yr orbit fitted with the period and periastron time fixed,
+and they lie 15\% and 34\% below the mass relation. We also do not use eclipsing binaries. Their stars are mostly
+short-period, magnetically active and inflated, so they do not represent the stars to which the relations are applied.
+\end{itemize}
+
+\subsection{Validation}
+We generated 40 simulated data sets with the real sample's structure. $\sigma_R$, $\Delta T$, $\sigma_M$ and $g$ are
+recovered without bias, and their standardized errors have unit variance. With six to eight stars that have both a
+mass and a radius, the posterior width of $\rho_{MR}$ is 0.44--0.51, barely narrower than the prior's 0.58. The
+predicted density of a new star is nevertheless nearly unbiased (within $0.35$ of its scatter) for any true
+$\rho_{MR}$. Its marginalized error bar is conservative if the true correlation is positive, and 25\% too narrow only if
+the true correlation were $-0.5$. Constraining $\rho_{MR}$ to $\pm0.25$ would take about 60 such stars.
+
+\subsection{Results}\label{sec:radresults}
+Table~\ref{tab:rcoeff} gives $g$, and Figure~\ref{fig:radius} compares it with the data and with \citet{Mann2015}.
+From four chains of 4000 draws ($\hat R\le1.006$, no divergences):
+\begin{itemize}
+\item The intrinsic radius scatter at fixed $\mks$ is $\sigma_R=1.37\pm0.29\%$, less than half the mass scatter
+($\sigma_M=3.25\pm0.33\%$). In $\mks$, radius is the better-determined quantity.
+\item The correlation is $\rho_{MR}=+0.02$, with 68\% interval $[-0.61,+0.64]$: the data do not constrain it.
+\item The temperature offset is $\Delta T=+8\pm10$~K, consistent with zero.
+\item $g$ agrees with the \citet{Mann2015} relation to within 1.6\% for $4\le\mks\le8.5$, with a 1$\sigma$ width of
+0.5--0.9\%. Fainter than $\mks\approx9$ it rises 4--7\% above it. There, however, it rests on GJ~65~A and B and GJ~406
+alone, and its width grows to 4\% at $\mks=10$ and 6\% at 10.5.
+\end{itemize}
+
+\begin{deluxetable}{lc}
+\tablecaption{Coefficients of the radius relation, $\log_{10}(R/R_\odot)=\sum_i r_i(\mks-7.5)^i$\label{tab:rcoeff}}
+\tablehead{\colhead{$i$} & \colhead{$r_i$}}
+\startdata
+0 & $-0.597934\pm0.002970$ \\
+1 & $-0.166370\pm0.002210$ \\
+2 & $(3.1806\pm1.6500)\times10^{-3}$ \\
+3 & $(4.7964\pm0.7670)\times10^{-3}$ \\
+4 & $(1.6629\pm1.2000)\times10^{-4}$ \\
+5 & $(-1.3514\pm0.2960)\times10^{-4}$ \\
+\hline
+$\sigma_R$ (per star, in $\ln R$) & $0.0137\pm0.0029$ \\
+$\rho_{MR}$ & $+0.02$ $[-0.61,+0.64]$ \\
+\enddata
+\tablecomments{Posterior means and standard deviations, from the joint fit, whose mass relation agrees with
+Table~\ref{tab:coeff} to $\le0.12\%$. The polynomial is constrained to decrease on $3.75$--$11.25$. Use it for
+$3.75\le\mks\le10.5$, and note that radius data end near $\mks=9.3$. The coefficients are correlated: compute
+uncertainties from the released posterior draws. Rounding as tabulated changes $R$ by less than $0.001\%$.}
+\end{deluxetable}
+
+\begin{figure}
+\plotone{fig_radius.pdf}
+\caption{Top: the radius relation $g(\mks)$ (68\% band), the bolometric-flux radii (dots) and the interferometric radii
+(squares), with the relation of \citet{Mann2015} (dashed). Bottom: the same, divided by the \citet{Mann2015} relation.
+\label{fig:radius}}
+\end{figure}
+
+\paragraph{Mean density.} The fractional scatter of $\rho_\star$ for a star of known $\mks$ is shown in
+Figure~\ref{fig:dens}:
+\begin{itemize}
+\item The intrinsic part, $\sigma_\rho$ averaged over the posterior of $(\sigma_M,\sigma_R,\rho_{MR})$, is 5.2\%. It
+would be 6.4\%, 5.2\%, 3.8\% and 1.8\% for $\rho_{MR}$ fixed at $-0.5$, 0, 0.5 and 0.9.
+\item Adding the relation uncertainty gives 5.6\% at $\mks=5$--7, 6.7\% at $\mks=9$ and 13\% at $\mks=10$, where the
+radius data run out.
+\item The chain of \citet{Kipping2025} computes $R$ from $M$ with no scatter, which is $\rho_{MR}=+1$ with
+$\sigma_R=\beta\sigma_M$, where $\beta=d\ln R/d\ln M$ is 1.23, 0.80 and 0.74 at $\mks=5$, 7 and 9. With their 2\% mass
+scatter this gives a density scatter of 5.4\%, 2.8\% and 2.4\%.
+\end{itemize}
+Without assuming the correlation, the empirical density scatter is therefore 2--2.8 times larger for mid- and late-M
+dwarfs, and about the same for early M dwarfs.
+
+\begin{figure}
+\plotone{fig_density_scatter.pdf}
+\caption{Fractional scatter of the mean density predicted for a star of known $\mks$: total (solid), intrinsic scatter
+marginalized over $\rho_{MR}$ (dashed) and relation uncertainty (dotted). The thinner line is a chain that assumes
+$\rho_{MR}=+1$ and a 2\% mass scatter.\label{fig:dens}}
+\end{figure}
+
+\paragraph{Variants.}
+\begin{itemize}
+\item \textbf{Clean stars only.} Restricting the interferometric sample to the 16 stars (18 including the two
+mass-and-radius stars) that pass every single-star check gives $\sigma_R=1.13\pm0.35\%$, and $g$ moves by at most
+1.5\%.
+\item \textbf{Metallicity.} An [Fe/H] term in $g$ is $3.2\pm1.4\%$ per dex. Cross-validation does not prefer it, and its
+chains mix poorly ($\hat R=1.08$).
+\item \textbf{Temperature errors.} Letting the quoted errors of \citet{Mann2015} scale freely gives a factor
+$0.53\pm0.10$, and $\sigma_R$ rises to $1.90\pm0.32\%$. The data constrain the sum of the radius scatter and the
+temperature error, and only the 14 stars with both kinds of radius separate the two. We keep the quoted errors, and
+note that this choice moves the total density scatter from 5.7\% to 7.0\% at $\mks=7$.
+\item \textbf{Model-dependent radii.} Adding 12 radii of binary components derived from model-atmosphere fits to
+resolved HST spectra \citep{Dieterich2021} gives $\rho_{MR}=+0.53\,[+0.13,+0.83]$. That is the first sign of a
+positive correlation, but it rests on atmosphere models, so we report it only as a sensitivity test.
+\end{itemize}
+
+\subsection{Estimating a star's radius and density}\label{sec:mkstar}
+The program \texttt{mkstar} extends \texttt{mkmass} (\S\ref{sec:tool}). From a parallax and $K_S$, each with its error,
+it returns joint posterior samples of $M$, $R$, $\rho_\star$ and $\log g$ and their correlations. Each Monte Carlo sample
+takes the parallax and $K_S$ from their errors, one posterior draw of $(f,g,\sigma_M,\sigma_R,\rho_{MR})$, and the star's
+own $(\epsilon_M,\epsilon_R)$ from that draw's bivariate normal. The uncertainty in $\rho_{MR}$ is thereby propagated;
+an option fixes it for sensitivity tests. For a star with $\varpi=100\pm0.05$~mas and $K_S=7.00\pm0.02$
+($\mks=7.0$) it gives:
+\begin{itemize}
+\item $M=0.300\pm0.011\,\msun$ (3.5\%);
+\item $R=0.306\pm0.005\,R_\odot$ (1.7\%);
+\item $\rho_\star=10.5\pm0.6\,\rho_\odot$ (5.8\%);
+\item $\log g=4.944\pm0.020$.
+\end{itemize}
+The skewness is at most 0.22 for $\mks\le9$.
+%% TODO: repository URL / Zenodo DOI for mkstar and its draws.
+
+%% ------------------------------------------------------------------
+\section{Discussion}\label{sec:disc}
+
+\subsection{Why the scatter did not shrink}
+Better data have made the relation more precise and more accurate, but they have not reduced the scatter. Two things would make
+the scatter shrink: measurement errors that \citet{Mann2019} underestimated, or measurement errors that $\sigma_e$ absorbed.
+Neither is what we see. The scatter on the total \emph{grows}, from 1.9\% to 2.8\%, as the parallax errors fall from
+1.7\% to 0.23\%. Replacing the parallaxes alone raises it to 2.8\% (Appendix~\ref{app:attr}). Larger measurement errors had been hiding part of the true spread. The per-star scatter, which the mass
+ratios now constrain directly, agrees between the two data sets within $1\sigma$.
+
+We therefore interpret $\sigma\approx3\%$ as astrophysical. It is a dispersion in mass at fixed $\mks$, plausibly from age,
+detailed composition and magnetic activity. Our metallicity term does not explain it, and the sample does not constrain the
+other effects.
+
+For users, the practical floor is about 3\% per star regardless of measurement quality. \citet{Mann2019}'s $\sigma_e=2.0\%$,
+applied to a single star, understates this floor by about 65\%.
+
+\subsection{Monotonicity and the faint end}\label{sec:mono}
+Without the monotone constraint, 8\% of posterior draws for our data, and 60--66\% for the original data, turn over at $\mks>10.5$, where
+calibrators are few. The constrained fit changes $\sigma$ by less than 0.05\% and the relation by less than 0.4\% over $4.5<\mks<10.5$,
+and it narrows the relation at $\mks=10$ from 1.5\% to 1.3\% and at $\mks=11$ from 3.4\% to 2.7\%. Our simulations show, however, that
+beyond $\mks\approx10.5$ any monotone fit carries a systematic error of 2--3\% if the true relation is much steeper or flatter there
+than the quintic, and the data cannot tell such shapes apart (\S\ref{sec:loo}): only 3 of the 70 binaries have a star fainter than
+$\mks=10.5$. We therefore restrict the recommended range to $3.75\le\mks\le10.5$ and advise against using the relation beyond it.
+At the bright end, below $\mks=4.5$, only 4 binaries constrain the relation; there all well-fitting models lie 5--12\% above
+\citet{Mann2019}, and the posterior uncertainty (2--3\%) should be treated with corresponding caution.
+
+\subsection{Choice of functional form}\label{sec:loo}
+We compared 11 forms by leave-one-out cross-validation, leaving out one binary at a time:
+\begin{itemize}
+\item unconstrained polynomials of degree 3--7;
+\item monotone polynomials of degree 5--9;
+\item the quintic with non-monotone draws rejected, the method of \citet{Mann2019}.
+\end{itemize}
+The score is the predictive density of the left-out binary's orbital data, given its photometry and parallax, with its latent
+magnitudes, parallax and scatter deviates integrated out. We estimated it with Pareto-smoothed importance sampling
+\citep{Vehtari2017}, refitting exactly where that estimate was unreliable, and checked it with 10-fold cross-validation.
+
+The two methods agree on the ranking:
+\begin{itemize}
+\item the monotone degree-7 form ranks first;
+\item monotone degrees 6, 8 and 9, the rejection method and the unconstrained quintic are statistically tied with it (differences
+$\lesssim1$ in expected log predictive density, against standard errors of 0.4--1.6);
+\item degree-3 and 4 polynomials are too stiff, and the unconstrained degree-7 polynomial overfits.
+\end{itemize}
+
+A stacked combination of the forms \citep{Yao2018} agrees with our adopted relation to 0.4\% over $4.5<\mks<10.5$. The three faint
+binaries contribute almost nothing to the differences between forms, which is why we do not extend the recommended range.
+
+\subsection{Caveats}
+\begin{enumerate}
+\item The corrected contrasts (\S\ref{sec:dK}) use the color-correction slopes read from the figures of \citet{Mann2019}.
+A re-derivation by the original authors is pending.
+\item Four long-period systems await archival astrometry from the Washington Double Star catalog. Their refits, and those of the
+less-covered new pairs, may tighten the relation further.
+\item Gl~301 is excluded (\S\ref{sec:overrides}). The evidence for its third star rests on a 195-day signal in Gaia
+velocities and astrometry, near the half-year timescale on which scan-direction blending with the companion $1.16''$ away could
+recur. The velocity amplitude (5.8~km\,s$^{-1}$) exceeds what blending can produce (at most 2.7~km\,s$^{-1}$, the velocity
+difference between the two stars), but the inclination and hence the companion's mass rest on the astrometric solution. The exclusion
+does not depend on the companion: with the parallax confirmed by the secondary, Gl~301 would otherwise be an unexplained $8\sigma$ outlier.
+\item Orbit errors below about 0.3\% are statistical only: plate scales and orientation are not fitted per instrument.
+\item 14 of the 22 ground-only systems still use pre-Gaia parallaxes.
+\end{enumerate}
+
+%% ------------------------------------------------------------------
+\section{Conclusions}
+\begin{enumerate}
+\item Gaia DR4 parallaxes, orbits and mass ratios make the M-dwarf mass--$\mks$ relation 1.25--1.6 times more precise.
+A degree-7 polynomial constrained to be monotone gives a single formula, recommended for $3.75\le\mks\le10.5$. Leave-one-out cross-validation ranks it first among 11 forms.
+\item The relation shifts by up to $+3.7\%$ at $\mks\approx7$ relative to the \citet{Mann2019} data, mostly because of the DR4 parallaxes.
+\item The intrinsic scatter is $3.3\pm0.3\%$ per star, consistent with the original data once it is expressed per star.
+\item The published $\dK$ of \citet{Mann2019} carry a sign error in their color corrections; their relation does not.
+\item Gl~301 is probably a hierarchical triple and should not be used as a calibrator.
+\item We argue the scatter is astrophysical. Users should adopt this per-star scatter, not a 2\% error on the total.
+\item Fitted jointly, radius follows $\mks$ with an intrinsic scatter of $1.4\pm0.3\%$, and the radius relation agrees with
+\citet{Mann2015} to 1.6\% for $4\le\mks\le8.5$.
+\item The correlation of mass and radius deviations is not yet measurable without eclipsing binaries. Marginalizing over it,
+the mean density of a single M dwarf is known to 5.6--6.7\% for $5\le\mks\le9$, 2--2.8 times worse than chains that assume
+the correlation is perfect. Resolved spectroscopy of the calibration binaries is the clearest way to measure it.
+\end{enumerate}
+
+\begin{acknowledgments}
+TODO. This work used data from the European Space Agency mission Gaia, processed by the Gaia Data Processing and Analysis
+Consortium, and from 2MASS.
+\end{acknowledgments}
+
+\software{NumPyro \citep{Phan2019}, JAX, Octofitter \citep{Thompson2023}, Pigeons \citep{Surjanovic2023},
+orbitize! \citep{Blunt2020}, ArviZ, NumPy, SciPy, pandas, Astropy, Matplotlib, mkmass (this work)}
+
+\appendix
+\section{Attribution of the shift}\label{app:attr}
+We start from the data of \citet{Mann2019} with the corrected $\dK$ they fitted, without Gl~301, fitted with the scatter on the total
+mass and no mass ratios. We then add one change at a time and fit again. Shifts are in percent of mass relative to the reference.
+
+\begin{center}
+\begin{tabular}{lccrrrr}
+\hline
+Change & $N$ & $\sigma_e$ (\%) & \multicolumn{4}{c}{Shift at $\mks=$ (\%)}\\
+ & & & 6 & 7 & 9 & 10 \\
+\hline
+Reference & 61 & $1.95\pm0.53$ & 0 & 0 & 0 & 0 \\
+$+$ DR4 parallaxes & 61 & $2.82\pm0.49$ & $+2.5$ & $+2.4$ & $-0.7$ & $-0.8$ \\
+$+$ refitted orbits & 61 & $2.42\pm0.40$ & $+3.2$ & $+3.0$ & $+0.2$ & $0.0$ \\
+$+$ 9 new pairs & 70 & $2.79\pm0.41$ & $+2.9$ & $+3.9$ & $0.0$ & $-0.3$ \\
+$+$ $q$, per-star scatter & 70 & $3.30\pm0.34$ & $+2.9$ & $+3.7$ & $+0.3$ & $+0.1$ \\
+\hline
+\end{tabular}
+\end{center}
+
+In the last row the scatter is per star. Including Gl~301 at the original parallax in the reference changes it by at most 0.04\%.
+
+\begin{thebibliography}{}
+\bibitem[Berger et al.(2006)]{Berger2006} Berger, D.~H., Gies, D.~R., McAlister, H.~A., et al.\ 2006, ApJ, 644, 475
+\bibitem[Boyajian et al.(2012)]{Boyajian2012} Boyajian, T.~S., von Braun, K., van Belle, G., et al.\ 2012, ApJ, 757, 112
+\bibitem[Benedict et al.(2016)]{Benedict2016} Benedict, G.~F., Henry, T.~J., Franz, O.~G., et al.\ 2016, AJ, 152, 141
+\bibitem[Blunt et al.(2020)]{Blunt2020} Blunt, S., Wang, J.~J., Angelo, I., et al.\ 2020, AJ, 159, 89
+\bibitem[Chen \& Kipping(2017)]{Chen2017} Chen, J., \& Kipping, D.\ 2017, ApJ, 834, 17
+\bibitem[Gaia Collaboration, Kervella et al.(2026)]{GaiaKervella2026} Gaia Collaboration, Kervella, P., et al.\ 2026, arXiv:2612.03619 TODO (journal)
+\bibitem[Gaia Collaboration(2026)]{GaiaDR4} Gaia Collaboration 2026, TODO (DR4 summary paper)
+\bibitem[Dieterich et al.(2021)]{Dieterich2021} Dieterich, S.~B., et al.\ 2021, AJ, 161, 172 TODO (check)
+\bibitem[Dupuy \& Liu(2017)]{Dupuy2017} Dupuy, T.~J., \& Liu, M.~C.\ 2017, ApJS, 231, 15
+\bibitem[Hoffman \& Gelman(2014)]{Hoffman2014} Hoffman, M.~D., \& Gelman, A.\ 2014, JMLR, 15, 1593
+\bibitem[Hogg et al.(2010)]{Hogg2010} Hogg, D.~W., Bovy, J., \& Lang, D.\ 2010, arXiv:1008.4686
+\bibitem[Vehtari et al.(2017)]{Vehtari2017} Vehtari, A., Gelman, A., \& Gabry, J.\ 2017, Statistics and Computing, 27, 1413
+\bibitem[Yao et al.(2018)]{Yao2018} Yao, Y., Vehtari, A., Simpson, D., \& Gelman, A.\ 2018, Bayesian Analysis, 13, 917
+\bibitem[K{\"o}hler et al.(2012)]{Kohler2012} K{\"o}hler, R., Ratzka, T., \& Leinert, Ch.\ 2012, A\&A, 541, A29
+\bibitem[Kelly(2007)]{Kelly2007} Kelly, B.~C.\ 2007, ApJ, 665, 1489
+\bibitem[Kipping et al.(2025)]{Kipping2025} Kipping, D., et al.\ 2025, arXiv:2501.10571 TODO (authors, journal)
+\bibitem[Mann et al.(2015)]{Mann2015} Mann, A.~W., Feiden, G.~A., Gaidos, E., Boyajian, T., \& von Braun, K.\ 2015, ApJ, 804, 64
+\bibitem[Mann et al.(2019)]{Mann2019} Mann, A.~W., Dupuy, T., Kraus, A.~L., et al.\ 2019, ApJ, 871, 63
+\bibitem[Phan et al.(2019)]{Phan2019} Phan, D., Pradhan, N., \& Jankowiak, M.\ 2019, arXiv:1912.11554
+\bibitem[Skrutskie et al.(2006)]{Skrutskie2006} Skrutskie, M.~F., Cutri, R.~M., Stiening, R., et al.\ 2006, AJ, 131, 1163
+\bibitem[Surjanovic et al.(2023)]{Surjanovic2023} Surjanovic, N., Biron-Lattes, M., Tiede, P., et al.\ 2023, arXiv:2308.09769 TODO (check)
+\bibitem[Thompson et al.(2023)]{Thompson2023} Thompson, W., Nielsen, E., Ruffio, J.-B., et al.\ 2023, AJ, 166, 164
+\end{thebibliography}
+
+\end{document}

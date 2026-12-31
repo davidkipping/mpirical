@@ -1,0 +1,35 @@
+{
+ "name": "Gl 190",
+ "group": "L",
+ "file": "Gl_190",
+ "n_ground": 26,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 0.9638,
+  "a": 99.12,
+  "e": 0.2441,
+  "Mtot": 0.835,
+  "e_Mtot": 0.053,
+  "plx": 107.9,
+  "e_plx": 2.1,
+  "a3p2": 0.001048,
+  "e_a3p2": 2.7e-05,
+  "elements": {
+   "Name": "Gl 190",
+   "P": 0.9638,
+   "a": 99.12,
+   "e": 0.2441,
+   "i": 92.96,
+   "omega": 186.4,
+   "Omega": 40.42,
+   "T0": 58182.4,
+   "a3p2": 0.001048
+  }
+ },
+ "plx_new": 107.9,
+ "e_plx_new": 2.1,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.8342514085668348,
+ "e_Mtot_mann_at_new_plx": 0.05324091989126532,
+ "mann_oc_median_mann_rows": 1.4177029132857357
+}

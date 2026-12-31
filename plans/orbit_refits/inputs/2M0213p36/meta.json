@@ -1,0 +1,35 @@
+{
+ "name": "2M0213+36",
+ "group": "C",
+ "file": "2M0213p36",
+ "n_ground": 10,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 6.419,
+  "a": 161.5,
+  "e": 0.4232,
+  "Mtot": 0.246,
+  "e_Mtot": 0.035,
+  "plx": 74.6,
+  "e_plx": 3.5,
+  "a3p2": 0.0001023,
+  "e_a3p2": 1.6e-06,
+  "elements": {
+   "Name": "2M0213+36",
+   "P": 6.419,
+   "a": 161.5,
+   "e": 0.4232,
+   "i": 115.3,
+   "omega": 207.66,
+   "Omega": 83.73,
+   "T0": 57604.5,
+   "a3p2": 0.0001023
+  }
+ },
+ "plx_new": 74.6,
+ "e_plx_new": 3.5,
+ "plx_source": "mann19",
+ "Mtot_mann_at_new_plx": 0.24641046671115516,
+ "e_Mtot_mann_at_new_plx": 0.03489590640625323,
+ "mann_oc_median_mann_rows": 3.2568669533232404
+}

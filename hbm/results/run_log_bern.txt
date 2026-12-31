@@ -1,0 +1,31 @@
+200 fits to run
+1/200 done, 45s
+183 fits to run
+1/183 done, 51s
+21/183 done, 182s
+41/183 done, 328s
+61/183 done, 447s
+81/183 done, 552s
+101/183 done, 702s
+121/183 done, 819s
+141/183 done, 945s
+161/183 done, 1086s
+181/183 done, 1223s
+all done 1259.863421201706
+100 fits to run
+1/100 done, 54s
+21/100 done, 180s
+41/100 done, 350s
+61/100 done, 500s
+81/100 done, 679s
+all done 813.2972118854523
+36 fits to run
+1/36 done, 86s
+21/36 done, 351s
+all done 549.4016869068146
+64 fits to run
+1/64 done, 97s
+21/64 done, 360s
+41/64 done, 675s
+61/64 done, 991s
+all done 1031.028203010559

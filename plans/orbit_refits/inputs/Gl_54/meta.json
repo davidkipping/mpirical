@@ -1,0 +1,35 @@
+{
+ "name": "Gl 54",
+ "group": "L",
+ "file": "Gl_54",
+ "n_ground": 30,
+ "n_dup_dropped": 0,
+ "mann": {
+  "P": 1.14434,
+  "a": 126.19,
+  "e": 0.1718,
+  "Mtot": 0.7507,
+  "e_Mtot": 0.01,
+  "plx": 126.9,
+  "e_plx": 0.4,
+  "a3p2": 0.001534,
+  "e_a3p2": 1.4e-05,
+  "elements": {
+   "Name": "Gl 54",
+   "P": 1.14434,
+   "a": 126.19,
+   "e": 0.1718,
+   "i": 125.32,
+   "omega": 47.33,
+   "Omega": 92.04,
+   "T0": 58124.0,
+   "a3p2": 0.001534
+  }
+ },
+ "plx_new": 123.81132331989652,
+ "e_plx_new": 0.722777,
+ "plx_source": "dr4_nss",
+ "Mtot_mann_at_new_plx": 0.808247301438631,
+ "e_Mtot_mann_at_new_plx": 0.015961690294996663,
+ "mann_oc_median_mann_rows": 1.9330906267079708
+}

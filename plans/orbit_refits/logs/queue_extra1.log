@@ -1,0 +1,5 @@
+19:13 finished Gl_695 extra (4 runs)
+./run_extra.sh: line 11: 44388 Trace/BPT trap: 5       ~/.juliaup/bin/julia --project=jlenv --threads=4 fit_system.jl "$n" 11 "$k" _extra 5.0 2 > "logs/${n}_extra.log" 2>&1
+20:19 finished Gl_98 extra (4 runs)
+21:21 finished HIP_111685 extra (2 runs)
+22:03 finished Gl_65 extra (2 runs)

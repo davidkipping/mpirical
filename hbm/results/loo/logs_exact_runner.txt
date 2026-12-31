@@ -1,0 +1,11 @@
+real poly3 drop23 exit 0
+real poly3 drop55 exit 0
+real bern5 drop23 exit 0
+real bern6 drop23 exit 0
+real bern7 drop23 exit 0
+real poly4 drop23 exit 0
+real bern8 drop23 exit 0
+real poly4 drop55 exit 0
+real poly5 drop23 exit 0
+real bern9 drop23 exit 0
+real poly7 drop58 exit 0
