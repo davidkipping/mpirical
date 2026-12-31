@@ -63,7 +63,11 @@ such as a name, are copied to the output.
 mpirical --table my_stars.csv results.csv
 ```
 
-Each output row has the median and 68% interval of every quantity, plus a `status` column. The status is `ok`, or
+Each output row has the median and 68% interval of every quantity, plus a `status` column. An input column
+whose name clashes with an output column (for example a literature `mass`) is kept, renamed `input_mass`. A row with
+a missing or non-numeric value is refused; the rest of the table still runs.
+
+The status is `ok`, or
 the reason the star was refused, in which case its results are left blank.
 
 Other options:

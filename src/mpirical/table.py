@@ -9,29 +9,49 @@ INPUT_COLUMNS = ("parallax", "parallax_err", "ks", "ks_err")
 QUANTITIES = ("mass", "radius", "density", "density_cgs", "logg")
 
 
+OUTPUT_COLUMNS = ["mk", "status"] + [f"{q}{s}" for q in QUANTITIES for s in ("", "_lo68", "_hi68")]
+
+
 def estimate_table(infile, outfile, n_samples=100_000, seed=0):
     """Read a CSV with columns parallax, parallax_err, ks, ks_err (any other columns, e.g. a name, are copied
     through) and write one output row per star: for mass, radius, density, density_cgs and logg the median and the
     central 68% interval (<q>, <q>_lo68, <q>_hi68). The column 'status' is 'ok', or the reason the star was
-    refused, in which case its results are left empty. Returns the number of stars that were refused."""
+    refused, in which case its results are left empty. Returns the number of stars that were refused.
+    An input column whose name clashes with an output column (e.g. a literature 'mass') is kept, renamed
+    'input_<name>'. A row with a missing or non-numeric input value is refused, not fatal."""
     with open(infile, newline="") as fh:
-        rows = list(csv.DictReader(fh))
+        reader = csv.DictReader(fh)
+        fields = list(reader.fieldnames or [])
+        rows = list(reader)
     if not rows:
         raise ValueError(f"{infile} has no rows")
-    missing = [c for c in INPUT_COLUMNS if c not in rows[0]]
+    missing = [c for c in INPUT_COLUMNS if c not in fields]
     if missing:
         raise ValueError(f"{infile} is missing column(s) {missing}; need {list(INPUT_COLUMNS)}")
-    extra = [c for c in rows[0] if c not in INPUT_COLUMNS]
-    out_cols = extra + list(INPUT_COLUMNS) + ["mk", "status"] + \
-        [f"{q}{s}" for q in QUANTITIES for s in ("", "_lo68", "_hi68")]
+    extra = [c for c in fields if c not in INPUT_COLUMNS]
+    rename = {c: (f"input_{c}" if c in OUTPUT_COLUMNS else c) for c in extra}
+    taken = set(INPUT_COLUMNS) | set(OUTPUT_COLUMNS)
+    for c, new in rename.items():
+        if new in taken or list(rename.values()).count(new) > 1:
+            raise ValueError(f"cannot copy input column {c!r}: its name clashes with another column")
+    out_cols = [rename[c] for c in extra] + list(INPUT_COLUMNS) + OUTPUT_COLUMNS
     n_bad = 0
     with open(outfile, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=out_cols)
         w.writeheader()
         for i, row in enumerate(rows):
-            o = {c: row[c] for c in extra + list(INPUT_COLUMNS)}
+            o = {rename[c]: row.get(c) for c in extra}
+            o.update({c: row.get(c) for c in INPUT_COLUMNS})
             try:
-                vals = [float(row[c]) for c in INPUT_COLUMNS]
+                vals = []
+                for c in INPUT_COLUMNS:
+                    v = row.get(c)
+                    if v is None or not str(v).strip():
+                        raise ValueError(f"missing value for {c}")
+                    try:
+                        vals.append(float(v))
+                    except ValueError:
+                        raise ValueError(f"{c} = {v!r} is not a number") from None
                 r = estimate(*vals, n_samples=n_samples, seed=None if seed is None else seed + i)
             except (OutOfRangeError, ValueError) as e:
                 n_bad += 1

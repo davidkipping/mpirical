@@ -60,3 +60,26 @@ def test_relation():
     assert np.all(np.diff(r["mass"]) < 0) and np.all(np.diff(r["radius"]) < 0)
     with pytest.raises(OutOfRangeError):
         mpirical.relation([11.0])
+
+
+def test_table_bad_rows_are_refused_not_fatal(tmp_path):
+    f = tmp_path / "in.csv"
+    f.write_text("name,parallax,parallax_err,ks,ks_err\nA,100,0.05,6.5,0.02\nC,100,0.05,6.5\nD,100,abc,6.5,0.02\n"
+                 "E,100,0.05,6.5,0.02,extra\n")
+    o = tmp_path / "out.csv"
+    assert mpirical.estimate_table(f, o, n_samples=20_000) == 2
+    import csv
+    rows = list(csv.DictReader(open(o)))
+    assert [r["status"][:7] for r in rows] == ["ok", "refused", "refused", "ok"]
+
+
+def test_table_clashing_column_kept(tmp_path):
+    f = tmp_path / "in.csv"
+    f.write_text("name,mass,parallax,parallax_err,ks,ks_err\nA,0.31,100,0.05,6.5,0.02\n")
+    o = tmp_path / "out.csv"
+    mpirical.estimate_table(f, o, n_samples=20_000)
+    import csv
+    hdr = next(csv.reader(open(o)))
+    assert hdr.count("mass") == 1 and "input_mass" in hdr
+    row = next(csv.DictReader(open(o)))
+    assert row["input_mass"] == "0.31" and row["mass"] != "0.31"
