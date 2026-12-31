@@ -34,12 +34,18 @@ import pandas as pd
 
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parents[1]
-PROD = ROOT / "hbm" / "results" / "radius" / "rec_production_draws.npz"
-PROD_JSON = ROOT / "hbm" / "results" / "radius" / "rec_production.json"
+# Which production fit to hold stars out of. Defaults: the first production fit (rec_production, run config "rec").
+# For the adopted fit with free Teff-error scale and interferometric jitter:
+#   MPIR_RUN=rec_teff_free_jitter_production_long MPIR_RUN_CFG=rec_teff_free_jitter python -m iso.mkstar_loo ...
+RUN = os.environ.get("MPIR_RUN", "rec_production")
+RUN_CFG = os.environ.get("MPIR_RUN_CFG", "rec")
+PROD = ROOT / "hbm" / "results" / "radius" / f"{RUN}_draws.npz"
+PROD_JSON = ROOT / "hbm" / "results" / "radius" / f"{RUN}.json"
 TABLE = ROOT / "data" / "curated" / "isochrone_test_table.csv"
 EXTRA = ROOT / "iso" / "results" / "extra_stars.csv"
-OUT = ROOT / "iso" / "results" / "mkstar_loo"
-REFITS = ROOT / "iso" / "results" / "refits"
+_SUF = "" if RUN == "rec_production" else f"_{RUN_CFG}"
+OUT = ROOT / "iso" / "results" / f"mkstar_loo{_SUF}"
+REFITS = ROOT / "iso" / "results" / f"refits{_SUF}"
 K_BAD = 0.7
 N_CHAINS = 4
 LN10 = np.log(10.0)
@@ -137,8 +143,8 @@ def refit_jobs():
 def cmd_refits(a):
     for lab, (sysd, stard, _) in refit_jobs().items():
         args = " ".join([f'--drop-system "{s}"' for s in sysd] + [f'--drop-star "{s}"' for s in stard])
-        print(f".venv-hbm/bin/python -m hbm.run_radius rec --warmup 1000 --samples 1000 --target-accept 0.98 "
-              f"--suffix _loo_{lab} --out iso/results/refits {args}")
+        print(f".venv-hbm/bin/python -m hbm.run_radius {RUN_CFG} --warmup 1500 --samples 3000 --target-accept 0.98 "
+              f"--suffix _loo_{lab} --out {REFITS.relative_to(ROOT)} {args}")
 
 
 # ------------------------------------------------------------------------------------------------- prediction
@@ -176,7 +182,7 @@ def predict_samples(plx, eplx, ks, eks, coeffs, P, w=None, n=NPRED, seed=0):
 
 
 def _refit_draws(lab):
-    z = np.load(REFITS / f"rec_loo_{lab}_draws.npz")
+    z = np.load(REFITS / f"{RUN_CFG}_loo_{lab}_draws.npz")
     return {k: z[k] for k in ("c_ref", "delta", "c_ref_R", "delta_R", "sigma0", "sigma_R", "rho_MR")}
 
 
@@ -197,7 +203,7 @@ def cmd_predict(a):
     for t, row in enumerate(T.itertuples()):
         lab = by_star.get(row.star_id)
         if lab is not None:
-            if not (REFITS / f"rec_loo_{lab}_draws.npz").exists():
+            if not (REFITS / f"{RUN_CFG}_loo_{lab}_draws.npz").exists():
                 print("missing refit", lab, "for", row.star_id)
                 continue
             if lab not in cache:

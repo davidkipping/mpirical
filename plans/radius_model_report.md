@@ -601,3 +601,27 @@ The user's decisions:
 - mkstar: tools/mkstar/, with draws exported by hbm/export_mkstar_draws.py.
 - Paper section "Radius and mean density", with figures from paper/make_radius_figures.py.
 - Scope of the isochrone comparison: plans/isochrone_comparison_scope.md.
+
+### 11.2 Adopted fit with free error terms (user decision 2026-12-31; run `rec_teff_free_jitter_production_long`)
+Motivation: held out of `rec_production`, the interferometric radii scattered 1.31× more widely than mkstar's errors
+(rms of z; 39% inside the 68% interval) and the bolometric-flux radii 0.71× as widely (80% inside). The fit was
+redone with the Teff-error scale `s_Terr` and an interferometric jitter `sigma_C` both free.
+
+| Fit | σ_R | σ_C | s_Terr | LOO score of radius data (131 stars), vs adopted |
+|---|---|---|---|---|
+| `rec_production` (quoted errors) | 1.37 ± 0.29% | — | — | −12.3 ± 3.4 |
+| `rec_teff_err_free` | 1.90 ± 0.32% | — | 0.53 ± 0.10 | −0.1 ± 1.1 |
+| `rec_jitter_production` | 0.45 ± 0.34% | 2.2 ± 0.6% | — | −8.4 ± 2.9 |
+| **`rec_teff_free_jitter_production_long`** (4 × 8000, R̂ 1.003, ESS 2006, 0 div.) | **1.46 ± 0.60%** | **1.6 ± 0.8%** | **0.59 ± 0.12** | 0 |
+
+Other parameters: σ_M 3.26 ± 0.34%, ρ_MR −0.02 [−0.63, +0.58], ΔT +2 ± 11 K. Density scatter: intrinsic 5.8%; total
+6.2 / 6.2 / 7.0 / 13.5 / 21% at M_K 5 / 7 / 9 / 10 / 10.5. g vs Mann+15 within 1.3% for M_K 4–8.5.
+Numbers: `paper/radius_numbers.py`. Held-out calibration (`iso/results/metrics_rec_teff_free_jitter/`):
+
+| Truth | rms z before → after | inside 68% before → after | inside 95% before → after |
+|---|---|---|---|
+| 31 interferometric radii | 1.31 → 1.05 | 0.39 → 0.48 | 0.94 → 0.97 |
+| 119 bolometric-flux radii | 0.71 → 0.97 | 0.80 → 0.68 | 1.00 → 0.96 |
+| 73 dynamical masses | 1.10 → 1.10 | 0.70 → 0.70 | 0.90 → 0.90 |
+
+The remaining 68% shortfall for the diameters is a flatter-than-Gaussian residual distribution, not a scale error.

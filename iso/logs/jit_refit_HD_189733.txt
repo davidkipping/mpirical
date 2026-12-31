@@ -1,0 +1,1 @@
+rec_teff_free_jitter_loo_HD_189733 done in 10.4 min; sigma_R 0.0145 rho -0.017 +- 0.528 dT 2.6 rhat 1.027 neff 279 div 0

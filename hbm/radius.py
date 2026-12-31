@@ -92,6 +92,9 @@ class RadiusConfig:
     fbol_scale: bool = False           # shared Fbol scale of type B: Fbol_true = exp(ln_sF) * Fbol_obs
     fbol_scale_sd: float = 0.05
     teff_err_scale: bool = False       # free factor on the quoted type B Teff errors
+    theta_jitter: bool = False         # extra fractional error sigma_C added in quadrature to every interferometric
+                                       # diameter (type C singles and attached theta radii)
+    theta_jitter_sd: float = 0.03      # half-normal scale of sigma_C
     sigma_R_prior_scale: float = 0.05  # half-normal scale for sigma_R (fractional)
     rho_prior: str = "flat"            # "flat" on [-1, 1]; "fixed" uses rho_value (simulation checks only)
     rho_value: float = 0.0
@@ -197,8 +200,9 @@ def radius_globals(rcfg, gbasis):
     lnsF = numpyro.deterministic("ln_sF", rcfg.fbol_scale_sd * numpyro.sample("ln_sF_std", dist.Normal(0.0, 1.0))) \
         if rcfg.fbol_scale else 0.0
     sT = numpyro.sample("s_Terr", dist.LogNormal(0.0, 0.5)) if rcfg.teff_err_scale else 1.0
+    sC = numpyro.sample("sigma_C", dist.HalfNormal(rcfg.theta_jitter_sd)) if rcfg.theta_jitter else 0.0
     g = lambda mk: gbasis.f(mk, c_ref, delta)
-    return dict(g=g, gfeh=gfeh, sR=sR, rho=rho, dT=dT, lnsF=lnsF, sT=sT)
+    return dict(g=g, gfeh=gfeh, sR=sR, rho=rho, dT=dT, lnsF=lnsF, sT=sT, sC=sC)
 
 
 def joint_model(d, rd, cfg: M.ModelConfig, rcfg: RadiusConfig, basis=None, gbasis=None):
@@ -235,7 +239,7 @@ def joint_model(d, rd, cfg: M.ModelConfig, rcfg: RadiusConfig, basis=None, gbasi
         yB = 0.5 * (rd["lnF"] + G["lnsF"]) - 2.0 * jnp.log(Tt) + lnd + np.log(SED_K)
         eB2 = (0.5 * rd["eF"]) ** 2 + (2.0 * G["sT"] * rd["eT"] / Tt) ** 2
         yC = rd["lnth"] + np.log(THETA_K) + lnd
-        eC2 = rd["eth"] ** 2
+        eC2 = rd["eth"] ** 2 + G["sC"] ** 2
         y = jnp.stack([yB, yC], 1)
         e2 = jnp.stack([eB2, jnp.full(Ns, 1.0) * eC2], 1)
         mask = jnp.stack([rd["hasB"], rd["hasC"]], 1)
@@ -254,11 +258,11 @@ def joint_model(d, rd, cfg: M.ModelConfig, rcfg: RadiusConfig, basis=None, gbasi
         lnd = jnp.log(1000.0 / out["plx"][i])
         ya = rd["a_y"] + rd["a_theta"] * (np.log(THETA_K) + lnd)
         mu = lnR_rel(mkc, d["feh"][i]) + rho * sR * zc
-        sd = jnp.sqrt(rd["a_e"] ** 2 + sR ** 2 * (1.0 - rho ** 2))
+        sd = jnp.sqrt(rd["a_e"] ** 2 + rd["a_theta"] * G["sC"] ** 2 + sR ** 2 * (1.0 - rho ** 2))
         numpyro.factor("r_attach_obs", jnp.sum(dist.Normal(mu, sd).log_prob(ya)))
 
 
-R_GLOBAL_SITES = ["c_ref_R", "u_inc_R", "g_feh", "sigma_R", "rho_MR", "dT_std", "ln_sF_std", "s_Terr"]
+R_GLOBAL_SITES = ["c_ref_R", "u_inc_R", "g_feh", "sigma_R", "rho_MR", "dT_std", "ln_sF_std", "s_Terr", "sigma_C"]
 
 
 def init_values_radius(rd, rcfg, gbasis):
@@ -278,6 +282,8 @@ def init_values_radius(rd, rcfg, gbasis):
         v["ln_sF_std"] = 0.0
     if rcfg.teff_err_scale:
         v["s_Terr"] = 1.0
+    if rcfg.theta_jitter:
+        v["sigma_C"] = 0.01
     Ns = len(rd["Ks"])
     if Ns:
         v.update(r_u_plx=np.zeros(Ns), r_v_mk=np.zeros(Ns))
@@ -358,7 +364,7 @@ def summarize_joint(mcmc, cfg, rcfg, basis, gbasis):
         return dict(mean=float(v.mean()), sd=float(v.std()), q2_5=float(np.percentile(v, 2.5)),
                     q16=float(np.percentile(v, 16)), q50=float(np.median(v)), q84=float(np.percentile(v, 84)),
                     q97_5=float(np.percentile(v, 97.5)))
-    for k in ["sigma0", "sigma_R", "rho_MR", "dT", "ln_sF", "s_Terr", "g_feh", "f_feh", "tau_gaia", "c_ref_R",
+    for k in ["sigma0", "sigma_R", "rho_MR", "dT", "ln_sF", "s_Terr", "sigma_C", "g_feh", "f_feh", "tau_gaia", "c_ref_R",
               "c_ref"]:
         if k in s:
             out[k] = st(s[k])
@@ -384,7 +390,7 @@ def integrated_loglik_singles(rd, samples, rcfg, gbasis, n_mk=9, n_plx=5, chunk=
     """(S, Ns) matrix: log p(radius data of single star i | its Ks and parallax measurements, global draw s), with
     the star's true M_K and parallax integrated out over their measurement-only distribution (exact under the flat
     priors) by Gauss-Hermite quadrature. For stars without a mass (types B and C) the global parameters entering are
-    g, g_feh, sigma_R, dT, ln_sF, s_Terr. Stars with a mass (type F) are returned as NaN (not scored)."""
+    g, g_feh, sigma_R, dT, ln_sF, s_Terr, sigma_C. Stars with a mass (type F) are returned as NaN (not scored)."""
     x1, w1 = np.polynomial.hermite_e.hermegauss(n_mk)
     x2, w2 = np.polynomial.hermite_e.hermegauss(n_plx)
     w1, w2 = w1 / w1.sum(), w2 / w2.sum()
@@ -399,6 +405,7 @@ def integrated_loglik_singles(rd, samples, rcfg, gbasis, n_mk=9, n_plx=5, chunk=
     out = np.empty((S, N))
     get = lambda k, dflt: np.asarray(samples[k]) if k in samples else np.full(S, dflt)
     dT, lnsF, sT, gfeh = get("dT", 0.0), get("ln_sF", 0.0), get("s_Terr", 1.0), get("g_feh", 0.0)
+    sC = get("sigma_C", 0.0)
     sR = np.asarray(samples["sigma_R"])
     for a in range(0, S, chunk):
         b = slice(a, min(S, a + chunk))
@@ -409,7 +416,7 @@ def integrated_loglik_singles(rd, samples, rcfg, gbasis, n_mk=9, n_plx=5, chunk=
         yB = yB[:, :, None] + lnd[None] + np.log(SED_K)
         eB2 = (0.5 * rd["eF"][None]) ** 2 + (2 * sT[b, None] * rd["eT"][None] / Tt) ** 2
         yC = (rd["lnth"] + np.log(THETA_K))[None, :, None] + lnd[None]
-        eC2 = np.broadcast_to(rd["eth"][None] ** 2, eB2.shape)
+        eC2 = rd["eth"][None] ** 2 + sC[b, None] ** 2
         mB, mC = rd["hasB"][None, :, None], rd["hasC"][None, :, None]
         wB, wC = mB / eB2[..., None], mC / eC2[..., None]
         W = wB + wC

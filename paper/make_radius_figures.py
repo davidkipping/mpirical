@@ -1,4 +1,4 @@
-"""Radius/density figures for paper/mass_mk_dr4.tex from the production joint fit (hbm/results/radius/rec_production).
+"""Radius/density figures for paper/mass_mk_dr4.tex from the adopted joint fit (hbm/results/radius/rec_teff_free_jitter_production_long).
 Usage (from the project root): PYTHONPATH=. .venv-hbm/bin/python paper/make_radius_figures.py"""
 import json
 import numpy as np
@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 from hbm import radius as RM
 
 P = "hbm/results/radius/"
-RUN = "rec_production"
+RUN = "rec_teff_free_jitter_production_long"
 o = json.load(open(P + RUN + ".json"))
 z = np.load(P + RUN + "_draws.npz")
 mk = z["mk"]

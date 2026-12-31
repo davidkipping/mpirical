@@ -1,0 +1,1 @@
+rec_jitter_production done in 10.2 min; sigma_R 0.0045 rho 0.009 +- 0.571 dT 6.1 rhat 1.005 neff 571 div 0

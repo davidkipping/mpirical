@@ -27,3 +27,9 @@ paper/*.synctex.gz
 # per-fit sample files from the cross-validation and isochrone runs
 hbm/results/loo/fits/**/*.npz
 iso/results/isofits/**/*.npz
+
+# package build products
+build/
+dist/
+src/*.egg-info/
+.pytest_cache/

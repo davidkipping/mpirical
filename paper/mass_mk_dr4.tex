@@ -30,7 +30,7 @@ and a calibrated prediction of $\dK$ from Gaia $G$ for pairs never imaged with a
 All of these are fitted in one hierarchical Bayesian model. It treats each star's true $\mks$, each system's
 parallax and each star's deviation from the relation as unknowns, so errors in both coordinates and their
 correlation through the shared parallax are propagated exactly. The relation is a degree-7 polynomial constrained to decrease
-monotonically, and we recommend it for $3.75\le\mks\le10.5$. It is now determined to 0.7--0.8\% over $5<\mks<9$, 1.25--1.6 times better than
+monotonically, and we recommend it for $4.0\le\mks\le10.5$. It is now determined to 0.7--0.8\% over $5<\mks<9$, 1.25--1.6 times better than
 with the original data under the same model. Relative to the original data it is higher in mass by up to 3.7\% at $\mks\approx7$,
 about 5 times the uncertainty of the new relation.
 The intrinsic scatter is $3.3\pm0.3\%$ per star. It is not smaller than before, but it is now measured on
@@ -38,10 +38,15 @@ individual stars. Mann's 2.0\% applies to the total mass of a binary, so express
 scatter is measured twice as precisely, and we argue it is astrophysical. The relation therefore cannot give single-star
 masses better than about 3\%, however precise the photometry.
 We extend the model to radius in the same fit, using 120 stars with bolometric-flux radii and 29 with
-interferometric diameters. The radius relation has an intrinsic scatter of only $1.4\pm0.3\%$. The correlation between a star's mass and
+interferometric diameters. The radius relation has an intrinsic scatter of only $1.5\pm0.6\%$; the fit also finds that the quoted temperature
+errors are overstated and the interferometric diameters carry an extra 1.6\% error. The correlation between a star's mass and
 radius deviations is unconstrained by present data, and marginalizing over it gives a mean-density scatter of
-5.6--6.7\% for $5\le\mks\le9$. That is 2--2.8 times larger than chains that compute radius from mass imply for mid- and late-M dwarfs.
-We release \texttt{mkmass} and \texttt{mkstar}, which return mass, radius, density and surface gravity from a parallax and $K_S$.
+6.2--7.0\% for $5\le\mks\le9$. That is 2.3--2.6 times larger than chains that compute radius from mass imply for mid- and late-M dwarfs.
+On stars held out of the calibration, our relations predict dynamical masses and interferometric radii without bias and with
+calibrated errors, whereas fits to the MIST and Dartmouth isochrones give radii 3--6\% too small, impose a spurious
+metallicity dependence and quote errors that are too small.
+We release \texttt{M-pirical}, which returns mass, radius, density and surface gravity from a parallax and $K_S$, and refuses
+stars outside the calibrated range.
 \end{abstract}
 
 \keywords{Binary stars (154) --- M dwarf stars (982) --- Stellar masses (1614) --- Astrometric binary stars (79) --- Bayesian statistics (1900)}
@@ -322,7 +327,7 @@ $\sigma$ (per star) & \multicolumn{2}{c}{$0.0330\pm0.0034$} & \nodata \\
 $\sigma_e$ (on total) & \multicolumn{2}{c}{$0.028\pm0.004$\tablenotemark{a}} & 0.020 \\
 \enddata
 \tablenotetext{a}{From the separate fit with the scatter on the total mass (\texttt{new\_total} in Table~\ref{tab:runs}).}
-\tablecomments{Posterior means and standard deviations. Use only for $3.75\le\mks\le10.5$ (\S\ref{sec:mono}); the polynomial is constrained to decrease on $3.75$--$11.25$. The coefficients are strongly correlated
+\tablecomments{Posterior means and standard deviations. Use only for $4.0\le\mks\le10.5$ (\S\ref{sec:mono}); the polynomial is constrained to decrease on $3.75$--$11.25$. The coefficients are strongly correlated
 (adjacent $b_i$ up to $|r|=0.95$), so uncertainties in mass must be computed from the posterior draws, which we release. The curve from
 the mean coefficients equals the posterior-mean curve. Rounding the $a_i$ as tabulated changes $M$ by less than 0.1\%. From four chains of 4000 draws.}
 \end{deluxetable}
@@ -398,32 +403,12 @@ so that the quoted scatter is not reduced by removing points only because they d
 zero. This supports the error model of \S\ref{sec:newpairs}.
 
 \subsection{Estimating a star's mass}\label{sec:tool}
-We provide a short Python program, \texttt{mkmass}, that returns the mass posterior of a single M dwarf from its parallax and 2MASS
-$K_S$ magnitude, with their errors. For each of $10^5$ Monte Carlo samples it combines three things:
-\begin{enumerate}
-\item the parallax and $K_S$, drawn from Gaussians with the given errors, which give $\mks$;
-\item one of 16{,}000 posterior draws of the coefficients of Equation~(\ref{eq:rel}), which carries the relation's own uncertainty
-and the correlations between its coefficients;
-\item one draw of the intrinsic scatter, $\ln M \rightarrow \ln M + \sigma z$, with $\sigma$ taken from the same posterior draw and
-$z\sim\mathcal{N}(0,1)$.
-\end{enumerate}
-It reports the mean, standard deviation, median, 68\% and 95\% intervals and skewness, and optionally the samples. Omitting the
-third component gives the uncertainty of the relation's mean mass at that $\mks$ instead of the mass of an individual star.
+Because the scatter acts on $\ln M$, the mass posterior of a single star is close to log-normal, not Gaussian. For a star at
+$\mks=6.5$ the fractional error is 3.5\% (skewness 0.10) with a 0.1\% parallax and 4.0\% (skewness 0.11) with a 2\% parallax;
+the intrinsic scatter dominates. In this regime the mean and standard deviation are a fair summary. With a 5\% or 10\% parallax
+the skewness rises to 0.19 and 0.37, and the percentiles should be used instead. The program \texttt{M-pirical}
+(\S\ref{sec:mpirical}) returns these posteriors, together with radius and density.
 
-Because the scatter acts on $\ln M$, the posterior is close to log-normal, not Gaussian. For a star at $\mks=6.5$ the fractional
-error is 3.5\% (skewness 0.10) with a 0.1\% parallax and 4.0\% (skewness 0.11) with a 2\% parallax; the intrinsic scatter dominates.
-In this regime the mean and standard deviation are a fair summary. With a 5\% or 10\% parallax the skewness rises to 0.19 and 0.37, and
-the percentiles should be used instead.
-
-The program:
-\begin{itemize}
-\item warns outside the recommended range $3.75\le\mks\le10.5$;
-\item refuses to return a mass if more than 2.5\% of the $\mks$ samples fall outside the range on which the polynomial is
-constrained to decrease ($3.75$--$11.25$), because truncating them would bias the result;
-\item warns when the parallax signal-to-noise is below 10, since it applies no distance prior.
-\end{itemize}
-The $K_S$ must be that of a single star: the combined light of an unresolved binary gives too high a mass.
-%% TODO: add the repository URL / Zenodo DOI for mkmass and the posterior draws.
 
 %% ------------------------------------------------------------------
 \section{Radius and mean density}\label{sec:radius}
@@ -466,6 +451,13 @@ normal, standard deviation 100~K).
 \item \textbf{Interferometric angular diameters.} Here $R=\theta_{\rm LD}d/2$. The 14 stars that have both kinds of
 measurement anchor $\Delta T$.
 \end{itemize}
+Neither kind of error is taken at face value. The quoted temperature errors are multiplied by a free factor $s_T$ (prior:
+log-normal, median 1, width 0.5 in $\ln s_T$), and every interferometric diameter receives an extra fractional error $\sigma_C$,
+added in quadrature (prior: half-normal, scale 3\%), which absorbs calibrator and limb-darkening systematics. Without these
+terms the fit, with the quoted errors, gives $\sigma_R=1.4\%$, but held out of the fit the interferometric radii scatter about the
+prediction 1.3 times more widely than its errors allow, and the bolometric-flux radii 0.7 times as widely (\S\ref{sec:iso}). With
+both terms free, both kinds of radius are predicted with calibrated errors, and the cross-validated score of the radius data
+improves by $12\pm3$ (log predictive density, summed over 131 stars).
 The degree of $g$ (5) was chosen by Pareto-smoothed leave-one-out cross-validation over the single stars. Degrees 6
 and 7 score the same; degrees 3 and 4 score about $1.5\sigma$ worse.
 
@@ -511,34 +503,39 @@ the true correlation were $-0.5$. Constraining $\rho_{MR}$ to $\pm0.25$ would ta
 
 \subsection{Results}\label{sec:radresults}
 Table~\ref{tab:rcoeff} gives $g$, and Figure~\ref{fig:radius} compares it with the data and with \citet{Mann2015}.
-From four chains of 4000 draws ($\hat R\le1.006$, no divergences):
+From four chains of 8000 draws ($\hat R\le1.003$, no divergences):
 \begin{itemize}
-\item The intrinsic radius scatter at fixed $\mks$ is $\sigma_R=1.37\pm0.29\%$, less than half the mass scatter
-($\sigma_M=3.25\pm0.33\%$). In $\mks$, radius is the better-determined quantity.
-\item The correlation is $\rho_{MR}=+0.02$, with 68\% interval $[-0.61,+0.64]$: the data do not constrain it.
-\item The temperature offset is $\Delta T=+8\pm10$~K, consistent with zero.
-\item $g$ agrees with the \citet{Mann2015} relation to within 1.6\% for $4\le\mks\le8.5$, with a 1$\sigma$ width of
-0.5--0.9\%. Fainter than $\mks\approx9$ it rises 4--7\% above it. There, however, it rests on GJ~65~A and B and GJ~406
-alone, and its width grows to 4\% at $\mks=10$ and 6\% at 10.5.
+\item The intrinsic radius scatter at fixed $\mks$ is $\sigma_R=1.46\pm0.60\%$, less than half the mass scatter
+($\sigma_M=3.26\pm0.34\%$). In $\mks$, radius is the better-determined quantity.
+\item The quoted temperature errors of \citet{Mann2015} are too large by a factor $1/s_T$, with $s_T=0.59\pm0.12$, and the
+interferometric diameters carry an extra error $\sigma_C=1.6\pm0.8\%$. The data constrain the sum of the radius scatter and
+these errors better than each alone, which is why $\sigma_R$ is less precise than with the quoted errors ($1.37\pm0.29\%$).
+\item The correlation is $\rho_{MR}=-0.02$, with 68\% interval $[-0.63,+0.58]$: the data do not constrain it.
+\item The temperature offset is $\Delta T=+2\pm11$~K, consistent with zero.
+\item $g$ agrees with the \citet{Mann2015} relation to within 1.3\% for $4\le\mks\le8.5$, with a 1$\sigma$ width of
+0.7--0.9\%. Fainter than $\mks\approx9$ it rises 3--5\% above it. There, however, it rests on GJ~65~A and B and GJ~406
+alone, and its width grows to 4\% at $\mks=10$ and 7\% at 10.5.
 \end{itemize}
 
 \begin{deluxetable}{lc}
 \tablecaption{Coefficients of the radius relation, $\log_{10}(R/R_\odot)=\sum_i r_i(\mks-7.5)^i$\label{tab:rcoeff}}
 \tablehead{\colhead{$i$} & \colhead{$r_i$}}
 \startdata
-0 & $-0.597934\pm0.002970$ \\
-1 & $-0.166370\pm0.002210$ \\
-2 & $(3.1806\pm1.6500)\times10^{-3}$ \\
-3 & $(4.7964\pm0.7670)\times10^{-3}$ \\
-4 & $(1.6629\pm1.2000)\times10^{-4}$ \\
-5 & $(-1.3514\pm0.2960)\times10^{-4}$ \\
+0 & $-0.596464\pm0.003347$ \\
+1 & $-0.166545\pm0.002183$ \\
+2 & $(2.3649\pm1.5455)\times10^{-3}$ \\
+3 & $(4.2469\pm0.9165)\times10^{-3}$ \\
+4 & $(1.3251\pm1.5927)\times10^{-4}$ \\
+5 & $(-1.1527\pm0.4295)\times10^{-4}$ \\
 \hline
-$\sigma_R$ (per star, in $\ln R$) & $0.0137\pm0.0029$ \\
-$\rho_{MR}$ & $+0.02$ $[-0.61,+0.64]$ \\
+$\sigma_R$ (per star, in $\ln R$) & $0.0146\pm0.0060$ \\
+$\rho_{MR}$ & $-0.02$ $[-0.63,+0.58]$ \\
+$s_T$ (scale of quoted $T_{\rm eff}$ errors) & $0.59\pm0.12$ \\
+$\sigma_C$ (extra error of $\theta_{\rm LD}$) & $0.016\pm0.008$ \\
 \enddata
 \tablecomments{Posterior means and standard deviations, from the joint fit, whose mass relation agrees with
-Table~\ref{tab:coeff} to $\le0.12\%$. The polynomial is constrained to decrease on $3.75$--$11.25$. Use it for
-$3.75\le\mks\le10.5$, and note that radius data end near $\mks=9.3$. The coefficients are correlated: compute
+Table~\ref{tab:coeff} to $\le0.10\%$. The polynomial is constrained to decrease on $3.75$--$11.25$. Use it for
+$4.0\le\mks\le10.5$, and note that interferometric radii end near $\mks=9.2$ and bolometric-flux radii near 9.8. The coefficients are correlated: compute
 uncertainties from the released posterior draws. Rounding as tabulated changes $R$ by less than $0.001\%$.}
 \end{deluxetable}
 
@@ -552,15 +549,15 @@ uncertainties from the released posterior draws. Rounding as tabulated changes $
 \paragraph{Mean density.} The fractional scatter of $\rho_\star$ for a star of known $\mks$ is shown in
 Figure~\ref{fig:dens}:
 \begin{itemize}
-\item The intrinsic part, $\sigma_\rho$ averaged over the posterior of $(\sigma_M,\sigma_R,\rho_{MR})$, is 5.2\%. It
-would be 6.4\%, 5.2\%, 3.8\% and 1.8\% for $\rho_{MR}$ fixed at $-0.5$, 0, 0.5 and 0.9.
-\item Adding the relation uncertainty gives 5.6\% at $\mks=5$--7, 6.7\% at $\mks=9$ and 13\% at $\mks=10$, where the
+\item The intrinsic part, $\sigma_\rho$ averaged over the posterior of $(\sigma_M,\sigma_R,\rho_{MR})$, is 5.8\%. It
+would be 6.7\%, 5.6\%, 4.2\% and 2.6\% for $\rho_{MR}$ fixed at $-0.5$, 0, 0.5 and 0.9.
+\item Adding the relation uncertainty gives 6.2\% at $\mks=5$--7, 7.0\% at $\mks=9$ and 13.5\% at $\mks=10$, where the
 radius data run out.
 \item The chain of \citet{Kipping2025} computes $R$ from $M$ with no scatter, which is $\rho_{MR}=+1$ with
-$\sigma_R=\beta\sigma_M$, where $\beta=d\ln R/d\ln M$ is 1.23, 0.80 and 0.74 at $\mks=5$, 7 and 9. With their 2\% mass
-scatter this gives a density scatter of 5.4\%, 2.8\% and 2.4\%.
+$\sigma_R=\beta\sigma_M$, where $\beta=d\ln R/d\ln M$ is 1.24, 0.80 and 0.78 at $\mks=5$, 7 and 9. With their 2\% mass
+scatter this gives a density scatter of 5.4\%, 2.8\% and 2.7\%.
 \end{itemize}
-Without assuming the correlation, the empirical density scatter is therefore 2--2.8 times larger for mid- and late-M
+Without assuming the correlation, the empirical density scatter is therefore 2.3--2.6 times larger for mid- and late-M
 dwarfs, and about the same for early M dwarfs.
 
 \begin{figure}
@@ -570,37 +567,94 @@ marginalized over $\rho_{MR}$ (dashed) and relation uncertainty (dotted). The th
 $\rho_{MR}=+1$ and a 2\% mass scatter.\label{fig:dens}}
 \end{figure}
 
-\paragraph{Variants.}
+\paragraph{Variants.} These were fitted with the quoted errors ($s_T=1$, $\sigma_C=0$).
 \begin{itemize}
 \item \textbf{Clean stars only.} Restricting the interferometric sample to the 16 stars (18 including the two
 mass-and-radius stars) that pass every single-star check gives $\sigma_R=1.13\pm0.35\%$, and $g$ moves by at most
 1.5\%.
 \item \textbf{Metallicity.} An [Fe/H] term in $g$ is $3.2\pm1.4\%$ per dex. Cross-validation does not prefer it, and its
 chains mix poorly ($\hat R=1.08$).
-\item \textbf{Temperature errors.} Letting the quoted errors of \citet{Mann2015} scale freely gives a factor
-$0.53\pm0.10$, and $\sigma_R$ rises to $1.90\pm0.32\%$. The data constrain the sum of the radius scatter and the
-temperature error, and only the 14 stars with both kinds of radius separate the two. We keep the quoted errors, and
-note that this choice moves the total density scatter from 5.7\% to 7.0\% at $\mks=7$.
+\item \textbf{Error model.} Freeing only the temperature-error scale gives $s_T=0.53\pm0.10$ and $\sigma_R=1.90\pm0.32\%$;
+freeing only the diameter jitter gives $\sigma_C=2.2\pm0.6\%$ and $\sigma_R=0.45\pm0.34\%$. Only the 14 stars with both kinds
+of radius separate the radius scatter from the measurement errors, so $\sigma_R$ depends on which errors are allowed to change.
+The adopted fit frees both; it scores the same as the first and better than the second (by $8\pm3$).
 \item \textbf{Model-dependent radii.} Adding 12 radii of binary components derived from model-atmosphere fits to
 resolved HST spectra \citep{Dieterich2021} gives $\rho_{MR}=+0.53\,[+0.13,+0.83]$. That is the first sign of a
 positive correlation, but it rests on atmosphere models, so we report it only as a sensitivity test.
 \end{itemize}
 
-\subsection{Estimating a star's radius and density}\label{sec:mkstar}
-The program \texttt{mkstar} extends \texttt{mkmass} (\S\ref{sec:tool}). From a parallax and $K_S$, each with its error,
-it returns joint posterior samples of $M$, $R$, $\rho_\star$ and $\log g$ and their correlations. Each Monte Carlo sample
-takes the parallax and $K_S$ from their errors, one posterior draw of $(f,g,\sigma_M,\sigma_R,\rho_{MR})$, and the star's
-own $(\epsilon_M,\epsilon_R)$ from that draw's bivariate normal. The uncertainty in $\rho_{MR}$ is thereby propagated;
-an option fixes it for sensitivity tests. For a star with $\varpi=100\pm0.05$~mas and $K_S=7.00\pm0.02$
-($\mks=7.0$) it gives:
+\subsection{The \texttt{M-pirical} program}\label{sec:mpirical}
+\texttt{M-pirical} is a Python package (dependency: NumPy) that returns joint posterior samples of $M$, $R$, $\rho_\star$ and
+$\log g$ for a single M dwarf from its parallax and $K_S$, each with its error. For each of $10^5$ Monte Carlo samples it
+combines:
+\begin{enumerate}
+\item the parallax and $K_S$, drawn from Gaussians with the given errors, which give $\mks$;
+\item one of 32{,}000 posterior draws of $(f,g,\sigma_M,\sigma_R,\rho_{MR})$ from the joint fit, which carries the relations'
+own uncertainty and the correlations between their coefficients;
+\item the star's own $(\epsilon_M,\epsilon_R)$, drawn from that draw's bivariate normal (Equation~\ref{eq:joint}).
+\end{enumerate}
+The uncertainty in $\rho_{MR}$ is thereby propagated; an option fixes it for sensitivity tests, and another omits the
+intrinsic scatter to give the uncertainty of the mean relation. For a star with $\varpi=100\pm0.1$~mas and
+$K_S=7.00\pm0.02$ ($\mks=7.0$) it gives:
 \begin{itemize}
-\item $M=0.300\pm0.011\,\msun$ (3.5\%);
-\item $R=0.306\pm0.005\,R_\odot$ (1.7\%);
-\item $\rho_\star=10.5\pm0.6\,\rho_\odot$ (5.8\%);
-\item $\log g=4.944\pm0.020$.
+\item $M=0.300\,\msun$ (3.5\%);
+\item $R=0.307\,R_\odot$ (1.9\%);
+\item $\rho_\star=10.4\,\rho_\odot$ (6.4\%);
+\item $\log g=4.941\pm0.021$.
 \end{itemize}
-The skewness is at most 0.22 for $\mks\le9$.
-%% TODO: repository URL / Zenodo DOI for mkstar and its draws.
+The skewness is at most 0.24 for $\mks\le9$, but reaches 0.7 for the density at $\mks=10$.
+
+The program refuses, and returns nothing, outside the range where it is calibrated:
+\begin{itemize}
+\item if $\mks<4.0$ or $\mks>10.5$, or if more than 2.5\% of the star's $\mks$ samples fall outside that range;
+\item if the parallax signal-to-noise is below 10, since it applies no distance prior;
+\item if an error is missing, non-positive or, for $K_S$, larger than 0.1~mag.
+\end{itemize}
+The $K_S$ must be that of a single star: the combined light of an unresolved binary gives a mass and radius that are both
+too large.
+%% TODO: repository URL / Zenodo DOI for M-pirical and its draws.
+
+\subsection{Comparison with isochrone fits}\label{sec:iso}
+We tested \texttt{M-pirical} against fits of stellar-model grids, on stars with measured masses and radii. Each test star
+(or binary system) was held out of our calibration. We used Pareto-smoothed importance sampling, and refitted exactly where
+the Pareto $\hat k>0.7$ (two cases) and for the stars whose radius data are attached to a mass measurement (four systems).
+The model fits used the \texttt{isochrones} package \citep{Morton2015} with the MIST \citep{Choi2016} and Dartmouth
+\citep{Dotter2008} grids, sampled with \texttt{emcee} \citep{ForemanMackey2013}. The priors were a \citet{Chabrier2003} mass function,
+ages flat in 1--13\,Gyr, and no extinction. The current \texttt{isochrones} release no longer includes the Dartmouth grid,
+so we rebuilt it from the 2012 release, and resampled both grids on a uniform mass axis. The fits were conditioned either
+on parallax, $K_S$ and [Fe/H] only, like-for-like with \texttt{M-pirical}, or also on the spectroscopic $T_{\rm eff}$ of
+\citet{Mann2015}. Both grids stop near $0.1\,\msun$, so the comparison covers $4\lesssim\mks\lesssim9.3$.
+
+Each measured value is compared with each method's prediction. The truth's own error, with the error model of the fit
+(\S\ref{sec:radmodel}), is included in the comparison. The results, for the fits on parallax, $K_S$ and [Fe/H]:
+\begin{itemize}
+\item \textbf{Dynamical masses (73 stars).} \texttt{M-pirical} has a bias of $-0.8\%$ and a robust scatter of 3.8\%, and
+70\% (90\%) of the truths fall within its 68\% (95\%) intervals. The Dartmouth masses are as accurate ($0.0\%$, 3.5\%), but
+their quoted 1.7\% errors cover only 47\% (74\%) of the truths. The MIST masses are $2.3\%$ low, with a 5.1\% scatter. The
+summed log predictive density of the truths favours \texttt{M-pirical} by $67\pm23$ over MIST and $236\pm118$ over Dartmouth.
+With a 3\% error floor added to the Dartmouth masses, they score the same as \texttt{M-pirical} ($+5\pm4$).
+\item \textbf{Interferometric radii (31 stars).} \texttt{M-pirical} has a bias of $0.0\%$ and its standardized residuals have
+an rms of 1.05. 97\% of the truths fall within its 95\% intervals, but only 48\% within its 68\% intervals, because the
+residuals are flatter than Gaussian. The models are biased low by 5.6\% (MIST) and 3.2\% (Dartmouth). The log score favours
+\texttt{M-pirical} by $54\pm14$ and $29\pm14$.
+\item \textbf{Bolometric-flux radii (119 stars).} \texttt{M-pirical} covers 68\% (96\%) of the truths; MIST and Dartmouth
+are biased by $-5.5\%$ and $-2.2\%$, and cover 17\% and 45\%.
+\end{itemize}
+Adding $T_{\rm eff}$ to the model fits reduces the radius offsets only to 4.1\% (MIST) and 2.5\% (Dartmouth), because
+$\mks$ fixes the model star: at the implied mass the models are about 100~K hotter than the spectroscopic scale.
+
+Over 536 stars (including 280 Gaia single M dwarfs with spectroscopic [Fe/H]), relative to our relations at the same
+$\mks$:
+\begin{itemize}
+\item the MIST masses are 2--3\% low, the radii 4--6\% low and the densities 10--14\% high, across the M-dwarf range;
+\item the Dartmouth masses agree to 2\%; the radii agree to 1.5\% for $5.5<\mks<7.5$, but are 6\% low at $\mks=4$ and
+7--13\% low beyond $\mks=8.5$; so the densities agree to 3--4\% in the middle of the range, but are 12--39\% too high at its ends.
+\end{itemize}
+Both grids also impose a dependence of mass on [Fe/H] at fixed $\mks$: $+10.3\%$ per dex (MIST) and $+5.7\%$ per dex
+(Dartmouth). The dynamical masses do not show it: the residuals against them rise by $+1.2\pm1.9\%$ per dex for
+\texttt{M-pirical}, against $+5.4\pm1.8\%$ for Dartmouth and $+11.0\pm1.9\%$ for MIST. Only six stars have both a dynamical
+mass and an interferometric radius, too few to test the densities directly.
+
 
 %% ------------------------------------------------------------------
 \section{Discussion}\label{sec:disc}
@@ -625,9 +679,10 @@ calibrators are few. The constrained fit changes $\sigma$ by less than 0.05\% an
 and it narrows the relation at $\mks=10$ from 1.5\% to 1.3\% and at $\mks=11$ from 3.4\% to 2.7\%. Our simulations show, however, that
 beyond $\mks\approx10.5$ any monotone fit carries a systematic error of 2--3\% if the true relation is much steeper or flatter there
 than the quintic, and the data cannot tell such shapes apart (\S\ref{sec:loo}): only 3 of the 70 binaries have a star fainter than
-$\mks=10.5$. We therefore restrict the recommended range to $3.75\le\mks\le10.5$ and advise against using the relation beyond it.
+$\mks=10.5$. We therefore restrict the recommended range to $\mks\le10.5$ and advise against using the relation beyond it.
 At the bright end, below $\mks=4.5$, only 4 binaries constrain the relation; there all well-fitting models lie 5--12\% above
-\citet{Mann2019}, and the posterior uncertainty (2--3\%) should be treated with corresponding caution.
+\citet{Mann2019}, and the posterior uncertainty (2--3\%) should be treated with corresponding caution. Only one calibrating star is brighter than
+$\mks=4.0$, and no radius measurement is, so we set the bright limit of the recommended range there.
 
 \subsection{Choice of functional form}\label{sec:loo}
 We compared 11 forms by leave-one-out cross-validation, leaving out one binary at a time:
@@ -670,17 +725,21 @@ does not depend on the companion: with the parallax confirmed by the secondary, 
 \section{Conclusions}
 \begin{enumerate}
 \item Gaia DR4 parallaxes, orbits and mass ratios make the M-dwarf mass--$\mks$ relation 1.25--1.6 times more precise.
-A degree-7 polynomial constrained to be monotone gives a single formula, recommended for $3.75\le\mks\le10.5$. Leave-one-out cross-validation ranks it first among 11 forms.
+A degree-7 polynomial constrained to be monotone gives a single formula, recommended for $4.0\le\mks\le10.5$. Leave-one-out cross-validation ranks it first among 11 forms.
 \item The relation shifts by up to $+3.7\%$ at $\mks\approx7$ relative to the \citet{Mann2019} data, mostly because of the DR4 parallaxes.
 \item The intrinsic scatter is $3.3\pm0.3\%$ per star, consistent with the original data once it is expressed per star.
 \item The published $\dK$ of \citet{Mann2019} carry a sign error in their color corrections; their relation does not.
 \item Gl~301 is probably a hierarchical triple and should not be used as a calibrator.
 \item We argue the scatter is astrophysical. Users should adopt this per-star scatter, not a 2\% error on the total.
-\item Fitted jointly, radius follows $\mks$ with an intrinsic scatter of $1.4\pm0.3\%$, and the radius relation agrees with
-\citet{Mann2015} to 1.6\% for $4\le\mks\le8.5$.
+\item Fitted jointly, radius follows $\mks$ with an intrinsic scatter of $1.5\pm0.6\%$, and the radius relation agrees with
+\citet{Mann2015} to 1.3\% for $4\le\mks\le8.5$. The quoted temperature errors of \citet{Mann2015} are overstated
+(by a factor $1/0.59$), and interferometric diameters carry an extra 1.6\% error.
 \item The correlation of mass and radius deviations is not yet measurable without eclipsing binaries. Marginalizing over it,
-the mean density of a single M dwarf is known to 5.6--6.7\% for $5\le\mks\le9$, 2--2.8 times worse than chains that assume
+the mean density of a single M dwarf is known to 6.2--7.0\% for $5\le\mks\le9$, 2.3--2.6 times worse than chains that assume
 the correlation is perfect. Resolved spectroscopy of the calibration binaries is the clearest way to measure it.
+\item On held-out stars, our relations predict masses and radii without bias and with calibrated errors. Isochrone fits
+(MIST, Dartmouth) give radii 3--6\% too small and densities up to 40\% too high, impose a 6--10\% per dex metallicity
+dependence of mass that the dynamical masses do not show, and quote errors that are too small.
 \end{enumerate}
 
 \begin{acknowledgments}
@@ -689,7 +748,7 @@ Consortium, and from 2MASS.
 \end{acknowledgments}
 
 \software{NumPyro \citep{Phan2019}, JAX, Octofitter \citep{Thompson2023}, Pigeons \citep{Surjanovic2023},
-orbitize! \citep{Blunt2020}, ArviZ, NumPy, SciPy, pandas, Astropy, Matplotlib, mkmass (this work)}
+orbitize! \citep{Blunt2020}, ArviZ, NumPy, SciPy, pandas, Astropy, Matplotlib, emcee \citep{ForemanMackey2013}, isochrones \citep{Morton2015}, M-pirical (this work)}
 
 \appendix
 \section{Attribution of the shift}\label{app:attr}
@@ -721,6 +780,11 @@ In the last row the scatter is per star. Including Gl~301 at the original parall
 \bibitem[Chen \& Kipping(2017)]{Chen2017} Chen, J., \& Kipping, D.\ 2017, ApJ, 834, 17
 \bibitem[Gaia Collaboration, Kervella et al.(2026)]{GaiaKervella2026} Gaia Collaboration, Kervella, P., et al.\ 2026, arXiv:2612.03619 TODO (journal)
 \bibitem[Gaia Collaboration(2026)]{GaiaDR4} Gaia Collaboration 2026, TODO (DR4 summary paper)
+\bibitem[Chabrier(2003)]{Chabrier2003} Chabrier, G.\ 2003, PASP, 115, 763
+\bibitem[Choi et al.(2016)]{Choi2016} Choi, J., Dotter, A., Conroy, C., et al.\ 2016, ApJ, 823, 102
+\bibitem[Dotter et al.(2008)]{Dotter2008} Dotter, A., Chaboyer, B., Jevremovi\'c, D., et al.\ 2008, ApJS, 178, 89
+\bibitem[Foreman-Mackey et al.(2013)]{ForemanMackey2013} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J.\ 2013, PASP, 125, 306
+\bibitem[Morton(2015)]{Morton2015} Morton, T.~D.\ 2015, isochrones: Stellar model grid package, Astrophysics Source Code Library, ascl:1503.010
 \bibitem[Dieterich et al.(2021)]{Dieterich2021} Dieterich, S.~B., et al.\ 2021, AJ, 161, 172 TODO (check)
 \bibitem[Dupuy \& Liu(2017)]{Dupuy2017} Dupuy, T.~J., \& Liu, M.~C.\ 2017, ApJS, 231, 15
 \bibitem[Hoffman \& Gelman(2014)]{Hoffman2014} Hoffman, M.~D., \& Gelman, A.\ 2014, JMLR, 15, 1593

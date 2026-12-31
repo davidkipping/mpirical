@@ -1,0 +1,1 @@
+rec_teff_free_jitter_production_long done in 22.6 min; sigma_R 0.0146 rho -0.024 +- 0.531 dT 2.1 rhat 1.003 neff 2006 div 0

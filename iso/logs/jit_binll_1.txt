@@ -1,0 +1,1 @@
+part 1: 4000 draws x 70 binaries in 4.3 min; MC se max 0.117, q99 0.039

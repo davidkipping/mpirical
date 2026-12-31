@@ -1,22 +1,197 @@
-# M-dwarf mass, radius and density from M_K (Gaia DR4 recalibration)
+# M-pirical
 
-A joint hierarchical Bayesian recalibration of the Mann et al. (2019) mass–M_K relation
-using Gaia DR4 parallaxes, orbits and mass ratios, extended to radius and mean density.
+**Masses, radii, mean densities and surface gravities of M dwarfs from just a parallax and a Ks magnitude.**
+
+M-pirical gives you the posterior mass, radius, mean density and log g of a single M dwarf from two measurements:
+its parallax (e.g. from Gaia DR4) and its 2MASS Ks magnitude. The relations behind it are empirical. They were
+calibrated in one joint Bayesian fit to:
+
+- dynamical masses of M dwarfs in visual binaries, using Gaia DR4 parallaxes, orbits and mass ratios;
+- interferometric angular diameters;
+- radii from bolometric flux, temperature and parallax.
+
+No stellar evolution models are used. The uncertainties include three things: your measurement errors, the
+uncertainty of the calibrated relations, and the real star-to-star scatter about them.
+
+## Install
+
+You need Python 3.9 or later. The only dependency is numpy.
+
+```bash
+pip install git+https://github.com/davidkipping/M-pirical
+```
+
+Or from a downloaded copy:
+
+```bash
+git clone https://github.com/davidkipping/M-pirical
+cd M-pirical
+pip install .
+```
+
+## Use
+
+### From the command line
+
+Give four numbers: the parallax, its error (both in mas), Ks and its error (both in mag).
+
+```bash
+mpirical 100.0 0.05 6.50 0.02
+```
+
+The command prints the median and the central 68% interval of each quantity, then the mean and standard deviation:
+
+```
+M_K      6.500 +0.020 -0.020 mag     [mean 6.500, std 0.020]
+Mass     0.3759 +0.0130 -0.0126 Msun    [mean 0.3762, std 0.0130]  (3.5%)
+Radius   0.3701 +0.0067 -0.0062 Rsun    [mean 0.3703, std 0.0069]  (1.9%)
+Density  7.418 +0.434 -0.433 rho_sun [mean 7.422, std 0.469]  (6.3%)
+Density  10.457 +0.611 -0.611 g/cm^3  [mean 10.463, std 0.662]  (6.3%)
+log g    4.8764 +0.0194 -0.0200 cgs     [mean 4.8761, std 0.0212]
+correlations: (ln M, ln R) +0.07   (ln M, ln rho) +0.48   (ln R, ln rho) -0.84
+```
+
+A star outside the permitted range is refused, with the reason:
+
+```
+$ mpirical 100.0 0.05 10.90 0.02
+refused: M_K = 10.90 is outside the calibrated range 4.0 <= M_K <= 10.5
+```
+
+For many stars at once, use a CSV file with the columns `parallax, parallax_err, ks, ks_err`. Any other columns,
+such as a name, are copied to the output.
+
+```bash
+mpirical --table my_stars.csv results.csv
+```
+
+Each output row has the median and 68% interval of every quantity, plus a `status` column. The status is `ok`, or
+the reason the star was refused, in which case its results are left blank.
+
+Other options:
+
+- `mpirical --limits` prints the permitted range.
+- `--seed 1` makes the output reproducible.
+- `--save-samples s.csv` writes the Monte Carlo samples for one star.
+
+### From Python
+
+```python
+import mpirical
+
+r = mpirical.estimate(parallax=100.0, parallax_err=0.05, ks=6.50, ks_err=0.02)
+print(r)
+
+r.mass.median, r.mass.lo68, r.mass.hi68      # Msun
+r.radius.mean, r.radius.std                  # Rsun
+r.density_cgs.median                         # g/cm^3 (r.density is in solar units)
+r.logg.median                                # cgs
+r.corr                                       # correlation matrix of (ln M, ln R, ln density)
+r.samples["mass"]                            # the Monte Carlo samples (also radius, density, logg, mk)
+```
+
+Each quantity also carries `lo95`, `hi95`, `frac` (std/mean) and `skew`. The density posterior is noticeably
+skewed for the faintest stars, so quote the median and the interval rather than mean ± std.
+
+The mass and radius samples of a star are correlated. Use the samples, not separate Gaussians, when you combine them,
+for example with a transit or radial-velocity fit.
+
+## Limits: when M-pirical refuses
+
+M-pirical only returns a result inside the range where it was calibrated. Outside that range it raises
+`mpirical.OutOfRangeError`, and no posterior is returned. In table mode the star is marked `refused`.
+
+| Requirement | Limit | Why |
+|---|---|---|
+| Absolute magnitude | **4.0 ≤ M_K ≤ 10.5** | The calibrating masses span M_K 3.8–11.1 and the radii M_K 4.1–9.8 |
+| Edge of the range | at most 2.5% of the star's M_K samples may fall outside 4.0–10.5 | A star whose uncertainty straddles the edge would be partly extrapolated |
+| Parallax precision | parallax / error ≥ 10 | No distance prior is used, which is only valid for precise parallaxes |
+| Ks error | ≤ 0.10 mag; all errors > 0 | Guards against missing or placeholder errors |
+
+Here M_K = Ks + 5 log10(parallax / 100 mas).
+
+M-pirical cannot check the following for you; it is your responsibility:
+
+- **Use single M dwarfs on the main sequence.** The tool does not apply to giants, young pre-main-sequence stars or
+  white dwarfs.
+- **Use the Ks magnitude of the star alone.** An unresolved binary's combined light gives a mass and radius that are
+  both wrong. Check for close companions, for example with the Gaia RUWE statistic or with high-resolution imaging.
+- **Metallicity is not an input.** The calibrating stars span roughly −0.6 < [Fe/H] < +0.5. Within that span, the
+  fitted metallicity dependence is consistent with zero for mass and small for radius.
+- **Faint stars rely more on the fitted shape.** For M_K > 9.8 there are no radius measurements. There the radius
+  comes from the fitted relation, which is required to decrease steadily with M_K. Its uncertainty grows as a
+  result, and the quoted errors include this.
+
+## Precision
+
+Typical results for a star with a 0.1% parallax and a 0.02 mag Ks error. The uncertainties are dominated by the real
+star-to-star scatter about the relations, so a better parallax barely changes them.
+
+| M_K | Mass (Msun) | Radius (Rsun) | Density (solar) | log g (cgs) |
+|---|---|---|---|---|
+| 4.5 | 0.686 ± 3.4% | 0.705 ± 2.0% | 1.95 ± 6.8% | 4.577 ± 0.022 |
+| 5 | 0.610 ± 3.4% | 0.609 ± 1.8% | 2.70 ± 6.3% | 4.654 ± 0.021 |
+| 6 | 0.456 ± 3.4% | 0.442 ± 1.8% | 5.27 ± 6.3% | 4.806 ± 0.021 |
+| 7 | 0.300 ± 3.5% | 0.307 ± 1.9% | 10.4 ± 6.4% | 4.941 ± 0.021 |
+| 8 | 0.182 ± 3.5% | 0.210 ± 1.9% | 19.8 ± 6.5% | 5.056 ± 0.022 |
+| 9 | 0.116 ± 3.5% | 0.149 ± 2.1% | 35.0 ± 7.1% | 5.155 ± 0.023 |
+| 10 | 0.085 ± 3.5% | 0.116 ± 4.3% | 55 ± 14% | 5.244 ± 0.041 |
+| 10.4 | 0.080 ± 3.6% | 0.108 ± 6.3% | 64 ± 21% | 5.275 ± 0.057 |
+
+These error bars were checked on stars left out of the calibration. Held out one at a time, the measured masses
+and radii are scattered about M-pirical's predictions by about as much as its quoted uncertainties say:
+
+| Measured quantity (stars held out) | Inside the 68% interval | Inside the 95% interval |
+|---|---|---|
+| 73 dynamical masses | 70% | 90% |
+| 119 bolometric-flux radii | 68% | 96% |
+| 31 interferometric radii | 48% | 97% |
+
+The same test with fits to the MIST and Dartmouth stellar-model grids gives masses 2% low (MIST), and radii
+3–6% low (both). Their quoted errors are also too small: only 17–47% of the measured values fall inside their 68%
+intervals. The paper gives the details.
+
+## How it works
+
+For each Monte Carlo sample, M-pirical does four things:
+
+1. It draws a parallax and a Ks from their errors, which gives M_K.
+2. It picks one posterior draw of the calibrated relations, log10 M = f(M_K) and log10 R = g(M_K). Both are
+   polynomials in (M_K − 7.5) that decrease steadily with M_K.
+3. It adds the star's own offset from the relations. The offsets in ln M and ln R follow a bivariate normal, with
+   widths σ_M and σ_R and correlation ρ.
+4. It forms the density, M/R³, and log g = 4.438 + log10 M − 2 log10 R.
+
+Present data barely constrain the correlation ρ between a star's mass offset and radius offset. Each sample keeps
+its own posterior draw of ρ, so the density uncertainty includes our ignorance of it.
+
+The posterior draws are in `src/mpirical/data/mpirical_draws.csv`, which is plain text. Each row gives the
+polynomial coefficients `a0…a7` (mass) and `r0…r5` (radius), plus `sigma_M`, `sigma_R` and `rho_MR`.
+
+## Citation
+
+If you use M-pirical, please cite the paper: (reference to be added on submission).
+
+## Reproducing the calibration
+
+The rest of this repository holds the research code behind the calibration. You do not need it to use M-pirical.
 
 | Folder | Contents |
 |---|---|
-| `scripts/` | Numbered data-assembly steps (cross-matches, vetting, ΔK, orbit inputs, radius samples) |
-| `hbm/` | The hierarchical model (NumPyro): mass relation, joint mass–radius model, LOO; see `hbm/README.md` |
-| `iso/` | Comparison against MIST and Dartmouth isochrone fits; see `iso/README.md` |
-| `tools/mkmass/`, `tools/mkstar/` | Stand-alone tools: parallax + Ks → mass (mkmass), or mass, radius, density, log g (mkstar) |
-| `paper/` | Draft paper (`mass_mk_dr4.tex`) and figure scripts |
+| `scripts/` | Numbered data-assembly steps (cross-matches, vetting, K-band contrasts, orbit inputs, radius samples) |
+| `hbm/` | The hierarchical model (NumPyro): mass relation, joint mass–radius model, cross-validation; see `hbm/README.md` |
+| `iso/` | Comparison with MIST and Dartmouth isochrone fits; see `iso/README.md` |
+| `paper/` | The paper draft and the scripts that make its figures |
 | `plans/` | Scope documents and reports for each stage |
 | `data/curated/` | Curated tables built by the scripts |
-| `env/` | Pinned package versions |
+| `env/` | Pinned package versions for the research environments |
 
-Not in the repository (too large, or third-party and re-downloadable): `data/raw/`, the
-isochrone grids in `iso/grids/`, the virtual environments, and the full posterior draw files
-(`*_draws.npz`, per-fit cross-validation and isochrone samples, orbit posteriors). The run
-scripts regenerate them.
+Some files are not in the repository, because they are too large or are third-party data that can be downloaded
+again. They are:
 
-Run model scripts as modules from the repository root, e.g. `python -m hbm.run_radius`.
+- the raw downloads (`data/raw/`);
+- the isochrone grids (`iso/grids/`);
+- the full posterior draw files.
+
+The run scripts regenerate them. Run the model scripts as modules from the repository root, for example
+`python -m hbm.run_radius rec`.

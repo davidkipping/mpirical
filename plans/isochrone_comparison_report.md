@@ -1,5 +1,13 @@
 # How good is `mkstar` compared with isochrone fits? (report)
 
+> **Update 2026-12-31 (later).** `mkstar` is now the `M-pirical` package, and the adopted radius fit frees the Teff-error
+> scale and adds an interferometric jitter (`plans/radius_model_report.md` §11.2). The whole comparison was rerun against
+> that fit; results in `iso/results/metrics_rec_teff_free_jitter/` and `figures_rec_teff_free_jitter/`. Masses are
+> unchanged. Radius truths now carry the fit's error model, which changes the radius coverage and log-score numbers below:
+> M-pirical interferometric radii bias 0.0%, 48% / 97% inside 68% / 95%; Δlog-score MIST −54 ± 14, Dartmouth −29 ± 14;
+> flux radii 68% / 96%. The paper subsection (`paper/mass_mk_dr4.tex`, sec:iso) uses the new numbers. Sections below are
+> the first analysis, against `rec_production`.
+
 Date: 2026-12-31. Design: plans/isochrone_comparison_scope.md (user decisions in §8: the `isochrones` package with the
 MIST and Dartmouth grids; two tiers, iso-MK and iso-full; no log g; no third method).
 Code and how to rerun: iso/README.md. Numbers: iso/results/metrics/ (summary.md has every row). Figures:

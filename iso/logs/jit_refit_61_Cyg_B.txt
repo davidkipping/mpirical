@@ -1,0 +1,1 @@
+rec_teff_free_jitter_loo_61_Cyg_B done in 10.7 min; sigma_R 0.0143 rho -0.039 +- 0.532 dT 2.1 rhat 1.008 neff 437 div 0

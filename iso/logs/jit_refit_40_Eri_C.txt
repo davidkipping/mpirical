@@ -1,0 +1,1 @@
+rec_teff_free_jitter_loo_40_Eri_C done in 10.8 min; sigma_R 0.0148 rho 0.078 +- 0.552 dT 1.2 rhat 1.018 neff 316 div 0

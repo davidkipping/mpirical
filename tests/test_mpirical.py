@@ -1,0 +1,62 @@
+import numpy as np
+import pytest
+
+import mpirical
+from mpirical import OutOfRangeError
+
+
+def test_typical_star():
+    r = mpirical.estimate(100.0, 0.05, 6.50, 0.02, seed=1)      # M_K = 6.5
+    assert 0.34 < r.mass.median < 0.42
+    assert 0.34 < r.radius.median < 0.40
+    assert 0.02 < r.mass.frac < 0.06
+    assert r.samples["mass"].size == 100_000
+    assert np.isclose(r.density_cgs.median, 1.4097 * r.density.median, rtol=1e-3)
+
+
+def test_reproducible():
+    a = mpirical.estimate(50.0, 0.05, 8.5, 0.02, seed=3)
+    b = mpirical.estimate(50.0, 0.05, 8.5, 0.02, seed=3)
+    assert a.mass.mean == b.mass.mean
+
+
+@pytest.mark.parametrize("args", [
+    (100.0, 0.05, 3.5, 0.02),     # M_K 3.5: too bright
+    (100.0, 0.05, 10.8, 0.02),    # M_K 10.8: too faint
+    (10.0, 2.0, 8.0, 0.02),       # parallax S/N 5
+    (100.0, 0.05, 6.5, 0.2),      # Ks error too large
+    (-5.0, 0.05, 6.5, 0.02),      # negative parallax
+    (100.0, 0.0, 6.5, 0.02),      # zero error
+    (100.0, float("nan"), 6.5, 0.02),
+])
+def test_refused(args):
+    with pytest.raises(OutOfRangeError):
+        mpirical.estimate(*args)
+
+
+def test_refused_near_edge():
+    # median M_K 10.49 is inside, but with a 0.08 mag error about 45% of the samples fall beyond 10.5
+    with pytest.raises(OutOfRangeError):
+        mpirical.estimate(100.0, 0.05, 10.49, 0.08)
+
+
+def test_edges_accepted():
+    mpirical.estimate(100.0, 0.01, 4.06, 0.02, seed=0)
+    mpirical.estimate(100.0, 0.01, 10.44, 0.02, seed=0)
+
+
+def test_table(tmp_path):
+    f = tmp_path / "in.csv"
+    f.write_text("name,parallax,parallax_err,ks,ks_err\nA,100,0.05,6.5,0.02\nB,100,0.05,11.0,0.02\n")
+    o = tmp_path / "out.csv"
+    assert mpirical.estimate_table(f, o, n_samples=20_000) == 1
+    txt = o.read_text().splitlines()
+    assert txt[1].startswith("A,") and ",ok," in txt[1]
+    assert "refused" in txt[2]
+
+
+def test_relation():
+    r = mpirical.relation([5.0, 7.0, 9.0])
+    assert np.all(np.diff(r["mass"]) < 0) and np.all(np.diff(r["radius"]) < 0)
+    with pytest.raises(OutOfRangeError):
+        mpirical.relation([11.0])

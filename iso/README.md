@@ -42,6 +42,12 @@ Design: plans/isochrone_comparison_scope.md (user decisions in its §8). Report:
 Order: `build_test_table` → `build_extra_stars` → `grids` → `mkstar_loo binll` (4 parts) → `mkstar_loo psis` →
 exact refits (`mkstar_loo refits` prints the commands) → `mkstar_loo predict` → `fit_iso run` → `metrics`.
 
+`mkstar` here is the method now packaged as M-pirical (`src/mpirical`). By default the scripts score the first fit
+(`rec_production`). To score the adopted fit, set two environment variables for `mkstar_loo` and `metrics`:
+`MPIR_RUN=rec_teff_free_jitter_production_long MPIR_RUN_CFG=rec_teff_free_jitter`. Outputs then go to
+`iso/results/{mkstar_loo,refits,metrics,figures}_rec_teff_free_jitter/`, and the measured radius errors get the fit's
+error model (σ_C added to diameters, Teff part of flux radii scaled by s_Terr).
+
 ## The isochrone fit (fit_iso.py)
 - Parameters: mass-axis index ("eep"), log10 age, initial [Fe/H], distance. A_V = 0.
 - Likelihood: Ks; parallax; spectroscopic [Fe/H] (compared with the model's surface value) if measured; in

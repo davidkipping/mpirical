@@ -29,12 +29,21 @@ from scipy.stats import norm, spearmanr
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "iso" / "results"
-MET = RES / "metrics"
-FIG = RES / "figures"
+# Which mkstar fit to score (see iso/mkstar_loo.py). For a fit with an interferometric jitter sigma_C and/or a
+# Teff-error scale s_Terr, the measured radii are given the same error model the fit found: sigma_C is added in
+# quadrature to every interferometric radius error and the Teff part of every flux-radius error is scaled by s_Terr
+# (posterior means). Defaults reproduce the first analysis (rec_production, quoted errors).
+import os
+RUN = os.environ.get("MPIR_RUN", "rec_production")
+RUN_CFG = os.environ.get("MPIR_RUN_CFG", "rec")
+_SUF = "" if RUN == "rec_production" else f"_{RUN_CFG}"
+MET = RES / f"metrics{_SUF}"
+FIG = RES / f"figures{_SUF}"
+MKSTAR_DIR = RES / f"mkstar_loo{_SUF}"
 TABLE = ROOT / "data" / "curated" / "isochrone_test_table.csv"
 MK_MAX = 10.5                                   # mkstar's recommended range (user decision)
 METHODS = ["mkstar", "mist_MK", "dsep_MK", "mist_full", "dsep_full"]
-LABEL = {"mkstar": "mkstar (held out)", "mist_MK": "MIST iso-MK", "dsep_MK": "DSEP iso-MK",
+LABEL = {"mkstar": "M-pirical (held out)", "mist_MK": "MIST iso-MK", "dsep_MK": "DSEP iso-MK",
          "mist_full": "MIST iso-full", "dsep_full": "DSEP iso-full", "mist_MK_flat": "MIST iso-MK, flat mass prior",
          "dsep_MK_flat": "DSEP iso-MK, flat mass prior"}
 COL = {"mkstar": "#222222", "mist_MK": "#1f77b4", "dsep_MK": "#d62728", "mist_full": "#6baed6", "dsep_full": "#fc9272",
@@ -52,7 +61,7 @@ _MK = {}
 
 def mk_samples(kind="loo"):
     if kind not in _MK:
-        z = np.load(RES / "mkstar_loo" / f"mkstar_{kind}_samples.npz")
+        z = np.load(MKSTAR_DIR / f"mkstar_{kind}_samples.npz")
         d = {}
         for k in z.files:
             sid, q = k.rsplit("|", 1)
@@ -399,10 +408,25 @@ def fmt_table(summ):
     return "\n".join(lines)
 
 
+def apply_error_model(T):
+    """Inflate (sigma_C) or rescale (s_Terr) the measured radius errors as found by the fit being scored."""
+    o = json.load(open(ROOT / "hbm" / "results" / "radius" / f"{RUN}.json"))
+    sC = o["sigma_C"]["mean"] if "sigma_C" in o else 0.0
+    sT = o["s_Terr"]["mean"] if "s_Terr" in o else 1.0
+    T = T.copy()
+    T["e_lnR_C_true"] = np.hypot(T.e_lnR_C_true, sC)
+    eT = np.where(np.isfinite(T.e_Teff), 2 * T.e_Teff / T.Teff, 0.0)
+    T["e_lnR_B_true"] = np.sqrt(np.maximum(T.e_lnR_B_true ** 2 - eT ** 2 * (1 - sT ** 2), 0.0))
+    eR = np.where(T.rho_R_kind == "C", T.e_lnR_C_true, T.e_lnR_B_true)
+    T["e_lnrho_true"] = np.where(np.isfinite(T.e_lnrho_true), np.hypot(T.e_lnM_true, 3 * eR), np.nan)
+    print(f"truth error model of {RUN}: sigma_C = {sC:.4f}, s_Terr = {sT:.3f}")
+    return T
+
+
 def main():
     MET.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
-    T = pd.read_csv(TABLE, comment="#")
+    T = apply_error_model(pd.read_csv(TABLE, comment="#"))
     summ, per_MK, per_full = {}, {}, {}
     base = ["mkstar", "mist_MK", "dsep_MK"]
     allm = base + ["mist_full", "dsep_full"]
@@ -466,8 +490,9 @@ if __name__ == "__main__":
 
 def floor_test(floors=(0.0, 0.02, 0.03, 0.04)):
     """Sensitivity: add a fractional systematic-error floor (Gaussian in ln) to the isochrone predictions, on the
-    iso-MK common star sets, and recompute calibration and log score. Not part of any user decision; a diagnostic."""
-    T = pd.read_csv(TABLE, comment="#")
+    iso-MK common star sets, and recompute calibration and log score. Not part of any user decision; a diagnostic.
+    Usage: PYTHONPATH=. .venv-hbm/bin/python -c "import iso.metrics as m; m.floor_test()" (same MPIR_* variables)."""
+    T = apply_error_model(pd.read_csv(TABLE, comment="#"))
     rows = []
     rng = np.random.default_rng(3)
     global iso_samples

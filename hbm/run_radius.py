@@ -50,6 +50,10 @@ RUNS = {
     "rec_model_radii": replace(BASE, F_exclude=("EQ Peg A", "EQ Peg B"), F_mass_alt=("40 Eri C",), attach_model=True),
     "rec_no725Btheta": replace(BASE, F_exclude=("EQ Peg A", "EQ Peg B"), F_mass_alt=("40 Eri C",),
                                singles_csv="hbm/data/radius_singles_no725Btheta.csv"),
+    # both error-inflation terms free (user, 2026-12-31): Teff-error scale and interferometric jitter sigma_C
+    "rec_jitter": replace(BASE, F_exclude=("EQ Peg A", "EQ Peg B"), F_mass_alt=("40 Eri C",), theta_jitter=True),
+    "rec_teff_free_jitter": replace(BASE, F_exclude=("EQ Peg A", "EQ Peg B"), F_mass_alt=("40 Eri C",),
+                                    teff_err_scale=True, theta_jitter=True),
     "rec_C_clean": replace(BASE, F_exclude=("EQ Peg A", "EQ Peg B"), F_mass_alt=("40 Eri C",), C_clean_only=True),           # the mass model through this code path (same settings)
 }
 for n in (3, 4, 6, 7):

@@ -1,0 +1,1 @@
+rec_teff_free_jitter_loo_Gl_340_AB done in 10.8 min; sigma_R 0.0146 rho -0.006 +- 0.528 dT 1.9 rhat 1.017 neff 315 div 0
