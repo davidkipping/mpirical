@@ -606,7 +606,7 @@ The skewness is at most 0.24 for $\mks\le9$, but reaches 0.7 for the density at 
 
 The program refuses, and returns nothing, outside the range where it is calibrated:
 \begin{itemize}
-\item if $\mks<4.0$ or $\mks>10.5$, or if more than 2.5\% of the star's $\mks$ samples fall outside that range;
+\item if $\mks<4.0$ or $\mks>10.5$, or if, given its errors, the probability that its $\mks$ lies outside that range exceeds 2.5\% (computed exactly, so the decision does not depend on the Monte Carlo draws);
 \item if the parallax signal-to-noise is below 10, since it applies no distance prior;
 \item if an error is missing, non-positive or, for $K_S$, larger than 0.1~mag.
 \end{itemize}

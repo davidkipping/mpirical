@@ -106,7 +106,7 @@ mpirical only returns a result inside the range where it was calibrated. Outside
 | Requirement | Limit | Why |
 |---|---|---|
 | Absolute magnitude | **4.0 ≤ M_K ≤ 10.5** | The calibrating masses span M_K 3.8–11.1 and the radii M_K 4.1–9.8 |
-| Edge of the range | at most 2.5% of the star's M_K samples may fall outside 4.0–10.5 | A star whose uncertainty straddles the edge would be partly extrapolated |
+| Edge of the range | at most a 2.5% chance, given the errors, that the star's M_K lies outside 4.0–10.5 (computed exactly, so the decision does not depend on the random seed) | A star whose uncertainty straddles the edge would be partly extrapolated |
 | Parallax precision | parallax / error ≥ 10 | No distance prior is used, which is only valid for precise parallaxes |
 | Ks error | ≤ 0.10 mag; all errors > 0 | Guards against missing or placeholder errors |
 

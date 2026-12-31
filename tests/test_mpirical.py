@@ -137,3 +137,39 @@ def test_table_duplicate_header(tmp_path):
     f.write_text("name,name,parallax,parallax_err,ks,ks_err\na,x,100,0.05,6.5,0.02\n")
     with pytest.raises(ValueError, match="repeats"):
         mpirical.estimate_table(f, tmp_path / "o.csv", n_samples=1000)
+
+
+def test_edge_decision_is_deterministic():
+    # plx 100 +- 0.01 mas, Ks error 0.02: M_K 10.46 has P(outside) = 2.3% (accepted), 10.462 has 2.9% (refused)
+    for seed in range(5):
+        for n in (100, 1000, 100_000):
+            mpirical.estimate(100.0, 0.01, 10.46, 0.02, seed=seed, n_samples=n)
+            with pytest.raises(OutOfRangeError):
+                mpirical.estimate(100.0, 0.01, 10.462, 0.02, seed=seed, n_samples=n)
+    from mpirical.core import fraction_outside
+    assert abs(fraction_outside(100.0, 0.01, 10.46, 0.02) - 0.02275) < 2e-4
+
+
+def test_seed_types():
+    mpirical.estimate(100.0, 0.05, 6.5, 0.02, seed=np.int64(3), n_samples=1000)
+    with pytest.raises(ValueError):
+        mpirical.estimate(100.0, 0.05, 6.5, 0.02, seed=1.0)
+
+
+def test_draws_file_checks(tmp_path):
+    from mpirical.core import _load_draws
+    import importlib.resources as res
+    txt = res.files("mpirical").joinpath("data/mpirical_draws.csv").read_text().splitlines()
+    body = [ln for ln in txt if not ln.startswith("#")]
+    spaced = tmp_path / "spaced.csv"
+    spaced.write_text("\n".join([body[0].replace(",", ", ")] + body[1:50]))
+    D = _load_draws(str(spaced))
+    assert D["a"].shape[1] == 8 and D["r"].shape[1] == 6
+    r1 = mpirical.estimate(100.0, 0.05, 6.5, 0.02, seed=1, draws_file=str(spaced))
+    assert 0.34 < r1.mass.median < 0.42
+    cols = body[0].split(",")
+    bad = tmp_path / "gap.csv"
+    keep = [i for i, c in enumerate(cols) if c != "a3"]
+    bad.write_text("\n".join(",".join(row.split(",")[i] for i in keep) for row in body[:50]))
+    with pytest.raises(ValueError, match="no gaps"):
+        _load_draws(str(bad))

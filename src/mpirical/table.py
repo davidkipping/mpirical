@@ -21,7 +21,7 @@ def estimate_table(infile, outfile, n_samples=100_000, seed=0):
     'input_<name>'. A row with a missing or non-numeric input value is refused, not fatal."""
     if isinstance(n_samples, bool) or int(n_samples) != n_samples or n_samples < 100:
         raise ValueError(f"n_samples must be a whole number of at least 100 (got {n_samples!r})")
-    check_seed(seed)
+    seed = check_seed(seed)
     # utf-8-sig: accepts files saved by Excel as "CSV UTF-8" (byte-order mark); skipinitialspace: "a, b, c" headers
     with open(infile, newline="", encoding="utf-8-sig") as fh:
         reader = csv.DictReader(fh, skipinitialspace=True)

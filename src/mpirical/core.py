@@ -13,13 +13,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from importlib import resources
+import math
+import operator
 
 import numpy as np
 
 # ------------------------------------------------------------------------------------------- permitted range
 MK_MIN = 4.0           # brightest absolute Ks magnitude accepted
 MK_MAX = 10.5          # faintest absolute Ks magnitude accepted
-MAX_OUTSIDE = 0.025    # largest fraction of the star's M_K samples allowed outside [MK_MIN, MK_MAX]
+MAX_OUTSIDE = 0.025    # largest probability (computed exactly) that the star's M_K lies outside [MK_MIN, MK_MAX]
 MIN_PLX_SNR = 10.0     # smallest parallax / error accepted (no distance prior is used)
 MAX_KS_ERR = 0.10      # largest Ks error accepted (mag)
 
@@ -46,12 +48,27 @@ def _load_draws(path=None):
     else:
         fh = open(path)
     with fh:
-        lines = [ln for ln in fh if not ln.startswith("#")]
-    cols = lines[0].strip().split(",")
-    x = np.loadtxt(lines[1:], delimiter=",")
-    D = dict(a=x[:, [i for i, c in enumerate(cols) if c[0] == "a" and c[1:].isdigit()]],
-             r=x[:, [i for i, c in enumerate(cols) if c[0] == "r" and c[1:].isdigit()]],
-             sM=x[:, cols.index("sigma_M")], sR=x[:, cols.index("sigma_R")], rho=x[:, cols.index("rho_MR")])
+        lines = [ln for ln in fh if ln.strip() and not ln.startswith("#")]
+    src = path or "the packaged draws"
+    cols = [c.strip() for c in lines[0].split(",")]
+    x = np.atleast_2d(np.loadtxt(lines[1:], delimiter=","))
+    if x.shape[1] != len(cols):
+        raise ValueError(f"{src}: {len(cols)} column names but {x.shape[1]} values per row")
+
+    def coeffs(letter):
+        idx = {int(c[1:]): i for i, c in enumerate(cols) if len(c) > 1 and c[0] == letter and c[1:].isdigit()}
+        if not idx or sorted(idx) != list(range(len(idx))):
+            raise ValueError(f"{src}: need coefficient columns {letter}0, {letter}1, ... with no gaps "
+                             f"(found {sorted(idx)})")
+        return x[:, [idx[k] for k in range(len(idx))]]
+
+    need = [c for c in ("sigma_M", "sigma_R", "rho_MR") if c not in cols]
+    if need:
+        raise ValueError(f"{src}: missing column(s) {need}")
+    D = dict(a=coeffs("a"), r=coeffs("r"), sM=x[:, cols.index("sigma_M")], sR=x[:, cols.index("sigma_R")],
+             rho=x[:, cols.index("rho_MR")])
+    if not np.all(np.isfinite(x)) or np.any(D["sM"] < 0) or np.any(D["sR"] < 0) or np.any(np.abs(D["rho"]) > 1):
+        raise ValueError(f"{src}: non-finite values, negative scatter or |rho_MR| > 1")
     if path is None:
         _DRAWS = D
     return D
@@ -122,9 +139,34 @@ class Result:
 
 # ------------------------------------------------------------------------------------------------- checks
 def check_seed(seed):
-    """A seed must be None or a whole number >= 0 (numpy's requirement)."""
-    if seed is not None and (isinstance(seed, bool) or not float(seed).is_integer() or seed < 0):
-        raise ValueError(f"seed must be None or a whole number >= 0 (got {seed!r})")
+    """A seed must be None or an integer >= 0 (what numpy accepts). Returns it as a Python int (or None)."""
+    if seed is None:
+        return None
+    try:
+        if isinstance(seed, bool):
+            raise TypeError
+        s = operator.index(seed)                 # int or numpy integer; rejects floats such as 1.0
+    except TypeError:
+        raise ValueError(f"seed must be None or an integer >= 0 (got {seed!r})") from None
+    if s < 0:
+        raise ValueError(f"seed must be None or an integer >= 0 (got {seed!r})")
+    return s
+
+
+_GH_X, _GH_W = np.polynomial.hermite_e.hermegauss(80)
+_GH_W = _GH_W / _GH_W.sum()
+
+
+def fraction_outside(parallax, parallax_err, ks, ks_err):
+    """Exact probability that the star's M_K lies outside [MK_MIN, MK_MAX], given Gaussian parallax and Ks errors
+    (Gauss-Hermite quadrature over the parallax, closed form over Ks). Deterministic: it does not depend on the
+    random seed or the number of samples, so the accept/refuse decision is reproducible."""
+    p = parallax + parallax_err * _GH_X
+    pos = p > 0
+    m = ks + 5.0 * np.log10(np.where(pos, p, 1.0) / 100.0)
+    Phi = lambda z: 0.5 * (1.0 + np.vectorize(math.erf)(z / math.sqrt(2.0)))
+    inside = Phi((MK_MAX - m) / ks_err) - Phi((MK_MIN - m) / ks_err)
+    return float(np.sum(_GH_W * np.where(pos, 1.0 - inside, 1.0)))
 
 
 def check_inputs(parallax, parallax_err, ks, ks_err):
@@ -173,22 +215,22 @@ def estimate(parallax, parallax_err, ks, ks_err, n_samples=100_000, seed=None, s
     """
     if isinstance(n_samples, bool) or int(n_samples) != n_samples or n_samples < 100:
         raise ValueError(f"n_samples must be a whole number of at least 100 (got {n_samples!r})")
-    check_seed(seed)
+    seed = check_seed(seed)
     check_inputs(parallax, parallax_err, ks, ks_err)
     parallax, parallax_err, ks, ks_err = (float(v) for v in (parallax, parallax_err, ks, ks_err))
     if rho is not None and not -1.0 <= rho <= 1.0:
         raise ValueError("rho must lie in [-1, 1]")
     D = _load_draws(draws_file)
+    outside = fraction_outside(parallax, parallax_err, ks, ks_err)
+    if outside > MAX_OUTSIDE:
+        raise OutOfRangeError(f"{100 * outside:.1f}% of this star's M_K distribution falls outside {MK_MIN}-{MK_MAX} "
+                              f"(at most {100 * MAX_OUTSIDE:g}% allowed): the star is too close to the edge of the "
+                              "calibrated range for its uncertainty")
     rng = np.random.default_rng(seed)
     n = int(n_samples)
     p = parallax + parallax_err * rng.standard_normal(n)
     p = np.where(p > 0, p, np.nan)
     mk = ks + ks_err * rng.standard_normal(n) + 5.0 * np.log10(p / 100.0)
-    outside = np.mean(~((mk >= MK_MIN) & (mk <= MK_MAX)))
-    if outside > MAX_OUTSIDE:
-        raise OutOfRangeError(f"{100 * outside:.1f}% of this star's M_K samples fall outside {MK_MIN}-{MK_MAX} "
-                              f"(at most {100 * MAX_OUTSIDE:g}% allowed): the star is too close to the edge of the "
-                              "calibrated range for its uncertainty")
     keep = np.isfinite(mk)
     mk = mk[keep]
     n = mk.size
@@ -224,7 +266,7 @@ def relation(mk):
 
 
 LIMITS = f"""mpirical permitted range (a star outside it is refused: OutOfRangeError, no result):
-  {MK_MIN} <= M_K <= {MK_MAX}, with at most {100 * MAX_OUTSIDE:g}% of the star's M_K samples outside
+  {MK_MIN} <= M_K <= {MK_MAX}, and at most a {100 * MAX_OUTSIDE:g}% chance, given the errors, that the M_K lies outside
   parallax / error >= {MIN_PLX_SNR:g}
   Ks error <= {MAX_KS_ERR:g} mag; all errors positive
 Valid only for single (or fully resolved) main-sequence M dwarfs with the Ks magnitude of the star alone."""
