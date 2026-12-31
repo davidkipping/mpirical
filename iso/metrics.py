@@ -43,7 +43,7 @@ MKSTAR_DIR = RES / f"mkstar_loo{_SUF}"
 TABLE = ROOT / "data" / "curated" / "isochrone_test_table.csv"
 MK_MAX = 10.5                                   # mkstar's recommended range (user decision)
 METHODS = ["mkstar", "mist_MK", "dsep_MK", "mist_full", "dsep_full"]
-LABEL = {"mkstar": "M-pirical (held out)", "mist_MK": "MIST iso-MK", "dsep_MK": "DSEP iso-MK",
+LABEL = {"mkstar": "mpirical (held out)", "mist_MK": "MIST iso-MK", "dsep_MK": "DSEP iso-MK",
          "mist_full": "MIST iso-full", "dsep_full": "DSEP iso-full", "mist_MK_flat": "MIST iso-MK, flat mass prior",
          "dsep_MK_flat": "DSEP iso-MK, flat mass prior"}
 COL = {"mkstar": "#222222", "mist_MK": "#1f77b4", "dsep_MK": "#d62728", "mist_full": "#6baed6", "dsep_full": "#fc9272",

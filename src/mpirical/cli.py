@@ -24,7 +24,7 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=None, help="random seed")
     ap.add_argument("--save-samples", metavar="FILE", help="write the samples of one star to a CSV file")
     ap.add_argument("--limits", action="store_true", help="print the permitted range and exit")
-    ap.add_argument("--version", action="version", version=f"M-pirical {__version__}")
+    ap.add_argument("--version", action="version", version=f"mpirical {__version__}")
     a = ap.parse_args(argv)
     if a.limits:
         print(LIMITS)

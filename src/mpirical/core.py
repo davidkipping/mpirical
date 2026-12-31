@@ -1,4 +1,4 @@
-"""Core of M-pirical: mass, radius, mean density and surface gravity of an M dwarf from parallax and Ks.
+"""Core of mpirical: mass, radius, mean density and surface gravity of an M dwarf from parallax and Ks.
 
 Method (paper/mass_mk_dr4.tex). For each Monte Carlo sample:
   1. draw a parallax and a Ks magnitude from their Gaussian errors, giving the absolute magnitude
@@ -30,7 +30,7 @@ LN10 = np.log(10.0)
 
 
 class OutOfRangeError(ValueError):
-    """Raised when a star lies outside the range where M-pirical is calibrated. No result is returned."""
+    """Raised when a star lies outside the range where mpirical is calibrated. No result is returned."""
 
 
 # ------------------------------------------------------------------------------------------------- the draws
@@ -122,7 +122,7 @@ class Result:
 
 # ------------------------------------------------------------------------------------------------- checks
 def check_inputs(parallax, parallax_err, ks, ks_err):
-    """Raise OutOfRangeError if the inputs are outside what M-pirical accepts (before any sampling)."""
+    """Raise OutOfRangeError if the inputs are outside what mpirical accepts (before any sampling)."""
     vals = dict(parallax=parallax, parallax_err=parallax_err, ks=ks, ks_err=ks_err)
     for k, v in vals.items():
         if v is None or not np.isfinite(v):
@@ -133,7 +133,7 @@ def check_inputs(parallax, parallax_err, ks, ks_err):
         raise OutOfRangeError("errors must be positive: give the measured parallax and Ks errors")
     if parallax / parallax_err < MIN_PLX_SNR:
         raise OutOfRangeError(f"parallax / error = {parallax / parallax_err:.1f} is below {MIN_PLX_SNR:g}; "
-                              "M-pirical uses no distance prior and is not valid for such parallaxes")
+                              "mpirical uses no distance prior and is not valid for such parallaxes")
     if ks_err > MAX_KS_ERR:
         raise OutOfRangeError(f"Ks error {ks_err:g} mag exceeds {MAX_KS_ERR:g} mag")
     mk = ks + 5.0 * np.log10(parallax / 100.0)
@@ -207,7 +207,7 @@ def relation(mk):
     return dict(mk=mk, mass=m50, mass_lo68=m16, mass_hi68=m84, radius=r50, radius_lo68=r16, radius_hi68=r84)
 
 
-LIMITS = f"""M-pirical permitted range (a star outside it is refused: OutOfRangeError, no result):
+LIMITS = f"""mpirical permitted range (a star outside it is refused: OutOfRangeError, no result):
   {MK_MIN} <= M_K <= {MK_MAX}, with at most {100 * MAX_OUTSIDE:g}% of the star's M_K samples outside
   parallax / error >= {MIN_PLX_SNR:g}
   Ks error <= {MAX_KS_ERR:g} mag; all errors positive

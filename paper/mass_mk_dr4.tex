@@ -45,7 +45,7 @@ radius deviations is unconstrained by present data, and marginalizing over it gi
 On stars held out of the calibration, our relations predict dynamical masses and interferometric radii without bias and with
 calibrated errors, whereas fits to the MIST and Dartmouth isochrones give radii 3--6\% too small, impose a spurious
 metallicity dependence and quote errors that are too small.
-We release \texttt{M-pirical}, which returns mass, radius, density and surface gravity from a parallax and $K_S$, and refuses
+We release \texttt{mpirical}, which returns mass, radius, density and surface gravity from a parallax and $K_S$, and refuses
 stars outside the calibrated range.
 \end{abstract}
 
@@ -406,7 +406,7 @@ zero. This supports the error model of \S\ref{sec:newpairs}.
 Because the scatter acts on $\ln M$, the mass posterior of a single star is close to log-normal, not Gaussian. For a star at
 $\mks=6.5$ the fractional error is 3.5\% (skewness 0.10) with a 0.1\% parallax and 4.0\% (skewness 0.11) with a 2\% parallax;
 the intrinsic scatter dominates. In this regime the mean and standard deviation are a fair summary. With a 5\% or 10\% parallax
-the skewness rises to 0.19 and 0.37, and the percentiles should be used instead. The program \texttt{M-pirical}
+the skewness rises to 0.19 and 0.37, and the percentiles should be used instead. The program \texttt{mpirical}
 (\S\ref{sec:mpirical}) returns these posteriors, together with radius and density.
 
 
@@ -583,8 +583,8 @@ resolved HST spectra \citep{Dieterich2021} gives $\rho_{MR}=+0.53\,[+0.13,+0.83]
 positive correlation, but it rests on atmosphere models, so we report it only as a sensitivity test.
 \end{itemize}
 
-\subsection{The \texttt{M-pirical} program}\label{sec:mpirical}
-\texttt{M-pirical} is a Python package (dependency: NumPy) that returns joint posterior samples of $M$, $R$, $\rho_\star$ and
+\subsection{The \texttt{mpirical} program}\label{sec:mpirical}
+\texttt{mpirical} is a Python package (dependency: NumPy) that returns joint posterior samples of $M$, $R$, $\rho_\star$ and
 $\log g$ for a single M dwarf from its parallax and $K_S$, each with its error. For each of $10^5$ Monte Carlo samples it
 combines:
 \begin{enumerate}
@@ -612,32 +612,32 @@ The program refuses, and returns nothing, outside the range where it is calibrat
 \end{itemize}
 The $K_S$ must be that of a single star: the combined light of an unresolved binary gives a mass and radius that are both
 too large.
-%% TODO: repository URL / Zenodo DOI for M-pirical and its draws.
+%% TODO: repository URL / Zenodo DOI for mpirical and its draws.
 
 \subsection{Comparison with isochrone fits}\label{sec:iso}
-We tested \texttt{M-pirical} against fits of stellar-model grids, on stars with measured masses and radii. Each test star
+We tested \texttt{mpirical} against fits of stellar-model grids, on stars with measured masses and radii. Each test star
 (or binary system) was held out of our calibration. We used Pareto-smoothed importance sampling, and refitted exactly where
 the Pareto $\hat k>0.7$ (two cases) and for the stars whose radius data are attached to a mass measurement (four systems).
 The model fits used the \texttt{isochrones} package \citep{Morton2015} with the MIST \citep{Choi2016} and Dartmouth
 \citep{Dotter2008} grids, sampled with \texttt{emcee} \citep{ForemanMackey2013}. The priors were a \citet{Chabrier2003} mass function,
 ages flat in 1--13\,Gyr, and no extinction. The current \texttt{isochrones} release no longer includes the Dartmouth grid,
 so we rebuilt it from the 2012 release, and resampled both grids on a uniform mass axis. The fits were conditioned either
-on parallax, $K_S$ and [Fe/H] only, like-for-like with \texttt{M-pirical}, or also on the spectroscopic $T_{\rm eff}$ of
+on parallax, $K_S$ and [Fe/H] only, like-for-like with \texttt{mpirical}, or also on the spectroscopic $T_{\rm eff}$ of
 \citet{Mann2015}. Both grids stop near $0.1\,\msun$, so the comparison covers $4\lesssim\mks\lesssim9.3$.
 
 Each measured value is compared with each method's prediction. The truth's own error, with the error model of the fit
 (\S\ref{sec:radmodel}), is included in the comparison. The results, for the fits on parallax, $K_S$ and [Fe/H]:
 \begin{itemize}
-\item \textbf{Dynamical masses (73 stars).} \texttt{M-pirical} has a bias of $-0.8\%$ and a robust scatter of 3.8\%, and
+\item \textbf{Dynamical masses (73 stars).} \texttt{mpirical} has a bias of $-0.8\%$ and a robust scatter of 3.8\%, and
 70\% (90\%) of the truths fall within its 68\% (95\%) intervals. The Dartmouth masses are as accurate ($0.0\%$, 3.5\%), but
 their quoted 1.7\% errors cover only 47\% (74\%) of the truths. The MIST masses are $2.3\%$ low, with a 5.1\% scatter. The
-summed log predictive density of the truths favours \texttt{M-pirical} by $67\pm23$ over MIST and $236\pm118$ over Dartmouth.
-With a 3\% error floor added to the Dartmouth masses, they score the same as \texttt{M-pirical} ($+5\pm4$).
-\item \textbf{Interferometric radii (31 stars).} \texttt{M-pirical} has a bias of $0.0\%$ and its standardized residuals have
+summed log predictive density of the truths favours \texttt{mpirical} by $67\pm23$ over MIST and $236\pm118$ over Dartmouth.
+With a 3\% error floor added to the Dartmouth masses, they score the same as \texttt{mpirical} ($+5\pm4$).
+\item \textbf{Interferometric radii (31 stars).} \texttt{mpirical} has a bias of $0.0\%$ and its standardized residuals have
 an rms of 1.05. 97\% of the truths fall within its 95\% intervals, but only 48\% within its 68\% intervals, because the
 residuals are flatter than Gaussian. The models are biased low by 5.6\% (MIST) and 3.2\% (Dartmouth). The log score favours
-\texttt{M-pirical} by $54\pm14$ and $29\pm14$.
-\item \textbf{Bolometric-flux radii (119 stars).} \texttt{M-pirical} covers 68\% (96\%) of the truths; MIST and Dartmouth
+\texttt{mpirical} by $54\pm14$ and $29\pm14$.
+\item \textbf{Bolometric-flux radii (119 stars).} \texttt{mpirical} covers 68\% (96\%) of the truths; MIST and Dartmouth
 are biased by $-5.5\%$ and $-2.2\%$, and cover 17\% and 45\%.
 \end{itemize}
 Adding $T_{\rm eff}$ to the model fits reduces the radius offsets only to 4.1\% (MIST) and 2.5\% (Dartmouth), because
@@ -652,7 +652,7 @@ $\mks$:
 \end{itemize}
 Both grids also impose a dependence of mass on [Fe/H] at fixed $\mks$: $+10.3\%$ per dex (MIST) and $+5.7\%$ per dex
 (Dartmouth). The dynamical masses do not show it: the residuals against them rise by $+1.2\pm1.9\%$ per dex for
-\texttt{M-pirical}, against $+5.4\pm1.8\%$ for Dartmouth and $+11.0\pm1.9\%$ for MIST. Only six stars have both a dynamical
+\texttt{mpirical}, against $+5.4\pm1.8\%$ for Dartmouth and $+11.0\pm1.9\%$ for MIST. Only six stars have both a dynamical
 mass and an interferometric radius, too few to test the densities directly.
 
 
@@ -748,7 +748,7 @@ Consortium, and from 2MASS.
 \end{acknowledgments}
 
 \software{NumPyro \citep{Phan2019}, JAX, Octofitter \citep{Thompson2023}, Pigeons \citep{Surjanovic2023},
-orbitize! \citep{Blunt2020}, ArviZ, NumPy, SciPy, pandas, Astropy, Matplotlib, emcee \citep{ForemanMackey2013}, isochrones \citep{Morton2015}, M-pirical (this work)}
+orbitize! \citep{Blunt2020}, ArviZ, NumPy, SciPy, pandas, Astropy, Matplotlib, emcee \citep{ForemanMackey2013}, isochrones \citep{Morton2015}, mpirical (this work)}
 
 \appendix
 \section{Attribution of the shift}\label{app:attr}

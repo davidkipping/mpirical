@@ -25,7 +25,7 @@ Run everything from the project root with `PYTHONPATH=.`.
 | `monotone/` | prototypes and tests behind the choice of the monotone relation (`plans/monotone_relation_scope.md`) |
 | `radius.py` | joint mass–radius–density model: g(M_K), bivariate (eps_M, eps_R) scatter with rho_MR, type B/C/F radius data, Teff zero-point; `RadiusConfig(enabled=False)` gives exactly the mass-only log density (plans/radius_model_report.md) |
 | `build_radius_input.py` | writes `data/radius_singles.csv` and `data/radius_binary_attach.csv` from `data/curated/` |
-| `export_mpirical_draws.py` | converts a radius run's draws (default: the adopted `rec_teff_free_jitter_production_long`) to `src/mpirical/data/mpirical_draws.csv` for the M-pirical package (power-series coefficients, checked to 1e-9 dex) |
+| `export_mpirical_draws.py` | converts a radius run's draws (default: the adopted `rec_teff_free_jitter_production_long`) to `src/mpirical/data/mpirical_draws.csv` for the mpirical package (power-series coefficients, checked to 1e-9 dex) |
 | `run_radius.py`, `run_radius_sims.py`, `radius_regression.py`, `radius_loo.py`, `analyze_radius.py` | real fits, simulations, regression check, PSIS-LOO and tables/figures for the radius model; outputs in `results/radius/` |
 | `loo/` | leave-one-out / 10-fold model comparison of the relation's form (`plans/loo_report.md`): integrated per-binary orbit likelihood, job runner, analysis; outputs in `results/loo/` |
 
@@ -148,5 +148,5 @@ Built by `scripts/23_hbm_input_final.py`:
 (about 23 min). Same composition as `rec`, plus two free error terms: `s_Terr` (scale on the quoted Mann+15 Teff errors) and
 `sigma_C` (extra fractional error on every interferometric diameter, `RadiusConfig.theta_jitter`). Held-out checks
 (`iso/`, run with `MPIR_RUN=rec_teff_free_jitter_production_long MPIR_RUN_CFG=rec_teff_free_jitter`) show calibrated
-errors for both kinds of radius. Export to the M-pirical package with `python -m hbm.export_mpirical_draws`.
+errors for both kinds of radius. Export to the mpirical package with `python -m hbm.export_mpirical_draws`.
 Results: `plans/radius_model_report.md` §11.2.

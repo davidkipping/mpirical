@@ -1,8 +1,8 @@
-# M-pirical
+# mpirical
 
 **Masses, radii, mean densities and surface gravities of M dwarfs from just a parallax and a Ks magnitude.**
 
-M-pirical gives you the posterior mass, radius, mean density and log g of a single M dwarf from two measurements:
+mpirical gives you the posterior mass, radius, mean density and log g of a single M dwarf from two measurements:
 its parallax (e.g. from Gaia DR4) and its 2MASS Ks magnitude. The relations behind it are empirical. They were
 calibrated in one joint Bayesian fit to:
 
@@ -18,15 +18,13 @@ uncertainty of the calibrated relations, and the real star-to-star scatter about
 You need Python 3.9 or later. The only dependency is numpy.
 
 ```bash
-pip install git+https://github.com/davidkipping/M-pirical
+pip install mpirical
 ```
 
-Or from a downloaded copy:
+To install the latest version from GitHub instead:
 
 ```bash
-git clone https://github.com/davidkipping/M-pirical
-cd M-pirical
-pip install .
+pip install git+https://github.com/davidkipping/mpirical
 ```
 
 ## Use
@@ -96,9 +94,9 @@ skewed for the faintest stars, so quote the median and the interval rather than 
 The mass and radius samples of a star are correlated. Use the samples, not separate Gaussians, when you combine them,
 for example with a transit or radial-velocity fit.
 
-## Limits: when M-pirical refuses
+## Limits: when mpirical refuses
 
-M-pirical only returns a result inside the range where it was calibrated. Outside that range it raises
+mpirical only returns a result inside the range where it was calibrated. Outside that range it raises
 `mpirical.OutOfRangeError`, and no posterior is returned. In table mode the star is marked `refused`.
 
 | Requirement | Limit | Why |
@@ -110,7 +108,7 @@ M-pirical only returns a result inside the range where it was calibrated. Outsid
 
 Here M_K = Ks + 5 log10(parallax / 100 mas).
 
-M-pirical cannot check the following for you; it is your responsibility:
+mpirical cannot check the following for you; it is your responsibility:
 
 - **Use single M dwarfs on the main sequence.** The tool does not apply to giants, young pre-main-sequence stars or
   white dwarfs.
@@ -139,7 +137,7 @@ star-to-star scatter about the relations, so a better parallax barely changes th
 | 10.4 | 0.080 ± 3.6% | 0.108 ± 6.3% | 64 ± 21% | 5.275 ± 0.057 |
 
 These error bars were checked on stars left out of the calibration. Held out one at a time, the measured masses
-and radii are scattered about M-pirical's predictions by about as much as its quoted uncertainties say:
+and radii are scattered about mpirical's predictions by about as much as its quoted uncertainties say:
 
 | Measured quantity (stars held out) | Inside the 68% interval | Inside the 95% interval |
 |---|---|---|
@@ -153,7 +151,7 @@ intervals. The paper gives the details.
 
 ## How it works
 
-For each Monte Carlo sample, M-pirical does four things:
+For each Monte Carlo sample, mpirical does four things:
 
 1. It draws a parallax and a Ks from their errors, which gives M_K.
 2. It picks one posterior draw of the calibrated relations, log10 M = f(M_K) and log10 R = g(M_K). Both are
@@ -170,11 +168,11 @@ polynomial coefficients `a0…a7` (mass) and `r0…r5` (radius), plus `sigma_M`,
 
 ## Citation
 
-If you use M-pirical, please cite the paper: (reference to be added on submission).
+If you use mpirical, please cite the paper: (reference to be added on submission).
 
 ## Reproducing the calibration
 
-The rest of this repository holds the research code behind the calibration. You do not need it to use M-pirical.
+The rest of this repository holds the research code behind the calibration. You do not need it to use mpirical.
 
 | Folder | Contents |
 |---|---|

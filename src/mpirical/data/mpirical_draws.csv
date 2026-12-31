@@ -1,7 +1,7 @@
 # Posterior draws of the joint mass-radius-M_K relations (run rec_teff_free_jitter_production_long; 32000 draws; R-hat max 1.003, divergences 0).
 # log10(M/Msun) = sum a_i (M_K - 7.5)^i ; log10(R/Rsun) = sum r_i (M_K - 7.5)^i.
 # sigma_M, sigma_R: per-star intrinsic scatter in ln M and ln R at fixed M_K; rho_MR their correlation.
-# M-pirical accepts only 4.0 <= M_K <= 10.5 (src/mpirical/core.py). Built by hbm/export_mpirical_draws.py.
+# mpirical accepts only 4.0 <= M_K <= 10.5 (src/mpirical/core.py). Built by hbm/export_mpirical_draws.py.
 a0,a1,a2,a3,a4,a5,a6,a7,r0,r1,r2,r3,r4,r5,sigma_M,sigma_R,rho_MR
 -0.628421247,-0.2121339858,-0.005147486245,0.007382013084,0.0006512024885,-0.0001299289273,-1.61076215e-05,-3.887115088e-07,-0.5952212811,-0.1661771122,0.001514115686,0.004723063553,0.0003460502534,-0.0001362470382,0.03572707623,0.02047248371,-0.5819857121
 -0.626339972,-0.2155399596,-0.006343696892,0.008621328885,0.0008058285592,-0.0002087144826,-1.770044067e-05,-1.687357916e-07,-0.6006727815,-0.1707121088,0.003857335518,0.005953110492,0.0002219910634,-0.0001630639005,0.03335952014,0.01390598528,-0.5545002818

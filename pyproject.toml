@@ -1,16 +1,27 @@
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "M-pirical"
+name = "mpirical"
 version = "1.0.0"
 description = "Empirical mass, radius, mean density and log g of M dwarfs from parallax and Ks (Gaia DR4 calibration)"
 readme = "README.md"
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.20"]
-license = { text = "MIT" }
+license = { file = "LICENSE" }
 authors = [{ name = "David Kipping" }]
+keywords = ["astronomy", "M dwarfs", "stellar mass", "stellar radius", "stellar density", "Gaia"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Astronomy",
+]
+
+[project.urls]
+Homepage = "https://github.com/davidkipping/mpirical"
 
 [project.optional-dependencies]
 test = ["pytest"]

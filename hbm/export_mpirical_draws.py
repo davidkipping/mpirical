@@ -1,4 +1,4 @@
-"""Export the posterior draws of a joint mass-radius fit (hbm/run_radius.py) for the M-pirical package.
+"""Export the posterior draws of a joint mass-radius fit (hbm/run_radius.py) for the mpirical package.
 
 Usage: .venv-hbm/bin/python -m hbm.export_mpirical_draws [run]   (default: the adopted run, ADOPTED below)
 Writes src/mpirical/data/mpirical_draws.csv: one row per posterior draw with
@@ -45,7 +45,7 @@ def main(run=ADOPTED):
                  f" R-hat max {o['rhat_max']:.3f}, divergences {o['divergences']}).\n"
                  "# log10(M/Msun) = sum a_i (M_K - 7.5)^i ; log10(R/Rsun) = sum r_i (M_K - 7.5)^i.\n"
                  "# sigma_M, sigma_R: per-star intrinsic scatter in ln M and ln R at fixed M_K; rho_MR their correlation.\n"
-                 "# M-pirical accepts only 4.0 <= M_K <= 10.5 (src/mpirical/core.py). Built by hbm/export_mpirical_draws.py.\n")
+                 "# mpirical accepts only 4.0 <= M_K <= 10.5 (src/mpirical/core.py). Built by hbm/export_mpirical_draws.py.\n")
         fh.write(",".join(cols) + "\n")
         np.savetxt(fh, X, delimiter=",", fmt="%.10g")
     print(out, X.shape, "max conversion error (dex):", errf, errg, errs)

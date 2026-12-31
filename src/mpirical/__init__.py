@@ -1,4 +1,4 @@
-"""M-pirical: empirical mass, radius, mean density and surface gravity of M dwarfs from parallax and Ks.
+"""mpirical: empirical mass, radius, mean density and surface gravity of M dwarfs from parallax and Ks.
 
     import mpirical
     r = mpirical.estimate(parallax=100.0, parallax_err=0.05, ks=6.50, ks_err=0.02)
