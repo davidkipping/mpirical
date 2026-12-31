@@ -121,6 +121,12 @@ class Result:
 
 
 # ------------------------------------------------------------------------------------------------- checks
+def check_seed(seed):
+    """A seed must be None or a whole number >= 0 (numpy's requirement)."""
+    if seed is not None and (isinstance(seed, bool) or not float(seed).is_integer() or seed < 0):
+        raise ValueError(f"seed must be None or a whole number >= 0 (got {seed!r})")
+
+
 def check_inputs(parallax, parallax_err, ks, ks_err):
     """Raise OutOfRangeError if the inputs are outside what mpirical accepts (before any sampling)."""
     vals = dict(parallax=parallax, parallax_err=parallax_err, ks=ks, ks_err=ks_err)
@@ -167,6 +173,7 @@ def estimate(parallax, parallax_err, ks, ks_err, n_samples=100_000, seed=None, s
     """
     if isinstance(n_samples, bool) or int(n_samples) != n_samples or n_samples < 100:
         raise ValueError(f"n_samples must be a whole number of at least 100 (got {n_samples!r})")
+    check_seed(seed)
     check_inputs(parallax, parallax_err, ks, ks_err)
     parallax, parallax_err, ks, ks_err = (float(v) for v in (parallax, parallax_err, ks, ks_err))
     if rho is not None and not -1.0 <= rho <= 1.0:

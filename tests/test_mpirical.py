@@ -117,3 +117,23 @@ def test_cli_errors(tmp_path, capsys):
     assert main(["--table", str(tmp_path / "nope.csv"), str(tmp_path / "o.csv")]) == 1
     with pytest.raises(SystemExit):
         main(["-n", "0", "100", "0.05", "6.5", "0.02"])
+
+
+def test_bad_seed(tmp_path):
+    for s in (-1, 2.5, True):
+        with pytest.raises(ValueError):
+            mpirical.estimate(100.0, 0.05, 6.5, 0.02, seed=s)
+    f = tmp_path / "in.csv"
+    f.write_text("parallax,parallax_err,ks,ks_err\n100,0.05,6.5,0.02\n")
+    with pytest.raises(ValueError):
+        mpirical.estimate_table(f, tmp_path / "o.csv", n_samples=1000, seed=-1)
+    from mpirical.cli import main
+    with pytest.raises(SystemExit):
+        main(["100", "0.05", "6.5", "0.02", "--seed", "-1"])
+
+
+def test_table_duplicate_header(tmp_path):
+    f = tmp_path / "in.csv"
+    f.write_text("name,name,parallax,parallax_err,ks,ks_err\na,x,100,0.05,6.5,0.02\n")
+    with pytest.raises(ValueError, match="repeats"):
+        mpirical.estimate_table(f, tmp_path / "o.csv", n_samples=1000)

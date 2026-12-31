@@ -21,6 +21,16 @@ def _n_samples(x):
     return n
 
 
+def _seed(x):
+    try:
+        n = int(x)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a whole number: {x!r}") from None
+    if n < 0:
+        raise argparse.ArgumentTypeError(f"must be 0 or more (got {n})")
+    return n
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(
         prog="mpirical",
@@ -31,7 +41,7 @@ def main(argv=None):
     ap.add_argument("--table", nargs=2, metavar=("IN.csv", "OUT.csv"),
                     help="many stars: columns parallax, parallax_err, ks, ks_err")
     ap.add_argument("-n", "--samples", type=_n_samples, default=100_000, help="Monte Carlo samples (default 100000)")
-    ap.add_argument("--seed", type=int, default=None, help="random seed")
+    ap.add_argument("--seed", type=_seed, default=None, help="random seed")
     ap.add_argument("--save-samples", metavar="FILE", help="write the samples of one star to a CSV file")
     ap.add_argument("--limits", action="store_true", help="print the permitted range and exit")
     ap.add_argument("--version", action="version", version=f"mpirical {__version__}")
