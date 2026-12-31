@@ -19,9 +19,13 @@ def estimate_table(infile, outfile, n_samples=100_000, seed=0):
     refused, in which case its results are left empty. Returns the number of stars that were refused.
     An input column whose name clashes with an output column (e.g. a literature 'mass') is kept, renamed
     'input_<name>'. A row with a missing or non-numeric input value is refused, not fatal."""
-    with open(infile, newline="") as fh:
-        reader = csv.DictReader(fh)
-        fields = list(reader.fieldnames or [])
+    if isinstance(n_samples, bool) or int(n_samples) != n_samples or n_samples < 100:
+        raise ValueError(f"n_samples must be a whole number of at least 100 (got {n_samples!r})")
+    # utf-8-sig: accepts files saved by Excel as "CSV UTF-8" (byte-order mark); skipinitialspace: "a, b, c" headers
+    with open(infile, newline="", encoding="utf-8-sig") as fh:
+        reader = csv.DictReader(fh, skipinitialspace=True)
+        reader.fieldnames = [f.strip() for f in (reader.fieldnames or [])]
+        fields = list(reader.fieldnames)
         rows = list(reader)
     if not rows:
         raise ValueError(f"{infile} has no rows")
@@ -36,7 +40,7 @@ def estimate_table(infile, outfile, n_samples=100_000, seed=0):
             raise ValueError(f"cannot copy input column {c!r}: its name clashes with another column")
     out_cols = [rename[c] for c in extra] + list(INPUT_COLUMNS) + OUTPUT_COLUMNS
     n_bad = 0
-    with open(outfile, "w", newline="") as fh:
+    with open(outfile, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=out_cols)
         w.writeheader()
         for i, row in enumerate(rows):

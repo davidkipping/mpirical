@@ -56,7 +56,7 @@ $ mpirical 100.0 0.05 10.90 0.02
 refused: M_K = 10.90 is outside the calibrated range 4.0 <= M_K <= 10.5
 ```
 
-For many stars at once, use a CSV file with the columns `parallax, parallax_err, ks, ks_err`. Any other columns,
+For many stars at once, use a CSV file with the columns `parallax,parallax_err,ks,ks_err`. Any other columns,
 such as a name, are copied to the output.
 
 ```bash

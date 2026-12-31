@@ -11,6 +11,16 @@ from .core import LIMITS, OutOfRangeError, estimate
 from .table import estimate_table
 
 
+def _n_samples(x):
+    try:
+        n = int(x)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a whole number: {x!r}") from None
+    if n < 100:
+        raise argparse.ArgumentTypeError(f"must be at least 100 (got {n})")
+    return n
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(
         prog="mpirical",
@@ -20,7 +30,7 @@ def main(argv=None):
                     help="PARALLAX PARALLAX_ERR (mas) KS KS_ERR (mag)")
     ap.add_argument("--table", nargs=2, metavar=("IN.csv", "OUT.csv"),
                     help="many stars: columns parallax, parallax_err, ks, ks_err")
-    ap.add_argument("-n", "--samples", type=int, default=100_000, help="Monte Carlo samples (default 100000)")
+    ap.add_argument("-n", "--samples", type=_n_samples, default=100_000, help="Monte Carlo samples (default 100000)")
     ap.add_argument("--seed", type=int, default=None, help="random seed")
     ap.add_argument("--save-samples", metavar="FILE", help="write the samples of one star to a CSV file")
     ap.add_argument("--limits", action="store_true", help="print the permitted range and exit")
@@ -30,7 +40,11 @@ def main(argv=None):
         print(LIMITS)
         return 0
     if a.table:
-        n_bad = estimate_table(*a.table, n_samples=a.samples, seed=0 if a.seed is None else a.seed)
+        try:
+            n_bad = estimate_table(*a.table, n_samples=a.samples, seed=0 if a.seed is None else a.seed)
+        except (OSError, ValueError) as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
         print(f"wrote {a.table[1]}; {n_bad} star(s) refused (see the 'status' column)")
         return 0
     if len(a.values) != 4:
@@ -43,8 +57,12 @@ def main(argv=None):
     print(r)
     if a.save_samples:
         S = r.samples
-        np.savetxt(a.save_samples, np.column_stack([S[k] for k in ("mk", "mass", "radius", "density", "logg")]),
-                   delimiter=",", header="M_K,mass_Msun,radius_Rsun,density_solar,logg_cgs", comments="")
+        try:
+            np.savetxt(a.save_samples, np.column_stack([S[k] for k in ("mk", "mass", "radius", "density", "logg")]),
+                       delimiter=",", header="M_K,mass_Msun,radius_Rsun,density_solar,logg_cgs", comments="")
+        except OSError as e:
+            print(f"error: could not write samples: {e}", file=sys.stderr)
+            return 1
     return 0
 
 

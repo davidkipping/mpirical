@@ -83,3 +83,34 @@ def test_table_clashing_column_kept(tmp_path):
     assert hdr.count("mass") == 1 and "input_mass" in hdr
     row = next(csv.DictReader(open(o)))
     assert row["input_mass"] == "0.31" and row["mass"] != "0.31"
+
+
+@pytest.mark.parametrize("n", [0, -1, 50, 2.5, True])
+def test_bad_sample_count(n):
+    with pytest.raises(ValueError):
+        mpirical.estimate(100.0, 0.05, 6.5, 0.02, n_samples=n)
+
+
+def test_non_numeric_input_is_out_of_range():
+    with pytest.raises(OutOfRangeError):
+        mpirical.estimate("abc", 0.05, 6.5, 0.02)
+    with pytest.raises(OutOfRangeError):
+        mpirical.estimate(None, 0.05, 6.5, 0.02)
+    r = mpirical.estimate("100", "0.05", "6.5", "0.02", seed=1)    # numeric strings are accepted
+    assert 0.34 < r.mass.median < 0.42
+
+
+def test_table_spaced_header_and_bom(tmp_path):
+    for name, text in (("spaced.csv", "name, parallax, parallax_err, ks, ks_err\nA, 100, 0.05, 6.5, 0.02\n"),
+                       ("bom.csv", "\ufeffparallax,parallax_err,ks,ks_err\n100,0.05,6.5,0.02\n")):
+        f = tmp_path / name
+        f.write_text(text, encoding="utf-8")
+        o = tmp_path / ("out_" + name)
+        assert mpirical.estimate_table(f, o, n_samples=20_000) == 0
+
+
+def test_cli_errors(tmp_path, capsys):
+    from mpirical.cli import main
+    assert main(["--table", str(tmp_path / "nope.csv"), str(tmp_path / "o.csv")]) == 1
+    with pytest.raises(SystemExit):
+        main(["-n", "0", "100", "0.05", "6.5", "0.02"])

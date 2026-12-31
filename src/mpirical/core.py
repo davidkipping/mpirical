@@ -125,8 +125,14 @@ def check_inputs(parallax, parallax_err, ks, ks_err):
     """Raise OutOfRangeError if the inputs are outside what mpirical accepts (before any sampling)."""
     vals = dict(parallax=parallax, parallax_err=parallax_err, ks=ks, ks_err=ks_err)
     for k, v in vals.items():
-        if v is None or not np.isfinite(v):
+        try:
+            x = float(v)
+        except (TypeError, ValueError):
+            raise OutOfRangeError(f"{k} must be a number (got {v!r})") from None
+        if not np.isfinite(x):
             raise OutOfRangeError(f"{k} must be a finite number (got {v!r})")
+        vals[k] = x
+    parallax, parallax_err, ks, ks_err = vals.values()
     if parallax <= 0:
         raise OutOfRangeError("parallax must be positive (mas)")
     if parallax_err <= 0 or ks_err <= 0:
@@ -159,7 +165,10 @@ def estimate(parallax, parallax_err, ks, ks_err, n_samples=100_000, seed=None, s
     Raises OutOfRangeError, and returns nothing, if the star is outside the calibrated range: see
     mpirical.LIMITS.
     """
+    if isinstance(n_samples, bool) or int(n_samples) != n_samples or n_samples < 100:
+        raise ValueError(f"n_samples must be a whole number of at least 100 (got {n_samples!r})")
     check_inputs(parallax, parallax_err, ks, ks_err)
+    parallax, parallax_err, ks, ks_err = (float(v) for v in (parallax, parallax_err, ks, ks_err))
     if rho is not None and not -1.0 <= rho <= 1.0:
         raise ValueError("rho must lie in [-1, 1]")
     D = _load_draws(draws_file)
