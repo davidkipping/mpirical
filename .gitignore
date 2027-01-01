@@ -33,3 +33,7 @@ build/
 dist/
 src/*.egg-info/
 .pytest_cache/
+
+# Private correspondence and the pre-publication backup (never tracked)
+plans/*email*.txt
+.prepublic_backup/
