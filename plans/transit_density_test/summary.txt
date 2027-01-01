@@ -1,0 +1,18 @@
+tidally circularised planets with a transit density: 196 (189 stars)
+  after Gaia DR4 parallax: 188 planets, 181 stars
+  after RUWE < 1.4: 171 planets, 164 stars
+  after 2MASS Ks quality A, no contamination flag: 162 planets, 155 stars
+  after no Gaia source within 5" and < 3 mag fainter: 153 planets, 146 stars
+  accepted by mpirical: 150 planets, 143 stars (3 stars refused: 1 outside M_K 4.0-10.5, 2 too near the edge, 0 imprecise parallax)
+
+one planet per star (the most precise transit density); x = log10(rho / kg m^-3)
+  all: 143 stars | offset transit - mpirical -0.161 +- 0.052 dex (-31.0%), extra scatter 0.472 +- 0.037 dex | z: mean -0.48, sd 1.36, |z|<1: 76%, |z|<2: 89%, KS p vs N(0,1) 0.00
+  transit sd < 0.2 dex: 23 stars | offset transit - mpirical -0.259 +- 0.149 dex (-44.9%), extra scatter 0.705 +- 0.108 dex | z: mean -0.80, sd 2.47, |z|<1: 52%, |z|<2: 61%, KS p vs N(0,1) 0.07
+  transit sd < 0.1 dex: 12 stars | offset transit - mpirical -0.072 +- 0.064 dex (-15.3%), extra scatter 0.210 +- 0.049 dex | z: mean -0.30, sd 1.96, |z|<1: 50%, |z|<2: 67%, KS p vs N(0,1) 0.38
+  transit sd < 0.2 dex, single-planet systems: 22 stars | offset transit - mpirical -0.268 +- 0.156 dex (-46.0%), extra scatter 0.720 +- 0.112 dex | z: mean -0.80, sd 2.53, |z|<1: 50%, |z|<2: 59%, KS p vs N(0,1) 0.08
+
+in bins of M_K (one planet per star, transit sd < 0.2 dex):
+  M_K 4.0-5.5:  12 stars, offset -0.180 +- 0.138 dex, extra scatter 0.466, mean z -0.37
+  M_K 5.5-7.0:   7 stars, offset -0.404 +- 0.295 dex, extra scatter 0.774, mean z -1.43
+  M_K 7.0-8.5:   4 stars, offset -0.234 +- 0.529 dex, extra scatter 1.046, mean z -1.01
+  M_K 8.5-10.5: 0 stars
