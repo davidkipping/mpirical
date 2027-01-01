@@ -1,15 +1,12 @@
-"""Delta Ks for the Mann+19 systems, corrected following A. Mann's reply (email, 30 Dec 2026):
-  * the sign flip affects ALL filter corrections, not only NIRC2 Kcont;
-  * the appendix figures are correct (his re-derivation gives a Kcont slope nearer 0.036 than 0.031);
-  * Mann's M-L fit used the correct magnitudes: only Table 1 is wrong;
-  * some systems were entered by hand and are correct as published: GJ 570B (our "Gl 570" BC), GJ 22A ("Gl 22" AC),
-    Gl 831, GJ 3412 (not in the final 62) and the 7 Dupuy & Liu systems (no Table 2 contrasts here).
+"""Delta Ks for the Mann+19 systems, with the sign of the filter corrections in Table 1 corrected
+(A. Mann, private communication). Left as published: GJ 570B (our "Gl 570" BC), GJ 22A ("Gl 22" AC), Gl 831,
+GJ 3412 (not in the final 62) and the 7 Dupuy & Liu systems (no Table 2 contrasts here).
 
-Corrections (Delta Ks - Delta X as a function of Delta X, read off his appendix figures):
+Corrections (Delta Ks - Delta X as a function of Delta X, read off the Mann+19 appendix figures):
   NIRC2 Kcont +0.005 + 0.031x ; KIR K' -0.021x ; NaCo Ks -0.011x ; none for other filters.
 Table 1 = inverse-variance mean with each correction SUBTRACTED; the corrected value adds it. So
   dK_corrected = published + 2 * sum(w * c(x)) / sum(w)   over the corrected filters.
-Error: published error (+) the slope uncertainty Andrew mentions (0.005 per mag of contrast, on the Kcont share).
+Error: published error (+) a slope uncertainty (private communication; 0.005 per mag of contrast, on the Kcont share).
 Outputs data/curated/mann19_dK_corrected_v2.csv (columns kept compatible with v1: dK_kcont_fixed = corrected value).
 """
 import numpy as np, pandas as pd
