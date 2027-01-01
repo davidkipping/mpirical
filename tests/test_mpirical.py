@@ -198,3 +198,65 @@ def test_table_internal_error_is_not_a_refusal(tmp_path, monkeypatch):
     monkeypatch.setattr(t, "estimate", boom)
     with pytest.raises(ValueError, match="broken installation"):
         t.estimate_table(inp, tmp_path / "out.csv")
+
+
+# ------------------------------------------------------------------------------------ skew-normal (--rhodist)
+def test_log_ndtr():
+    import math
+    from mpirical.skewnorm import log_ndtr
+    x = np.linspace(-6, 6, 241)
+    ref = np.log([0.5 * math.erfc(-v / math.sqrt(2)) for v in x])
+    assert np.max(np.abs(log_ndtr(x) - ref)) < 1e-6
+    # far tail: log Phi(x) ~ -x^2/2 - log(-x) - log sqrt(2 pi) - 1/x^2
+    x = -30.0
+    assert abs(float(log_ndtr(x)) - (-x * x / 2 - math.log(-x) - 0.5 * math.log(2 * math.pi) - 1 / x ** 2)) < 1e-4
+
+
+@pytest.mark.parametrize("shape", [0.0, 2.0, -4.0])
+def test_skewnormal_fit_recovers_parameters(shape):
+    from mpirical.skewnorm import SkewNormal, fit
+    true = SkewNormal(4.0, 0.08, shape)
+    f = fit(true.sample(200_000, rng=3))
+    if shape != 0.0:   # near shape 0, loc and shape are poorly identified on their own (the distribution is not)
+        assert abs(f.loc - true.loc) < 0.005 and abs(f.scale / true.scale - 1) < 0.03
+    assert abs(f.mean - true.mean) < 1e-3 and abs(f.std / true.std - 1) < 0.01 and abs(f.skew - true.skew) < 0.03
+    assert f.fit_error < 0.002
+
+
+def test_skewnormal_matches_scipy():
+    stats = pytest.importorskip("scipy.stats")
+    from mpirical.skewnorm import SkewNormal, fit
+    x = np.linspace(3.5, 4.5, 101)
+    sn = SkewNormal(4.0, 0.07, 3.0)
+    assert np.max(np.abs(sn.logpdf(x) - stats.skewnorm(3.0, 4.0, 0.07).logpdf(x))) < 1e-6
+    y = stats.skewnorm(-2.0, 4.0, 0.05).rvs(50_000, random_state=2)
+    a, loc, scale = stats.skewnorm.fit(y)
+    f = fit(y)
+    assert abs(f.shape - a) < 0.02 and abs(f.loc - loc) < 1e-4 and abs(f.scale - scale) < 1e-4
+
+
+def test_rhodist_in_estimate():
+    r0 = mpirical.estimate(100.0, 0.1, 6.5, 0.02, seed=4)
+    assert r0.rhodist is None
+    r = mpirical.estimate(100.0, 0.1, 6.5, 0.02, seed=4, rhodist=True)
+    x = r.samples["log10_density_si"]
+    assert np.allclose(x, np.log10(r.samples["density_cgs"] * 1000.0))
+    sn = r.rhodist
+    assert sn.fit_error < 0.01
+    assert abs(sn.mean - x.mean()) < 0.002 and abs(sn.std / x.std() - 1) < 0.02
+    assert "Skew-normal prior" in str(r)
+
+
+def test_rhodist_cli_and_table(tmp_path, capsys):
+    from mpirical.cli import main
+    assert main(["100", "0.1", "6.5", "0.02", "--seed", "1", "--rhodist"]) == 0
+    assert "log10(density / kg m^-3)" in capsys.readouterr().out
+    inp = tmp_path / "in.csv"
+    inp.write_text("name,parallax,parallax_err,ks,ks_err\nA,100,0.1,6.5,0.02\nB,100,0.1,20,0.02\n")
+    import csv
+    main(["--table", str(inp), str(tmp_path / "plain.csv")])
+    assert "log10rho_si_loc" not in open(tmp_path / "plain.csv").readline()
+    main(["--table", str(inp), str(tmp_path / "out.csv"), "--rhodist", "-n", "20000"])
+    rows = list(csv.DictReader(open(tmp_path / "out.csv")))
+    assert 3.9 < float(rows[0]["log10rho_si_loc"]) < 4.2 and float(rows[0]["log10rho_si_scale"]) > 0
+    assert rows[1]["status"].startswith("refused") and rows[1]["log10rho_si_loc"] == ""

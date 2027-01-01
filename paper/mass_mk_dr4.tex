@@ -594,7 +594,17 @@ own uncertainty and the correlations between their coefficients;
 \item the star's own $(\epsilon_M,\epsilon_R)$, drawn from that draw's bivariate normal (Equation~\ref{eq:joint}).
 \end{enumerate}
 The uncertainty in $\rho_{MR}$ is thereby propagated; an option fixes it for sensitivity tests, and another omits the
-intrinsic scatter to give the uncertainty of the mean relation. For a star with $\varpi=100\pm0.1$~mas and
+intrinsic scatter to give the uncertainty of the mean relation. For use as a prior in transit fits, an option also returns the maximum-likelihood
+skew-normal fit to $x=\log_{10}(\rho_\star/{\rm kg\,m^{-3}})$, $p(x)=(2/\omega)\,\phi(z)\,\Phi(\alpha z)$ with
+$z=(x-\xi)/\omega$. The density posterior is close to lognormal, but it is not exactly lognormal. Three effects depart
+from it:
+\begin{itemize}
+\item the scatter in the density is a mixture of normals, because $\sigma_R$ and $\rho_{MR}$ are uncertain;
+\item a normal parallax makes $\mks$ slightly skewed;
+\item beyond the last radius calibrator the radius relation is extrapolated, and its posterior is skewed there.
+\end{itemize}
+Across the permitted range the skew-normal reproduces the 2.5--97.5\% points of the samples to within 0.003~dex. It does
+not capture the heavier tails beyond about $3\sigma$, which come from the same mixture. For a star with $\varpi=100\pm0.1$~mas and
 $K_S=7.00\pm0.02$ ($\mks=7.0$) it gives:
 \begin{itemize}
 \item $M=0.300\,\msun$ (3.5\%);

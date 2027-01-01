@@ -74,7 +74,39 @@ Other options:
 
 - `mpirical --limits` prints the permitted range.
 - `--seed 1` makes the output reproducible.
-- `--save-samples s.csv` writes the Monte Carlo samples for one star.
+- `--save-samples s.csv` writes the Monte Carlo samples for one star (M_K, mass, radius, density in solar units,
+  log g, and log10 of the density in kg/m³).
+- `--rhodist` also gives a **density prior**: the three parameters of a skew-normal fitted to
+  x = log10(ρ / kg m⁻³). With `--table` they are added as the columns `log10rho_si_loc`, `log10rho_si_scale`,
+  `log10rho_si_shape` and `log10rho_si_fit_error`.
+
+### A density prior: `--rhodist`
+
+```
+$ mpirical 100 0.1 6.5 0.02 --rhodist
+...
+Skew-normal prior for x = log10(density / kg m^-3):
+  loc 4.03611   scale 0.03264   shape -0.8804
+  p(x) = (2/scale) phi(z) Phi(shape z), z = (x - loc)/scale   [= scipy.stats.skewnorm(a=shape, loc=loc, scale=scale)]
+  largest difference from the samples at the 2.5/16/50/84/97.5% points: 0.0021 dex (0.48% in density)
+```
+
+The prior density for x = log10(ρ / kg m⁻³) is
+
+  p(x) = (2 / scale) · φ(z) · Φ(shape · z),  z = (x − loc) / scale,
+
+where φ and Φ are the standard normal density and distribution function. Shape 0 is a normal distribution; a
+negative shape means a tail towards low density. In Python this is `scipy.stats.skewnorm(a=shape, loc=loc,
+scale=scale)`.
+
+- **How it's fitted.** The three parameters are a maximum-likelihood fit to the density samples of that star.
+- **Why a skew-normal.** The density posterior is not exactly lognormal. It is slightly skewed, and for the faintest
+  stars more so. Among the standard forms tested, a skew-normal in log density was the closest.
+- **How good the fit is.** Across the permitted range it matches the samples to within 0.003 dex (0.6% in density)
+  at the 2.5, 16, 50, 84 and 97.5% points. mpirical reports this difference for every star, and adds a note if it
+  exceeds 0.01 dex.
+- **The far tails.** The posterior has heavier far tails (beyond about 3σ) than any skew-normal. These come from
+  the uncertain mass–radius scatter correlation. If those tails matter to you, use the samples.
 
 ### From Python
 
@@ -89,7 +121,13 @@ r.radius.mean, r.radius.std                  # Rsun
 r.density_cgs.median                         # g/cm^3 (r.density is in solar units)
 r.logg.median                                # cgs
 r.corr                                       # correlation matrix of (ln M, ln R, ln density)
-r.samples["mass"]                            # the Monte Carlo samples (also radius, density, logg, mk)
+r.samples["mass"]                            # the Monte Carlo samples (also radius, density, density_cgs,
+                                             #   log10_density_si, logg, mk)
+
+r = mpirical.estimate(100.0, 0.1, 6.5, 0.02, rhodist=True)
+r.rhodist.loc, r.rhodist.scale, r.rhodist.shape   # skew-normal in log10(density / kg m^-3)
+r.rhodist.logpdf(x)                               # log prior density at x = log10(rho / kg m^-3)
+r.rhodist.fit_error                               # largest mismatch with the samples (dex)
 ```
 
 Each quantity also carries `lo95`, `hi95`, `frac` (std/mean) and `skew`. The density posterior is noticeably

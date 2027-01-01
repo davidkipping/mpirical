@@ -18,6 +18,8 @@ import operator
 
 import numpy as np
 
+from . import skewnorm
+
 # ------------------------------------------------------------------------------------------- permitted range
 MK_MIN = 4.0           # brightest absolute Ks magnitude accepted
 MK_MAX = 10.5          # faintest absolute Ks magnitude accepted
@@ -27,6 +29,7 @@ MAX_KS_ERR = 0.10      # largest Ks error accepted (mag)
 
 ZP = 7.5               # the relations are power series in (M_K - 7.5)
 RHO_SUN_CGS = 1.4097   # mean solar density in g/cm^3 (IAU nominal values)
+RHO_SUN_SI = 1409.7     # the same in kg/m^3
 LOGG_SUN = 4.4380      # log10 of the solar surface gravity in cgs
 LN10 = np.log(10.0)
 
@@ -110,7 +113,13 @@ class Result:
     mass (Msun), radius (Rsun), density (solar units), density_cgs (g/cm^3), logg (cgs), mk (absolute Ks):
         Summary objects.
     corr: correlation matrix of (ln M, ln R, ln density).
-    samples: dict of arrays 'mk', 'mass', 'radius', 'density', 'density_cgs', 'logg'.
+    samples: dict of arrays 'mk', 'mass', 'radius', 'density', 'density_cgs', 'log10_density_si', 'logg'
+        (log10_density_si = log10 of the density in kg/m^3).
+    rhodist: only with estimate(..., rhodist=True), else None. A SkewNormal fitted by maximum likelihood to the
+        samples of x = log10(density / kg m^-3), for use as a prior:
+            p(x) = (2 / scale) phi(z) Phi(shape z),  z = (x - loc) / scale,
+        i.e. scipy.stats.skewnorm(a=shape, loc=loc, scale=scale). rhodist.fit_error is the largest difference (dex)
+        between the fit and the samples at their 2.5, 16, 50, 84 and 97.5% points.
     """
     mass: Summary
     radius: Summary
@@ -120,6 +129,7 @@ class Result:
     mk: Summary
     corr: np.ndarray
     samples: dict = field(repr=False)
+    rhodist: skewnorm.SkewNormal | None = None
 
     def __str__(self):
         rows = [("M_K", self.mk, "mag", ".3f"), ("Mass", self.mass, "Msun", ".4f"),
@@ -134,7 +144,26 @@ class Result:
         out.append(f"correlations: (ln M, ln R) {c[0, 1]:+.2f}   (ln M, ln rho) {c[0, 2]:+.2f}   "
                    f"(ln R, ln rho) {c[1, 2]:+.2f}")
         out.append("(median +upper -lower: the central 68% interval)")
+        if self.rhodist is not None:
+            out.append(rhodist_text(self.rhodist))
         return "\n".join(out)
+
+
+RHODIST_WARN = 0.01   # dex: above this the skew-normal is flagged as only approximate
+
+
+def rhodist_text(sn):
+    d = sn.fit_error
+    lines = ["",
+             "Skew-normal prior for x = log10(density / kg m^-3):",
+             f"  loc {sn.loc:.5f}   scale {sn.scale:.5f}   shape {sn.shape:.4f}",
+             "  p(x) = (2/scale) phi(z) Phi(shape z), z = (x - loc)/scale"
+             "   [= scipy.stats.skewnorm(a=shape, loc=loc, scale=scale)]",
+             f"  largest difference from the samples at the 2.5/16/50/84/97.5% points: {d:.4f} dex "
+             f"({100 * (10 ** d - 1):.2f}% in density)"]
+    if d > RHODIST_WARN:
+        lines.append("  note: the skew-normal is only approximate for this star; where that matters, use the samples")
+    return "\n".join(lines)
 
 
 # ------------------------------------------------------------------------------------------------- checks
@@ -213,7 +242,7 @@ def check_inputs(parallax, parallax_err, ks, ks_err):
 
 # ------------------------------------------------------------------------------------------------- main API
 def estimate(parallax, parallax_err, ks, ks_err, n_samples=100_000, seed=None, scatter=True, rho=None,
-             draws_file=None) -> Result:
+             draws_file=None, rhodist=False) -> Result:
     """Posterior mass, radius, mean density and log g of one M dwarf.
 
     parallax, parallax_err : parallax and its error, in milliarcseconds (e.g. Gaia DR4)
@@ -224,6 +253,8 @@ def estimate(parallax, parallax_err, ks, ks_err, n_samples=100_000, seed=None, s
                              False gives the uncertainty of the mean relation only)
     rho                    : None (default) marginalises the mass-radius scatter correlation over its posterior;
                              a number in [-1, 1] fixes it (sensitivity tests only)
+    rhodist                : also fit a skew-normal to log10(density / kg m^-3), for use as a prior
+                             (Result.rhodist)
 
     Raises OutOfRangeError, and returns nothing, if the star is outside the calibrated range: see
     mpirical.LIMITS.
@@ -260,10 +291,12 @@ def estimate(parallax, parallax_err, ks, ks_err, n_samples=100_000, seed=None, s
     lnrho = lnM - 3.0 * lnR
     M, R, dens = np.exp(lnM), np.exp(lnR), np.exp(lnrho)
     logg = LOGG_SUN + (lnM - 2.0 * lnR) / LN10
-    S = dict(mk=mk, mass=M, radius=R, density=dens, density_cgs=RHO_SUN_CGS * dens, logg=logg)
+    S = dict(mk=mk, mass=M, radius=R, density=dens, density_cgs=RHO_SUN_CGS * dens,
+             log10_density_si=(lnrho / LN10) + math.log10(RHO_SUN_SI), logg=logg)
     return Result(mass=Summary.of(M), radius=Summary.of(R), density=Summary.of(dens),
                   density_cgs=Summary.of(S["density_cgs"]), logg=Summary.of(logg), mk=Summary.of(mk),
-                  corr=np.corrcoef(np.vstack([lnM, lnR, lnrho])), samples=S)
+                  corr=np.corrcoef(np.vstack([lnM, lnR, lnrho])), samples=S,
+                  rhodist=skewnorm.fit(S["log10_density_si"]) if rhodist else None)
 
 
 def relation(mk):

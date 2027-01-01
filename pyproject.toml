@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "mpirical"
-version = "1.0.0"
+version = "1.1.0"
 description = "Empirical mass, radius, mean density and log g of M dwarfs from parallax and Ks (Gaia DR4 calibration)"
 readme = "README.md"
 requires-python = ">=3.9"
