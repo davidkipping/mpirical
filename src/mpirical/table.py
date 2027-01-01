@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import csv
 
-from .core import OutOfRangeError, check_seed, estimate
+from .core import OutOfRangeError, _load_draws, check_seed, estimate
 
 INPUT_COLUMNS = ("parallax", "parallax_err", "ks", "ks_err")
 QUANTITIES = ("mass", "radius", "density", "density_cgs", "logg")
@@ -43,6 +43,7 @@ def estimate_table(infile, outfile, n_samples=100_000, seed=0):
         if new in taken or list(rename.values()).count(new) > 1:
             raise ValueError(f"cannot copy input column {c!r}: its name clashes with another column")
     out_cols = [rename[c] for c in extra] + list(INPUT_COLUMNS) + OUTPUT_COLUMNS
+    _load_draws()                            # a broken installation fails here, before the output is written
     n_bad = 0
     with open(outfile, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=out_cols)
@@ -55,13 +56,13 @@ def estimate_table(infile, outfile, n_samples=100_000, seed=0):
                 for c in INPUT_COLUMNS:
                     v = row.get(c)
                     if v is None or not str(v).strip():
-                        raise ValueError(f"missing value for {c}")
+                        raise OutOfRangeError(f"missing value for {c}")
                     try:
                         vals.append(float(v))
                     except ValueError:
-                        raise ValueError(f"{c} = {v!r} is not a number") from None
+                        raise OutOfRangeError(f"{c} = {v!r} is not a number") from None
                 r = estimate(*vals, n_samples=n_samples, seed=None if seed is None else seed + i)
-            except (OutOfRangeError, ValueError) as e:
+            except OutOfRangeError as e:            # only a refused star; any other error is a real failure
                 n_bad += 1
                 o["status"] = f"refused: {e}"
             else:

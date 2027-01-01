@@ -21,7 +21,7 @@ import numpy as np
 # ------------------------------------------------------------------------------------------- permitted range
 MK_MIN = 4.0           # brightest absolute Ks magnitude accepted
 MK_MAX = 10.5          # faintest absolute Ks magnitude accepted
-MAX_OUTSIDE = 0.025    # largest probability (computed exactly) that the star's M_K lies outside [MK_MIN, MK_MAX]
+MAX_OUTSIDE = 0.025    # largest probability (computed by quadrature, not sampling) that the star's M_K lies outside [MK_MIN, MK_MAX]
 MIN_PLX_SNR = 10.0     # smallest parallax / error accepted (no distance prior is used)
 MAX_KS_ERR = 0.10      # largest Ks error accepted (mag)
 
@@ -157,15 +157,30 @@ _GH_X, _GH_W = np.polynomial.hermite_e.hermegauss(80)
 _GH_W = _GH_W / _GH_W.sum()
 
 
+def _Phi(z):
+    return 0.5 * (1.0 + np.vectorize(math.erf)(np.asarray(z, float) / math.sqrt(2.0)))
+
+
 def fraction_outside(parallax, parallax_err, ks, ks_err):
-    """Exact probability that the star's M_K lies outside [MK_MIN, MK_MAX], given Gaussian parallax and Ks errors
-    (Gauss-Hermite quadrature over the parallax, closed form over Ks). Deterministic: it does not depend on the
-    random seed or the number of samples, so the accept/refuse decision is reproducible."""
+    """Probability that the star's M_K lies outside [MK_MIN, MK_MAX], given Gaussian parallax and Ks errors.
+
+    One of the two errors is integrated in closed form and the other by Gauss-Hermite quadrature. The quadrature
+    runs over whichever error is narrower (in magnitudes), so the integrand is always smooth on the scale of the
+    quadrature nodes and the result is accurate to ~1e-4. Deterministic: it does not depend on the random seed or
+    the number of samples, so the accept/refuse decision is reproducible."""
+    sig_plx_mag = 5.0 / LN10 * parallax_err / parallax
+    if ks_err <= sig_plx_mag:
+        # quadrature over Ks; for each Ks, M_K is inside the range when p_lo <= parallax <= p_hi
+        k = ks + ks_err * _GH_X
+        p_lo = 100.0 * 10.0 ** ((MK_MIN - k) / 5.0)
+        p_hi = 100.0 * 10.0 ** ((MK_MAX - k) / 5.0)
+        inside = _Phi((p_hi - parallax) / parallax_err) - _Phi((p_lo - parallax) / parallax_err)
+        return float(np.sum(_GH_W * (1.0 - inside)))
+    # quadrature over the parallax; for each parallax, closed form over Ks (parallax <= 0 counts as outside)
     p = parallax + parallax_err * _GH_X
     pos = p > 0
     m = ks + 5.0 * np.log10(np.where(pos, p, 1.0) / 100.0)
-    Phi = lambda z: 0.5 * (1.0 + np.vectorize(math.erf)(z / math.sqrt(2.0)))
-    inside = Phi((MK_MAX - m) / ks_err) - Phi((MK_MIN - m) / ks_err)
+    inside = _Phi((MK_MAX - m) / ks_err) - _Phi((MK_MIN - m) / ks_err)
     return float(np.sum(_GH_W * np.where(pos, 1.0 - inside, 1.0)))
 
 

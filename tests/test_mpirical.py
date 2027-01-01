@@ -173,3 +173,28 @@ def test_draws_file_checks(tmp_path):
     bad.write_text("\n".join(",".join(row.split(",")[i] for i in keep) for row in body[:50]))
     with pytest.raises(ValueError, match="no gaps"):
         _load_draws(str(bad))
+
+
+@pytest.mark.parametrize("args,truth", [((100, 10, 10.115, 0.001), 0.026199), ((100, 10, 10.19, 0.001), 0.062452),
+                                        ((100, 1, 10.45, 0.05), None)])
+def test_fraction_outside_accurate(args, truth):
+    # reference values from a 400001-point integral over the parallax; the last case is checked against sampling
+    from mpirical.core import fraction_outside
+    got = fraction_outside(*args)
+    if truth is None:
+        rng = np.random.default_rng(0)
+        p = args[0] + args[1] * rng.standard_normal(2_000_000)
+        mk = args[2] + args[3] * rng.standard_normal(p.size) + 5 * np.log10(p / 100)
+        truth = np.mean((mk < mpirical.MK_MIN) | (mk > mpirical.MK_MAX))
+    assert abs(got - truth) < 1e-3
+
+
+def test_table_internal_error_is_not_a_refusal(tmp_path, monkeypatch):
+    import mpirical.table as t
+    inp = tmp_path / "in.csv"
+    inp.write_text("parallax,parallax_err,ks,ks_err\n100,0.1,6.5,0.02\n")
+    def boom(*a, **k):
+        raise ValueError("broken installation")
+    monkeypatch.setattr(t, "estimate", boom)
+    with pytest.raises(ValueError, match="broken installation"):
+        t.estimate_table(inp, tmp_path / "out.csv")
