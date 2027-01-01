@@ -10,6 +10,7 @@ a tail to the right. This is the same parametrisation as scipy.stats.skewnorm(a=
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import cached_property
 import math
 
 import numpy as np
@@ -49,11 +50,34 @@ class SkewNormal:
     fit_error: float | None = None
 
     def logpdf(self, x):
+        """log prior density at x (a float for a scalar x, else an array)."""
         z = (np.asarray(x, float) - self.loc) / self.scale
-        return _LOG2 - math.log(self.scale) - _LOGSQRT2PI - 0.5 * z * z + log_ndtr(self.shape * z)
+        return (_LOG2 - math.log(self.scale) - _LOGSQRT2PI - 0.5 * z * z + log_ndtr(self.shape * z))[()]
 
     def pdf(self, x):
         return np.exp(self.logpdf(x))
+
+    @cached_property
+    def _table(self):
+        """Distribution function on a fine grid in z = (x - loc) / scale, by integrating the density (trapezoid rule).
+        Beyond |z| = 12 the probability is below 1e-30, so the grid covers the whole distribution."""
+        z = np.linspace(-12.0, 12.0, 48001)
+        p = 2.0 * np.exp(-0.5 * z * z - _LOGSQRT2PI + log_ndtr(self.shape * z))
+        c = np.concatenate([[0.0], np.cumsum(0.5 * (p[1:] + p[:-1]) * np.diff(z))])
+        c /= c[-1]
+        keep = np.concatenate([[True], np.diff(c) > 0])     # strictly increasing, so it can be inverted
+        return z[keep], c[keep]
+
+    def cdf(self, x):
+        """Probability that the variable is below x."""
+        z, c = self._table
+        return np.interp((np.asarray(x, float) - self.loc) / self.scale, z, c)[()]
+
+    def ppf(self, u):
+        """Inverse of cdf: the x below which a fraction u (0 < u < 1) of the probability lies. For nested
+        samplers (MultiNest, dynesty, UltraNest), ppf(u) of a uniform u in (0, 1) is a draw from this prior."""
+        z, c = self._table
+        return (self.loc + self.scale * np.interp(np.asarray(u, float), c, z))[()]
 
     @property
     def _delta(self):

@@ -108,6 +108,9 @@ scale=scale)`.
 - **The far tails.** The posterior has heavier far tails (beyond about 3σ) than any skew-normal. These come from
   the uncertain mass–radius scatter correlation. If those tails matter to you, use the samples.
 
+For how to use it in emcee or MultiNest, see
+[Using the density prior in a transit fit](#using-the-density-prior-in-a-transit-fit).
+
 ### From Python
 
 ```python
@@ -128,6 +131,7 @@ r = mpirical.estimate(100.0, 0.1, 6.5, 0.02, rhodist=True)
 r.rhodist.loc, r.rhodist.scale, r.rhodist.shape   # skew-normal in log10(density / kg m^-3)
 r.rhodist.logpdf(x)                               # log prior density at x = log10(rho / kg m^-3)
 r.rhodist.fit_error                               # largest mismatch with the samples (dex)
+r.rhodist.cdf(x), r.rhodist.ppf(u)                # distribution function and its inverse (for nested samplers)
 ```
 
 Each quantity also carries `lo95`, `hi95`, `frac` (std/mean) and `skew`. The density posterior is noticeably
@@ -135,6 +139,143 @@ skewed for the faintest stars, so quote the median and the interval rather than 
 
 The mass and radius samples of a star are correlated. Use the samples, not separate Gaussians, when you combine them,
 for example with a transit or radial-velocity fit.
+
+## Using the density prior in a transit fit
+
+A transit light curve measures the star's mean density through a/R* and the period. mpirical's density prior adds
+what the star's parallax and Ks say about that density. Below are two ways to apply it, one for MCMC (emcee) and one
+for nested sampling (MultiNest), followed by the pitfalls to avoid.
+
+### 1. Get the prior
+
+In Python:
+
+```python
+import numpy as np
+import mpirical
+
+r = mpirical.estimate(parallax=100.0, parallax_err=0.1, ks=6.5, ks_err=0.02, rhodist=True, seed=1)
+prior = r.rhodist                  # skew-normal in x = log10(rho / kg m^-3)
+print(prior.loc, prior.scale, prior.shape, prior.fit_error)
+```
+
+Or, if you ran the command line (`mpirical ... --rhodist`) and only have the three numbers, scipy gives an object that
+behaves the same way:
+
+```python
+from scipy.stats import skewnorm
+prior = skewnorm(a=shape, loc=loc, scale=scale)   # the same logpdf(x) and ppf(u) used below
+```
+
+Both examples convert density to a/R* with Kepler's third law. This assumes a circular orbit and a planet much less
+massive than the star:
+
+```python
+G = 6.67430e-11                    # m^3 kg^-1 s^-2
+P = 3.2 * 86400.0                  # orbital period in seconds
+
+def a_over_R(log10rho, P):
+    """a/R* from log10(rho / kg m^-3): rho = 3 pi (a/R*)^3 / (G P^2)."""
+    return (G * 10.0**log10rho * P**2 / (3.0 * np.pi)) ** (1.0 / 3.0)
+```
+
+`log_likelihood(aR, b, k)` below stands for your own light-curve likelihood. Here b is the impact parameter and k is
+Rp/R*.
+
+### 2. emcee (MCMC): add the log prior to the log probability
+
+The simplest way is to make log10 ρ itself a fitted parameter. Then the prior is just `prior.logpdf`:
+
+```python
+import emcee
+
+def log_prob(theta):
+    log10rho, b, k = theta
+    if not (0.0 <= b < 1.0 and 0.0 < k < 0.3):      # your other priors (uniform here)
+        return -np.inf
+    return prior.logpdf(log10rho) + log_likelihood(a_over_R(log10rho, P), b, k)
+
+nwalkers = 32
+rng = np.random.default_rng(0)
+p0 = np.column_stack([prior.ppf(rng.uniform(size=nwalkers)),     # start the walkers on the prior
+                      rng.uniform(0.2, 0.4, nwalkers),
+                      rng.uniform(0.09, 0.11, nwalkers)])
+sampler = emcee.EnsembleSampler(nwalkers, 3, log_prob)
+sampler.run_mcmc(p0, 6000)
+```
+
+If your model is parametrised by a/R* instead, the prior still has to be a prior on the density. Changing the variable
+from x = log10 ρ to a/R* multiplies the density by |dx/d(a/R*)| = 3 / (a/R* · ln 10). Add its log:
+
+```python
+def log_prob(theta):
+    aR, b, k = theta
+    if not (aR > 1.0 and 0.0 <= b < 1.0 and 0.0 < k < 0.3):
+        return -np.inf
+    log10rho = np.log10(3.0 * np.pi * aR**3 / (G * P**2))
+    log_jac = np.log(3.0 / (aR * np.log(10.0)))            # change of variables, log10 rho -> a/R*
+    return prior.logpdf(log10rho) + log_jac + log_likelihood(aR, b, k)
+```
+
+The same applies to any other parameter: sampling ρ itself would need `+ np.log(1 / (rho * np.log(10)))`. Because the
+prior is narrow, leaving the term out moves the density by only about 0.1–0.4%. But it is the correct prior, and it
+costs nothing.
+
+### 3. MultiNest (nested sampling): inverse transform sampling
+
+Nested samplers don't take a log prior. They draw every parameter as a number u uniform in (0, 1), and you supply a
+function that turns u into a draw from the prior. For the density that function is the inverse of the prior's
+distribution function, `prior.ppf(u)`. This is inverse transform sampling: if u is uniform, `ppf(u)` has exactly the
+prior's distribution.
+
+```python
+import pymultinest
+
+def prior_transform(cube, ndim, nparams):
+    cube[0] = prior.ppf(cube[0])       # log10(rho / kg m^-3), from the mpirical prior
+    cube[1] = 1.0 * cube[1]            # b ~ uniform(0, 1)
+    cube[2] = 0.3 * cube[2]            # k ~ uniform(0, 0.3)
+
+def loglike(cube, ndim, nparams):
+    return log_likelihood(a_over_R(cube[0], P), cube[1], cube[2])
+
+pymultinest.run(loglike, prior_transform, 3, outputfiles_basename="chains/transit_",
+                n_live_points=400, resume=False)
+```
+
+- **Don't count the prior twice.** The prior is already in `prior_transform`, so don't add `prior.logpdf` to
+  `loglike`.
+- **No change-of-variables term is needed here.** If your model wants a/R*, set `cube[0] = a_over_R(prior.ppf(cube[0]),
+  P)`. A monotone function of a prior draw is a draw from the correspondingly transformed prior.
+- **Other nested samplers work the same way.** dynesty and UltraNest use the same idea with a vector in and a vector
+  out:
+
+  ```python
+  def prior_transform(u):
+      return np.array([prior.ppf(u[0]), u[1], 0.3 * u[2]])
+  ```
+
+mpirical's `prior.ppf` is computed from a fine table of the distribution function and agrees with scipy's to about
+1e-6 of the scale.
+
+### 4. Things to check
+
+- **An eccentric orbit changes what the transit measures.** The light curve then gives ρ* multiplied by a factor that
+  depends on the eccentricity e and the argument of periastron ω: (1 + e sin ω)³ / (1 − e²)^{3/2} (the photo-eccentric
+  effect). If the orbit may be eccentric, fit e and ω and include that factor in a/R*. Don't compare the prior with
+  the circular-orbit density.
+- **Use one density parameter per star.** With several planets, all of them share it, so the prior is applied once.
+- **A massive planet adds to the density.** If the planet is not negligible, Kepler's law gives ρ* + k³ρ_p rather
+  than ρ*.
+- **Don't add separate mass and radius priors from the same mpirical run on top of this one.** They are correlated
+  with the density. If you need mass or radius too, use the joint samples (`r.samples`).
+- **The far tails.** The skew-normal matches the samples from the 2.5% to the 97.5% point, and `prior.fit_error` says
+  how closely. Beyond about 3σ the true posterior has heavier tails. If your light curve sits in the prior's far tail,
+  check with the samples, for example with a kernel density estimate of `r.samples["log10_density_si"]`.
+
+These examples were tested on a mock light-curve likelihood, against the exact posterior computed on a grid. The
+emcee versions, and the MultiNest prior transform run through dynesty, all recover its mean and width to within the
+sampling noise.
 
 ## Limits: when mpirical refuses
 

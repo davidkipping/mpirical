@@ -260,3 +260,40 @@ def test_rhodist_cli_and_table(tmp_path, capsys):
     rows = list(csv.DictReader(open(tmp_path / "out.csv")))
     assert 3.9 < float(rows[0]["log10rho_si_loc"]) < 4.2 and float(rows[0]["log10rho_si_scale"]) > 0
     assert rows[1]["status"].startswith("refused") and rows[1]["log10rho_si_loc"] == ""
+
+
+@pytest.mark.parametrize("shape", [0.0, -0.9, 3.0, -15.0])
+def test_skewnormal_cdf_ppf(shape):
+    from mpirical.skewnorm import SkewNormal
+    sn = SkewNormal(4.0, 0.05, shape)
+    u = np.array([1e-6, 0.025, 0.16, 0.5, 0.84, 0.975, 1 - 1e-6])
+    assert np.max(np.abs(sn.cdf(sn.ppf(u)) - u)) < 1e-6          # ppf inverts cdf
+    x = sn.sample(200_000, rng=7)
+    assert np.max(np.abs(np.percentile(x, 100 * u[1:-1]) - sn.ppf(u[1:-1]))) < 0.02 * sn.scale   # sampling noise ~0.006 scale
+    assert isinstance(sn.ppf(0.3), float) and isinstance(sn.logpdf(4.0), float) and isinstance(sn.cdf(4.0), float)
+    assert sn.ppf(np.array([0.2, 0.7])).shape == (2,)
+
+
+def test_skewnormal_cdf_ppf_match_scipy():
+    stats = pytest.importorskip("scipy.stats")
+    from mpirical.skewnorm import SkewNormal
+    for a in (0.0, -0.9, 2.0, -8.0):
+        sn, ref = SkewNormal(4.0, 0.05, a), stats.skewnorm(a, 4.0, 0.05)
+        x, u = np.linspace(3.7, 4.3, 601), np.linspace(1e-4, 1 - 1e-4, 999)
+        assert np.max(np.abs(sn.cdf(x) - ref.cdf(x))) < 1e-6
+        assert np.max(np.abs(sn.ppf(u) - ref.ppf(u))) < 1e-5 * 0.05 * 10
+
+
+def test_rhodist_as_multinest_prior_transform():
+    # pymultinest passes a ctypes array and expects it filled in place
+    import ctypes
+    r = mpirical.estimate(100.0, 0.1, 6.5, 0.02, seed=1, rhodist=True)
+    prior = r.rhodist
+    out = []
+    for u in np.linspace(0.001, 0.999, 999):
+        cube = (ctypes.c_double * 1)(u)
+        cube[0] = prior.ppf(cube[0])
+        out.append(cube[0])
+    out = np.array(out)
+    assert np.all(np.diff(out) > 0)
+    assert abs(np.median(out) - np.median(r.samples["log10_density_si"])) < 0.002
